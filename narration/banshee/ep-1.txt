@@ -1,0 +1,61 @@
+# The Banshee — Episode 1: The Telling
+# Direction: dread is 1 (calm) to 5 (terror). Lower and slower as it rises. [pause] marks a held silence.
+
+[00 · dread 1] The Comb
+
+[01 · dread 1] A dramatised telling drawn from the death-omen tradition described in this dossier. The family is invented; the keening, the comb and the single door are traditional motifs.
+
+[02 · dread 1] His grandmother told him she would come that night, and Cathal laughed.
+
+[03 · dread 1] He was twenty-six. He had come back from Dublin for the funeral of an uncle he barely knew, in a suit that was wrong for the weather, with a phone that found no signal anywhere west of the river. The wake filled the kitchen with candle smoke and low talk. The old woman sat by the range with her rosary and her small, dry, certain face.
+
+[04 · dread 2] "She's been with this family since before the famine," she said. "You will hear her. Do not go to the window."
+
+[05 · dread 1] "Nana. Nobody's going to die tonight. Except him, and he's done."
+
+[06 · dread 3] She did not smile. "It is not for him. He is already told."
+
+[07 · dread 2] Past midnight the house was asleep. His mother upstairs. His brother and the brother's wife in the back room. His own little daughter, who had been dragged out of bed for the journey, in the tiny room at the end of the landing. Cathal sat up with the dead man because somebody had to, and the clock in the hall ticked, and the dogs outside — three of them, always barking at foxes — were quiet.
+
+[08 · dread 3] That was the first thing. A farm with three dogs, and not one sound.
+
+[09 · dread 3] Then he heard it.
+
+[10 · dread 4] At first he thought it was a fox. Then a kettle. Then a woman. It was all three, and it was none of them: a long rising cry, low, then high, then shaking, a sound with grief folded into it so deeply that it did not seem to come from a throat at all. It came from the field. It came from the yard. It came, he realised, from just beyond the glass.
+[pause]
+[11 · dread 4] Don't go to the window.
+[pause]
+[12 · dread 4] He went to the window.
+[pause]
+[13 · dread 5] The yard was silver with moon. At the pane, so close he could have touched it with his breath, a woman stood combing her hair. White hair, long as a bridal veil, pulled down in slow strokes with a small comb, and every stroke made a sound — a dry scrape, scrape, scrape — keeping time with the cry. She did not look at him. She did not need to. Her face, when it turned, was his grandmother's face, forty years before, young and appalled and kind.
+[pause]
+[14 · dread 4] The keening stopped.
+[pause]
+[15 · dread 5] From the kitchen, very calmly, his grandmother's voice: "Now count them, a stór. Count who is under the roof."
+[pause]
+[16 · dread 4] He did not want to. He counted anyway. His mother. His brother. His brother's wife. His daughter. His grandmother, in the next room, breathing. Himself. The dead man. Seven.
+[pause]
+[17 · dread 5] The keening began again — inside this time. At the foot of the stairs. Soft, patient, and slow, the cry of a woman who is not in a hurry because she has never once been late. He heard the boards bend, one at a time, up the staircase and along the landing. He heard the comb. Scrape. Scrape.
+[pause]
+[18 · dread 5] It stopped at a door.
+[pause]
+[19 · dread 5] He knew which door. He was already running.
+[pause]
+[20 · dread 5] His daughter was asleep. Perfectly asleep, breathing, one fist under her chin. Nothing in the room had been touched. Only on the pillow beside her small head lay an old silver comb, and the comb was wet.
+[pause]
+[21 · dread 4] The doctor came at nine and found nothing. A fever, he said, children get fevers. By nightfall the child was burning and the doctor had stopped saying that.
+[pause]
+[22 · dread 5] Cathal's grandmother never touched the comb. Neither would anyone else. It lies where it fell, wrapped in a handkerchief on the dresser in the front room — not thrown away, because you cannot throw it away; not kept, because no one will keep it. It is simply there, in the house, where she left it, the way a letter is there when somebody has written to tell you what is going to happen.
+[pause]
+[23 · dread 1] The telling ends here. Now: what in it was real?
+
+[24 · dread 1] The folklore says: A woman's wail or keening foretells a death in the family; she is heard more often than seen.
+
+[25 · dread 1] The folklore says: Banshee tradition describes a woman combing long white hair; a comb found by chance must not be picked up.
+
+[26 · dread 1] The folklore says: She attaches to particular old families and is not hostile: she warns.
+
+[27 · dread 1] Witnesses reported: Lady Fanshawe's 1650 account of a woman at a window and a death in the household is the best-known early report.
+
+[28 · dread 1] In fiction: Cathal, his daughter, the farmhouse and the ending are invented.
+

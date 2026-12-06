@@ -1,0 +1,17 @@
+# The Banshee — Episode 5: Those Who Met It
+# Direction: dread is 1 (calm) to 5 (terror). Lower and slower as it rises. [pause] marks a held silence.
+
+[00 · dread 1] Episode 5. Those Who Met It. Reported encounters and the cases on file.
+
+[01 · dread 5] Witnesses reported: Encounters in folklore archives typically record the cry heard before a death, often retrospectively linked by the family.
+[pause]
+[02 · dread 5] Witnesses reported: Ann Fanshawe's account of an apparition at a window during an Irish visit in 1650 is the best-known early first-person report.
+[pause]
+[03 · dread 5] Witnesses reported: See the case file on Lady Fanshawe's 1650 experience.
+[pause]
+[04 · dread 5] Case file: Lady Fanshawe's Night in Ireland. Ann Fanshawe, in memoirs written in 1676, describes being woken at night by a voice and seeing a woman at her window, and learning next morning that a relative of the household had died.
+[pause]
+[05 · dread 4] One explanation: Banshee death omen. The family's own explanation fits the later banshee tradition.
+[pause]
+[06 · dread 4] One explanation: Dream, sleep disturbance or a living woman. A natural experience later interpreted in light of a death.
+[pause]

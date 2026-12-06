@@ -1,0 +1,17 @@
+# The Pontianak — Episode 5: Those Who Met It
+# Direction: dread is 1 (calm) to 5 (terror). Lower and slower as it rises. [pause] marks a held silence.
+
+[00 · dread 1] Episode 5. Those Who Met It. Reported encounters and the cases on file.
+
+[01 · dread 5] Witnesses reported: Retold encounters generally follow a pattern: a night journey, a smell or a cry, a woman seen briefly, and a flight or a lucky escape. They are reported, not verified.
+[pause]
+[02 · dread 5] Witnesses reported: The city-founding legend of Pontianak, in which ghostly harassment is said to have been ended by cannon fire in 1771, is the best-known 'case' and is treated in a case file.
+[pause]
+[03 · dread 4] The folklore says: The founding of Pontianak (1771): see case file for the tradition and what is and is not documented.
+[pause]
+[04 · dread 5] Case file: The Founding of Pontianak. Tradition says that when Syarif Abdurrahman Alkadrie established a settlement here in 1771, ghosts disturbed his party and were driven off with cannon fire, and the city took the spirit's name.
+[pause]
+[05 · dread 4] One explanation: Local legend explaining the place name. The story explains why the city is named after the spirit.
+[pause]
+[06 · dread 4] One explanation: Real hardship on a frontier river site. Settlers faced fear and illness, rendered as spirits.
+[pause]

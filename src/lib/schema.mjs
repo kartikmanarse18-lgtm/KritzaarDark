@@ -169,6 +169,9 @@ export function loadContent({ includeDrafts = false } = {}) {
     e.leads = raw.leads || [];
     e.passages = raw.passages || [];
     e.names = raw.names || [];
+    const sp = path.join(CONTENT, 'stories', `${raw.slug}.json`), ap = path.join(CONTENT, 'audio', `${raw.slug}.json`);
+    e.story = fs.existsSync(sp) ? readJSON(sp) : null;
+    e.audio = fs.existsSync(ap) ? readJSON(ap) : null;
     e.regions = raw.regions || [];
     // derived
     const used = new Set();

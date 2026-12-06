@@ -33,3 +33,7 @@ All launch dossiers are **editorial drafts**. Sources are real works, but biblio
 4. At least three separately attributed versions per entity; never one merged "definitive" story.
 5. Source reliability grades the *document*, never the supernatural claim.
 6. Case files need witnesses and at least two competing explanations.
+
+
+## Listening experience
+Every entity with a `content/stories/<slug>.json` has an 8-episode narrated horror experience at `/entity/<slug>/listen/` (subtitles, dread-driven visuals, evidence panel, resume). See [docs/NARRATION.md](docs/NARRATION.md) for how to add recorded voice-over later.

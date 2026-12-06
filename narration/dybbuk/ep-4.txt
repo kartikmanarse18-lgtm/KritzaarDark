@@ -1,0 +1,21 @@
+# The Dybbuk — Episode 4: What It Does
+# Direction: dread is 1 (calm) to 5 (terror). Lower and slower as it rises. [pause] marks a held silence.
+
+[00 · dread 1] Episode 4. What It Does. Habits, powers, victims, and what is said to stop it.
+
+[01 · dread 3] The old texts say: In traditional accounts a dybbuk is a soul that could not find rest because of sin or unfinished business; it is not a demon, though the possession may be called by that name in popular speech.
+
+[02 · dread 3] The old texts say: The possessed person may show fits, a changed voice and knowledge of the dead person; the dybbuk speaks through them and may name its sins and reasons.
+
+[03 · dread 3] The old texts say: A dybbuk's power is limited to possession of a person; in some accounts it can reveal secrets of the dead.
+
+[04 · dread 3] The old texts say: Both men and women are reported possessed; later accounts and literature emphasise young women.
+
+[05 · dread 3] The folklore says: A dybbuk is not tied to a place; it inhabits its human host.
+
+[06 · dread 3] The old texts say: Exorcism by a qualified person, typically a rabbi or kabbalist; the dybbuk is made to speak and is adjured to leave.
+
+[07 · dread 3] The folklore says: Folk practices to protect against dybbuk possession include amulets, prayer, avoiding certain places and attending to the dead properly.
+
+[08 · dread 3] The old texts say: Exorcism by a rabbi or kabbalist in the presence of a quorum, involving interrogation of the spirit and adjuration to depart.
+

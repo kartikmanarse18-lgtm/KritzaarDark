@@ -1,0 +1,23 @@
+# The Dybbuk — Episode 5: Those Who Met It
+# Direction: dread is 1 (calm) to 5 (terror). Lower and slower as it rises. [pause] marks a held silence.
+
+[00 · dread 1] Episode 5. Those Who Met It. Reported encounters and the cases on file.
+
+[01 · dread 4] The old texts say: Early modern accounts of exorcism cases circulate in manuscripts and printed pamphlets.
+[pause]
+[02 · dread 5] Witnesses reported: A 2003 eBay sale of a 'Dibbuk Box' and its stories of haunting is the best-known modern case; it is disputed.
+[pause]
+[03 · dread 4] The old texts say: Case files: Safed exorcisms (16th century) and the 'Dibbuk Box' (2003).
+[pause]
+[04 · dread 5] Case file: The Dibbuk Box. A wine cabinet sold on eBay in 2003 with a story that it was haunted by a dybbuk became a modern legend, a book subject and the inspiration for the 2012 film The Possession.
+[pause]
+[05 · dread 4] One explanation: Commercial hoax or creative storytelling. A story created to sell an object and later amplified.
+[pause]
+[06 · dread 4] One explanation: Suggestion and confirmation bias. Owners primed by the story interpreted ordinary events as haunting.
+[pause]
+[07 · dread 5] Case file: Possession and Exorcism in Safed. Hayyim Vital and the circle of Isaac Luria are associated with accounts of possession by wandering souls and exorcisms, part of the background of the dybbuk tradition.
+[pause]
+[08 · dread 4] One explanation: Religious understanding of possession. A coherent religious framework explained certain afflictions.
+[pause]
+[09 · dread 4] One explanation: Illness, trauma or social crisis. Afflictions understood as possession may reflect medical or psychological conditions.
+[pause]

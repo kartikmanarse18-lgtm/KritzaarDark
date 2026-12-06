@@ -100,6 +100,21 @@ for (const c of cases) {
   (c.src || []).forEach(s => !sourceById[s] && err(w, `unknown source ${s}`));
 }
 
+// ---- tellings (content/stories) ----
+{
+  const codes = new Set(['D', 'T', 'F', 'E', 'M', 'X', 'U']);
+  for (const e of entities) {
+    const st = e.story; if (!st) continue; const w = `story ${e.slug}`;
+    for (const k of ['title', 'subtitle', 'hook', 'intro_note']) if (!st[k]) err(w, `missing ${k}`);
+    if (!Array.isArray(st.rules) || st.rules.length < 3) err(w, 'needs at least 3 "rules"');
+    if (!st.paragraphs?.length || st.paragraphs.length < 12) err(w, 'needs at least 12 narration paragraphs');
+    (st.paragraphs || []).forEach(([t, d], i) => { if (!t || !(d >= 1 && d <= 5)) err(w, `paragraph ${i + 1}: needs text and a dread level 1-5`); });
+    if (!(st.anchors || []).some(a => a[0] === 'X')) err(w, 'anchors must include an X (invented) entry saying what is fiction');
+    (st.anchors || []).forEach((a, i) => { if (!codes.has(a[0])) err(w, `anchor ${i + 1}: unknown tag ${a[0]}`); (a[2] || []).forEach(s => !sourceById[s] && err(w, `anchor ${i + 1}: unknown source ${s}`)); if (a[0] === 'D' && !(a[2] || []).length) err(w, `anchor ${i + 1}: a documented claim needs a source`); });
+    if (/\bproven?\b/i.test(JSON.stringify(st.paragraphs))) warn(w, 'the word "proven" appears in the narration');
+  }
+}
+
 queue.forEach(q => { if (entityBySlug[q.slug]) warn(`queue ${q.slug}`, 'already published — remove from queue'); if (!classSlugs.has(q.classification)) err(`queue ${q.slug}`, 'unknown classification'); });
 if (entities.length + queue.length < 50) warn('roadmap', `only ${entities.length + queue.length} entities planned; the plan targets 50`);
 

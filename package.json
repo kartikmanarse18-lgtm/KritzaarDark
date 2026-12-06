@@ -21,7 +21,8 @@
     "research": "node scripts/research.mjs",
     "promote": "node scripts/promote.mjs",
     "queue": "node scripts/queue.mjs",
-    "test:research": "node scripts/research.mjs --name Vetala --tradition Indian --classification undead-death --out test/out --fixtures test/research-fixtures.json"
+    "test:research": "node scripts/research.mjs --name Vetala --tradition Indian --classification undead-death --out test/out --fixtures test/research-fixtures.json",
+    "narration": "node scripts/narration.mjs"
   },
   "engines": {
     "node": ">=20"

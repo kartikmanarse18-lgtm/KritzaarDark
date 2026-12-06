@@ -1,0 +1,30 @@
+name: Fetch open-licence images
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Entity slug (blank = every entity without an image)"
+        required: false
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    env:
+      SLUG: ${{ inputs.slug }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/fetch-images.mjs "$SLUG"
+      - name: Open a PR for human review
+        run: |
+          if [ -z "$(git status --porcelain content/images)" ]; then echo "No new images."; exit 0; fi
+          BR="images/$(date +%Y%m%d-%H%M%S)"
+          git config user.name "kritzaar-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout -b "$BR"; git add content/images; git commit -m "Add openly licensed images (needs review)"
+          git push origin "$BR"
+          gh pr create --base "${{ github.event.repository.default_branch }}" --head "$BR" --title "Images for review" \
+            --body "Openly licensed images from Wikimedia Commons. Check each one is relevant, appropriate and correctly credited (content/images/credits.json) before merging. Remove any that are not."

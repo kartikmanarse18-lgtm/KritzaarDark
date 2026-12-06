@@ -1,0 +1,134 @@
+{
+ "title": "The Open Door",
+ "subtitle": "A small town in Eastern Europe, in the seventeenth century. A Sabbath table. A voice that is not hers.",
+ "hook": "It had died with nowhere to go. She was the only door left open.",
+ "rules": [
+  "Do not mock the voice. It is a person, and it is in pain.",
+  "Do not ask it for secrets of the living or the dead.",
+  "Let the exorcist and the ten men do the work; no one should face it alone.",
+  "Never be the open door: do not leave your grief unattended in the dark.",
+  "It must be asked who it is, and why it came. Only then can it be asked to leave."
+ ],
+ "intro_note": "A dramatised telling set in early modern Jewish Europe. The dybbuk is a figure of a living religious tradition, and the archive treats it with respect, as a story of grief and pity. The people are invented. Possession by the souls of the dead and exorcism are documented in this dossier.",
+ "paragraphs": [
+  [
+   "It began on a Friday night, in the middle of the blessing over the wine.",
+   1
+  ],
+  [
+   "Khane was nineteen. She had stood at her mother's right hand at that table all her life, and she lifted her cup with the others, and the candles were lit, and the house smelled of bread and honey. Her father began the prayer. And Khane, sitting very straight with her eyes open and her face quite calm, began to speak at the same time, in a voice that was not hers.",
+   2
+  ],
+  [
+   "It was a man's voice. Low. Rough with long disuse, like a door opened after a winter.",
+   3
+  ],
+  [
+   "\"I am so cold,\" it said. \"Why is no one letting me in?\"",
+   4
+  ],
+  [
+   "Her mother dropped the cup. Her father stopped mid-word. The candle flames laid themselves flat, all together, as if under a hand.",
+   4
+  ],
+  [
+   "They sent for the rabbi on Sunday. He came with nine men, because nothing can be done without ten, and an old kabbalist from the next town who had been through such nights before and did not like to be reminded. They closed the shutters. They lit black candles. They set a cup of water on the table and a ram's horn beside it, and nobody looked at Khane, who sat in her father's chair with her hands folded and a smile on her face that did not belong to anyone she knew.",
+   3
+  ],
+  [
+   "\"Who are you?\" the rabbi asked.",
+   4
+  ],
+  [
+   "\"No one,\" the man's voice said, politely. \"I used to be someone. I was a tailor. My name is not important now.\"",
+   4
+  ],
+  [
+   "\"Why have you come into this girl?\"",
+   4
+  ],
+  [
+   "It was quiet a long time. When it spoke again, it did not sound frightening. That was the worst of it. It sounded exhausted. \"Because I died, and nobody buried me properly, and no gate would take me. I wandered. I went from house to house, and every door was shut. I knocked and knocked. And this one — her door was open. Her grief was open. She had lost her brother in the spring, and she left it lying there like a candle in a window, and I came in out of the cold.\"",
+   5
+  ],
+  [
+   "Someone began to weep. It was Khane's mother, and it was not for her daughter alone.",
+   4
+  ],
+  [
+   "\"I am sorry,\" the voice said. \"I am so sorry. I did not want to hurt her.\"",
+   4
+  ],
+  [
+   "But it knew things. The old kabbalist leaned in and asked the question the rabbi had forbidden, and the voice turned its head, Khane's head, slowly, until the face was toward a young man at the back of the room who had said nothing all night. \"You,\" it said, quite gently. \"Shall I tell them what you did to your partner in Lublin?\"",
+   5
+  ],
+  [
+   "The young man went white and left the room. The rabbi's hand fell on the table like a judgment. \"Enough. You have been heard. Now you must go.\"",
+   5
+  ],
+  [
+   "They blew the horn. The sound went through the house like a blade and out into the night, and Khane's body arched, once, and the voice cried out — not in rage, in terror, a lost child's cry, \"Do not send me back out there\" — and the candles went out, all of them, together.",
+   5
+  ],
+  [
+   "In the dark, someone whispered, the way the old books say it leaves: through the smallest part of the body, the last joint of the smallest toe, quietly, like a breath going out of a room.",
+   4
+  ],
+  [
+   "When the lamps were lit again, Khane was crying. Just crying, in her own voice, like a person who has woken from a dream with no memory of its words. They put a blanket over her shoulders. Her father held her. The rabbi told them it was done.",
+   3
+  ],
+  [
+   "Khane lived to be an old woman. She married, she buried her parents, she raised a family in a house with a good lock on every door.",
+   2
+  ],
+  [
+   "But she told her granddaughter, near the end, that on certain winter nights, in the moment before sleep, she could still hear it. Not inside her. In the house. In the dark of the hallway. A voice, low and polite and very tired, going from door to door and asking, again and again, with the infinite patience of the dead, whether anyone had left one open.",
+   5
+  ]
+ ],
+ "anchors": [
+  [
+   "T",
+   "The dybbuk is the soul of a dead person that clings to a living person; exorcism by a rabbi or kabbalist, with a quorum, involves questioning the spirit.",
+   [
+    "chajes-2003",
+    "trachtenberg-1939"
+   ],
+   "Verify specifics."
+  ],
+  [
+   "T",
+   "Early modern accounts of possession and exorcism, associated with Safed and later with European communities.",
+   [
+    "vital-gilgulim",
+    "chajes-2003"
+   ],
+   "See the Safed case file."
+  ],
+  [
+   "F",
+   "The spirit exits through the little toe or smallest part of the body.",
+   [],
+   "Widely reported in folklore; verify and source."
+  ],
+  [
+   "T",
+   "The spirit is made to name itself and its reason for entering; it is not a demon but a restless soul.",
+   [
+    "chajes-2003"
+   ],
+   ""
+  ],
+  [
+   "X",
+   "Khane, the tailor and the town are invented. The ending is the archive's own.",
+   [],
+   "This is a story, not a case file."
+  ]
+ ],
+ "words": 717,
+ "minutes": 5,
+ "audio": null
+}

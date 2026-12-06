@@ -1,0 +1,17 @@
+# La Llorona — Episode 5: Those Who Met It
+# Direction: dread is 1 (calm) to 5 (terror). Lower and slower as it rises. [pause] marks a held silence.
+
+[00 · dread 1] Episode 5. Those Who Met It. Reported encounters and the cases on file.
+
+[01 · dread 5] Witnesses reported: Modern reports of sightings and sounds near rivers occur in Mexico and the US Southwest; none verified.
+[pause]
+[02 · dread 4] The old texts say: The Codex omen of the weeping woman is the earliest widely cited 'encounter'.
+[pause]
+[03 · dread 4] The old texts say: See case file: The Sixth Omen of Tenochtitlan.
+[pause]
+[04 · dread 5] Case file: The Sixth Omen of Tenochtitlan. The Florentine Codex records a woman heard weeping at night among omens said to have preceded the Spanish arrival. It is the earliest widely cited parallel to La Llorona.
+[pause]
+[05 · dread 4] One explanation: A pre-conquest omen of Nahua tradition. A genuine pre-conquest belief about a weeping woman, linked to Cihuacoatl.
+[pause]
+[06 · dread 4] One explanation: Post-conquest narrative shaping. The omens were arranged after the fact to make sense of defeat.
+[pause]

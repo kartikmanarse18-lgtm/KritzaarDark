@@ -1,12 +1,13 @@
 // Static site generator for The Forbidden Archive. No runtime dependencies; map/fonts are build-time only.
 import fs from 'node:fs';
 import path from 'node:path';
+import { listenPages, tellingCard } from './pages-listen.mjs';
 import { createRequire } from 'node:module';
 import {
   ROOT, loadContent, readJSON, esc, TAGS, TAG_BY_KEY, SECTIONS, GROUPS, ERAS, LEVELS, RELIABILITY, LIBRARY_GROUPS, REL_TYPES, PERIODS, SOURCE_TYPES
 } from './lib/schema.mjs';
 import {
-  makeCtx, layout, sigil, tagBadge, levelBadge, relBadge, verifBadge, sourceTypeLabel, fmtYear, plural, jsonScript, nameInitial
+  makeCtx, layout, SCENE_BY_SLUG, sceneSvg, eyeMark, sigil, tagBadge, levelBadge, relBadge, verifBadge, sourceTypeLabel, fmtYear, plural, jsonScript, nameInitial
 } from './lib/render.mjs';
 
 const require = createRequire(import.meta.url);
@@ -38,6 +39,7 @@ const srcLabel = id => { const s = sourceById[id]; return s ? `${s.author.split(
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'assets/fonts'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src/assets/app.js'), path.join(DIST, 'assets/app.js'));
+fs.copyFileSync(path.join(ROOT, 'src/assets/listen.js'), path.join(DIST, 'assets/listen.js'));
 const FONTS = [['cinzel', 'Cinzel', [500, 700]], ['cormorant-garamond', 'Cormorant Garamond', [400, 500, 600], true], ['inter', 'Inter', [400, 500, 600]], ['libre-baskerville', 'Libre Baskerville', [400], true], ['ibm-plex-mono', 'IBM Plex Mono', [400, 500]]];
 let fontCss = '', fontsFound = 0;
 for (const [pkg, family, weights, italic] of FONTS) for (const style of italic ? ['normal', 'italic'] : ['normal']) for (const w of weights) {
@@ -68,24 +70,31 @@ ${aka ? `<p class="aka">${esc(aka)}</p>` : ''}
 <p class="foot"><span>${plural(e.counts.sources, 'source')}</span><span>${plural(e.counts.claims, 'tagged claim')}</span>${verifBadge(e.verification)}</p></div></article>`;
 }
 
+// ============ LISTEN (narrated tellings) ============
+const credits = fs.existsSync(path.join(ROOT, 'content/images/credits.json')) ? readJSON(path.join(ROOT, 'content/images/credits.json')) : {};
+const tellings = listenPages({ credits, classBy, entities, entityBySlug, cases, stubBy, srcLabel, sourceById, u, page, A, cfg, ROOT, DIST });
+
 // ============ HOME ============
 {
   const feat = entities.map((e, i) => `<article class="feat" data-i="${i}" ${i === (new Date(buildDate).getTime() / 864e5 | 0) % entities.length ? '' : 'hidden'}>
 <div class="feat-art">${sigil(e.id, { label: e.name, glyph: nameInitial(e.name), size: 'hero' })}</div>
 <div><p class="kicker">Entity of the day</p><p class="mono id">${e.id} • ${esc(e.traditions.join(' / ').toUpperCase())}</p><h3>${esc(e.name)}</h3><blockquote>${esc(e.tagline)}</blockquote><p>${esc(e.summary)}</p><p>${A(`/entity/${e.slug}/`, 'Open the dossier →', 'class="btn"')}</p></div></article>`).join('');
   const docs = [...sources].filter(s => s.level !== 'F').sort((a, b) => (a.level - b.level)).slice(0, 6);
+  const tonight = tellings[(new Date(buildDate).getTime() / 864e5 | 0) % tellings.length]; const tonightScene = SCENE_BY_SLUG[tonight.slug] || 'forest';
   page('/', {
     cls: 'home',
-    body: `<section class="hero"><div class="fog fog1"></div><div class="fog fog2"></div><div class="fog fog3"></div><div class="vignette"></div>
-<div class="wrap hero-in"><p class="kicker">${esc(cfg.kicker)}</p><h1>THE FORBIDDEN<br>ARCHIVE</h1><p class="sub">${esc(cfg.subtitle)}</p><p class="epi">“${esc(cfg.epigraph)}”</p>
-<form class="hero-search" role="search" onsubmit="return false"><input id="hero-search" type="search" placeholder="Search every known entity…" autocomplete="off" aria-label="Search every known entity"><button type="button" id="hero-search-btn">Search</button></form>
-<p class="taglines" id="taglines" data-lines='${esc(JSON.stringify(cfg.taglines))}'>${esc(cfg.taglines[0])}</p>
-<p class="cta">${A('/archive/', 'Enter the archive', 'class="btn primary"')} ${A('/descent/', '⟁ Random descent', 'class="btn"')}</p>
-<ul class="stats"><li><b>${totals.entities}</b> dossiers</li><li><b>${totals.claims}</b> tagged claims</li><li><b>${totals.sources}</b> source records</li><li><b>${totals.cases}</b> case files</li><li><b>${queue.length}</b> in the research queue</li></ul></div></section>
+    body: `<section class="hero cinema">${sceneSvg('kritzaar-home', 'forest')}<div class="fog fog1"></div><div class="fog fog2"></div><div class="fog fog3"></div><div class="vignette"></div><div class="eyes" id="eyes" aria-hidden="true"></div>
+<div class="wrap hero-in"><p class="kicker">${esc(cfg.kicker)}</p><h1>THE FORBIDDEN<br>ARCHIVE</h1><p class="sub">Some stories are better heard in the dark.</p>
+<p class="cta"><a class="btn primary big" href="${u(`/entity/${tonight.slug}/listen/`)}" id="tonight-btn">▶ Begin tonight’s telling</a> ${A('/listen/', 'All tellings', 'class="btn"')}</p>
+<p class="small muted">Headphones recommended · contains disturbing themes · narrated horror, then the evidence behind it</p><p id="continue-slot"></p>
+<p class="taglines" id="taglines" data-lines='${esc(JSON.stringify(cfg.taglines))}'>${esc(cfg.taglines[0])}</p></div></section>
+<section class="wrap block tonight"><p class="kicker">Tonight’s telling · ${esc(tonight.name)}</p><div class="tonight-in"><div class="tn-art">${sceneSvg(tonight.id, tonightScene)}</div><div><h2>${esc(tonight.story.title)}</h2><p class="thook big">${esc(tonight.story.hook)}</p><ol class="mini-rules">${tonight.story.rules.slice(0, 3).map(r => `<li>${esc(r)}</li>`).join('')}</ol><p>${A(`/entity/${tonight.slug}/listen/`, '▶ Listen — ' + tonight.eps[0].minutes + ' min', 'class="btn primary"')} ${A(`/entity/${tonight.slug}/`, 'Open the file', 'class="btn"')}</p></div></div></section>
+<section class="wrap block"><div class="sec-head"><h2 class="sec">The listening room</h2>${A('/listen/', 'All tellings →', 'class="more"')}</div><div class="tgrid">${tellings.map(e => tellingCard(e, { u })).join('')}</div></section>
+<section class="wrap block three"><div><h3>1 · Listen</h3><p>Every entity begins as a story written to be heard. No page of text. Press play.</p></div><div><h3>2 · Witness the evidence</h3><p>Seven more episodes bring the documents, witnesses and variations in as you listen.</p></div><div><h3>3 · Discover the truth</h3><p>Each telling ends by separating what is documented, what is folklore, and what the archive invented.</p></div></section>
 <section class="wrap block"><h2 class="sec">Entity of the day</h2>${feat}</section>
 <section class="wrap block"><div class="sec-head"><h2 class="sec">Explore the classifications</h2>${A('/classifications/', 'All twelve →', 'class="more"')}</div>
 <div class="grid cls">${classifications.map(c => `<a class="card cls-card" href="${u(`/classifications/${c.slug}/`)}"><span class="num mono">${String(c.n).padStart(2, '0')}</span><span class="glyph big">${esc(c.glyph)}</span><h3>${esc(c.name)}</h3><p class="muted">${plural(byClass[c.slug].length, 'dossier')} · ${queue.filter(q => q.classification === c.slug).length} queued</p></a>`).join('')}</div></section>
-<section class="wrap block"><div class="sec-head"><h2 class="sec">Recently added dossiers</h2>${A('/archive/', 'Entity archive →', 'class="more"')}</div><div class="grid ents">${recent.slice(0, 4).map(entityCard).join('')}</div></section>
+<section class="wrap block"><div class="sec-head"><h2 class="sec">The files behind the stories</h2>${A('/archive/', 'Entity archive →', 'class="more"')}</div><div class="grid ents">${recent.slice(0, 4).map(entityCard).join('')}</div></section>
 <section class="wrap block"><div class="sec-head"><h2 class="sec">Historical documents &amp; discoveries</h2>${A('/library/', 'Historical library →', 'class="more"')}</div>
 <div class="parch-list">${docs.map(s => `<a class="parch-row" href="${u(`/library/${s.id}/`)}"><span class="mono">${levelBadge(s.level)}</span><span><b>${esc(s.title)}</b><br><small>${esc(s.author)} · ${esc(s.date)}</small></span><span class="small">${esc(sourceTypeLabel(s.type))}</span></a>`).join('')}</div></section>
 <section class="wrap block"><div class="sec-head"><h2 class="sec">Case files</h2>${A('/cases/', 'All cases →', 'class="more"')}</div><div class="grid cases">${cases.slice(0, 3).map(caseCard).join('')}</div></section>
@@ -184,6 +193,7 @@ function entityPage(e) {
 <div><p class="mono id">ENTITY ID: ${e.id} • ${esc(e.traditions.join(' / ').toUpperCase())}</p><h1>${esc(e.name.toUpperCase())}</h1><blockquote class="tagline">${esc(e.tagline)}</blockquote><p class="lead">${esc(e.summary)}</p>
 <p>${verifBadge(e.verification)} <span class="small muted">${esc(e.verification.note)}</span></p>${sens}
 <table class="idtable"><tbody>${idTable}</tbody></table></div></div></section>
+${e.story ? `<section class="wrap listen-banner"><div><p class="kicker">Listen first</p><h2>${esc(e.story.title)}</h2><p class="thook">${esc(e.story.hook)}</p></div><div><a class="btn primary big" href="${u(`/entity/${e.slug}/listen/`)}">▶ Listen to the telling</a><p class="small muted">8 narrated episodes · everything below is the evidence behind them.</p></div></section>` : ''}
 <div class="wrap dossier"><aside class="toc" aria-label="Dossier contents"><p class="mono small">DOSSIER CONTENTS</p><ul>${tocGroups}</ul><p class="small"><a href="#leads">Open research leads</a></p></aside>
 <div class="dbody"><div class="tagbar" role="group" aria-label="Filter claims by tag"><span class="small muted">Show only:</span>${legend}<button class="tagf clear" id="tag-clear" hidden>Clear</button></div>
 ${sectionsHtml}${bib}${leadsHtml}</div></div>`
@@ -397,7 +407,7 @@ const searchIdx = [
 fs.mkdirSync(path.join(DIST, 'data'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'data/search.json'), JSON.stringify(searchIdx));
 fs.writeFileSync(path.join(DIST, 'data/entities.json'), JSON.stringify(entities.map(e => ({ id: e.id, slug: e.slug, name: e.name, names: e.names, classifications: e.classifications, traditions: e.traditions, regions: e.regions, claims: e.counts.claims, sources: e.counts.sources, verification: e.verification.status }))));
-const urls = ['/', '/archive/', '/classifications/', '/map/', '/library/', '/cases/', '/timeline/', '/network/', '/research/', '/about/', ...classifications.map(c => `/classifications/${c.slug}/`), ...entities.map(e => `/entity/${e.slug}/`), ...cases.map(c => `/cases/${c.slug}/`), ...sources.map(s => `/library/${s.id}/`)];
+const urls = ['/', '/listen/', '/archive/', '/classifications/', '/map/', '/library/', '/cases/', '/timeline/', '/network/', '/research/', '/about/', ...classifications.map(c => `/classifications/${c.slug}/`), ...entities.map(e => `/entity/${e.slug}/`), ...entities.filter(e => e.story).map(e => `/entity/${e.slug}/listen/`), ...cases.map(c => `/cases/${c.slug}/`), ...sources.map(s => `/library/${s.id}/`)];
 if (ctx.siteUrl) fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(p => `<url><loc>${ctx.siteUrl.replace(/\/$/, '') + u(p)}</loc><lastmod>${buildDate}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: ${u('/admin/')}\n${ctx.siteUrl ? `Sitemap: ${ctx.siteUrl.replace(/\/$/, '')}${u('/sitemap.xml')}\n` : ''}`);
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');

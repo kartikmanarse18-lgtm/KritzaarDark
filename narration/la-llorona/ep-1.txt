@@ -1,0 +1,63 @@
+# La Llorona — Episode 1: The Telling
+# Direction: dread is 1 (calm) to 5 (terror). Lower and slower as it rises. [pause] marks a held silence.
+
+[00 · dread 1] Do Not Go to the River
+
+[01 · dread 1] A dramatised telling. The opening is documented: the weeping-woman omen recorded in the Florentine Codex. Everything after it is a retelling of the widespread folk legend in this dossier; the characters are invented.
+
+[02 · dread 1] Before the Spaniards came, the old books say, there were omens.
+
+[03 · dread 2] A comet in the daytime sky. A temple that burned without fire. And one more, the sixth, that the people of the lake city never forgot: a woman who went through the streets in the night, weeping aloud. My children, she cried. Where shall I take you? We must go far away.
+
+[04 · dread 3] Nobody saw her face. They only heard. And in the morning they found their doors still barred and their sleeping children counted and safe — and went on being afraid.
+
+[05 · dread 1] Five hundred years later, in a village where the river bends below the church, a grandmother said the same thing to a boy who was not listening.
+
+[06 · dread 2] "Do not go to the water after the bells. She walks there."
+
+[07 · dread 2] Mateo was eleven. He had a friend on the far bank and a bet to win, and the river was only a river, brown and slow, with frogs in it. At the ninth bell he crept out through the kitchen, past the sleeping dog that did not stir, and went down the path between the cane.
+
+[08 · dread 3] The night smelled of wet earth. That was the first strange thing. It had not rained in a month.
+
+[09 · dread 3] He reached the bank. Black water, black cane, a slice of moon. And then, from across the river, so soft he thought it was his own breathing, he heard it.
+
+[10 · dread 4] "¡Ay, mis hijos!"
+[pause]
+[11 · dread 4] A woman's voice, raw from crying, cracked down the middle. Mateo stood very still. She was on the far bank. He looked. Reeds. Mud. Nothing white.
+[pause]
+[12 · dread 4] "¡Ay, mis hijos! ¿Dónde están mis hijos?"
+[pause]
+[13 · dread 5] It came from behind him.
+[pause]
+[14 · dread 5] He turned. The cane behind the path moved, and was still. The voice came again from the left, and then from the right, and then from the water in front of him, as if the entire riverbank were a throat and every reed had learned the same grief. And in the water — now he saw it — there was a rock that had not been there before, and on the rock a woman sat with her back to him.
+[pause]
+[15 · dread 5] White dress. Black hair, wet, running down to the surface of the river and into it, and he could not see where hair ended and water began. Her shoulders shook as she cried, and the weeping was the most awful sound he had ever heard, because it was real. Whatever else she was, she was truly, truly grieving.
+[pause]
+[16 · dread 5] "Have you seen my children?" she asked, without turning.
+[pause]
+[17 · dread 5] Mateo's mouth was open. He could not close it. Everything his grandmother had said went out of his head except one thing: do not say no.
+[pause]
+[18 · dread 5] "No," said Mateo, because he was eleven, and because it was true.
+[pause]
+[19 · dread 5] She turned her head. He did not see her face. He saw the darkness where a face should be, the way you see the dark of a well, and he heard her say, very gently, with the relief of someone who has finally been given what she asked for: "Then you will do."
+[pause]
+[20 · dread 4] A hand closed on his collar. Not hers. A man's: his uncle's, dragging him up the bank by the shirt, swearing, praying, hauling him through the cane so fast that Mateo's feet barely touched the ground. Behind them the weeping rose to a scream and stopped.
+[pause]
+[21 · dread 3] His grandmother never scolded him. She only held his face in both hands for a very long time. Then she showed him the soles of his feet.
+
+[22 · dread 5] They were wet. They were wet to the ankle. They had been wet, he understood, the whole time he stood on dry ground, and the water was cold, and it smelled of the river, and it was not draining away.
+[pause]
+[23 · dread 5] Mateo is an old man now. He has never crossed a bridge. He has never lived near water, and in the nights when his own grandchildren cry, he is always the first one up, checking the floor beside their cots. Looking for small, wet footprints, leading in.
+[pause]
+[24 · dread 1] The telling ends here. Now: what in it was real?
+
+[25 · dread 1] The old texts say: The sixth omen of the Florentine Codex (Book 12): a woman heard weeping at night, crying out about her children, before the Spaniards' arrival.
+
+[26 · dread 1] The folklore says: The legend of a woman who drowned her children and wanders by water at night, weeping, and takes children who stay out late.
+
+[27 · dread 1] The folklore says: Parents use the story to keep children away from the river after dark.
+
+[28 · dread 1] This is disputed. Whether the Codex omen and the folk legend are the same figure is debated.
+
+[29 · dread 1] In fiction: Mateo, the village and the wet footprints are invented.
+
