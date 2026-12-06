@@ -1,0 +1,187 @@
+{
+ "id": "KTZ-ENT-0004",
+ "slug": "pazuzu",
+ "name": "Pazuzu",
+ "names": [
+  {"name": "Pazuzu", "lang": "akk", "script": "Latin (transliterated)", "kind": "primary (Akkadian)"},
+  {"name": "Pazuzu, son of Hanbi", "lang": "akk", "script": "Latin (transliterated)", "kind": "title on inscriptions (spelling of the father's name varies: Hanbi / Hanbu)"}
+ ],
+ "tagline": "A demon-king whose face was meant to turn demons away.",
+ "summary": "A Mesopotamian wind-demon, attested in Assyrian and Babylonian art and inscriptions of the first millennium BCE, who was invoked as a protector against the child-harming demoness Lamashtu — and later became a screen villain.",
+ "classifications": ["demons-infernal", "angels-guardians"],
+ "primary_classification": "demons-infernal",
+ "entity_type": "Wind-demon / protective demon",
+ "traditions": ["Assyrian", "Babylonian", "Mesopotamian"],
+ "region_label": "Ancient Mesopotamia",
+ "regions": [
+  {"country": "Iraq", "iso": "368", "lat": 33.3, "lon": 44.4, "note": "Modern territory of the Assyrian and Babylonian heartlands. Objects are also held in museums worldwide."}
+ ],
+ "earliest_period": "ancient",
+ "earliest_documented": {"year": -800, "label": "1st millennium BCE (approx.) — securely datable amulets, statuettes and inscriptions; earlier origins are unknown or debated."},
+ "added": "2026-12-05",
+ "verification": {"status": "draft", "note": "Editorial draft. Dates of individual objects and inscription wording must be confirmed against Heeßel (2002) and museum catalogues."},
+ "sensitivity": {"level": "standard", "note": "Ancient religion, no living community claim; the key editorial risk is the modern film's rewriting of the figure as a purely evil possessor."},
+ "origin_timeline": [
+  {"era": "ancient", "status": "documented", "claims": [["D", "Pazuzu is attested in Mesopotamia in the first millennium BCE by statuettes, heads, amulets and inscriptions. Securely datable examples cluster in the Neo-Assyrian period; earlier origins are unknown.", ["heessel-2002", "black-green-1992"], {"note": "Verify dating."}]]},
+  {"era": "early-written", "status": "documented", "claims": [["D", "Inscriptions on statuettes name Pazuzu as son of Hanbi and as king of wind-demons. Textual sources associate him with Lamashtu, against whom amulets were used.", ["heessel-2002", "wiggermann-2000"]]]},
+  {"era": "medieval", "status": "unknown", "claims": [["U", "After the end of Mesopotamian cuneiform culture, the figure is effectively lost. No continuous tradition into the medieval period is documented.", []]]},
+  {"era": "c19-20", "status": "documented", "claims": [["D", "Excavation and museum collection from the 19th century onward brought Pazuzu objects to European and American museums, where the Louvre's bronze is among the best known.", ["louvre-pazuzu"]]]},
+  {"era": "modern", "status": "documented", "claims": [["X", "William Peter Blatty's novel The Exorcist (1971) and William Friedkin's 1973 film make Pazuzu the demon of possession in popular culture, a role not found in Mesopotamian evidence.", ["blatty-1971", "film-exorcist-1973"]]]}
+ ],
+ "sections": {
+  "identity": {
+   "claims": [
+    ["D", "Pazuzu is a Mesopotamian demon associated with wind, attested in first-millennium BCE Assyrian and Babylonian objects and texts.", ["heessel-2002", "black-green-1992"]],
+    ["M", "Classification here: Demons & Infernal Entities (primary) and Angels, Guardians & Otherworldly Beings (secondary), reflecting his dual role as demon and protector.", ["black-green-1992"]]
+   ]
+  },
+  "etymology": {
+   "claims": [
+    ["U", "The meaning of the name Pazuzu has not been convincingly established in the sources consulted; no etymology is endorsed here.", [], {"needs_source": true}]
+   ]
+  },
+  "origin": {
+   "claims": [
+    ["U", "Pazuzu's earliest origin is unknown. The securely datable evidence is first-millennium BCE.", ["heessel-2002"]],
+    ["D", "Inscriptions on some statuettes present him as son of Hanbi, king of the evil wind-demons.", ["heessel-2002", "black-green-1992"], {"note": "Verify spelling and wording."}]
+   ]
+  },
+  "history": {
+   "claims": [
+    ["D", "Pazuzu images — heads, statuettes and amulets — are a first-millennium BCE phenomenon in Mesopotamia and were used in protective magic.", ["heessel-2002"]],
+    ["D", "His use against Lamashtu, a demoness feared for harming mothers and infants, is described in Lamashtu texts and plaques.", ["wiggermann-2000", "heessel-2002"]],
+    ["X", "In 1971–73 The Exorcist reintroduced Pazuzu to the public as a possessing evil spirit.", ["blatty-1971", "film-exorcist-1973"]]
+   ]
+  },
+  "geography": {
+   "claims": [
+    ["D", "Objects come principally from the Assyrian and Babylonian heartlands (modern Iraq) and are now in museums in Europe, North America and the Middle East.", ["louvre-pazuzu", "heessel-2002"]]
+   ]
+  },
+  "appearance": {
+   "claims": [
+    ["D", "Depicted with a canine-like face, bulging eyes, scaly body, wings, taloned feet and often a scorpion tail and an erect penis in some depictions; shown standing or as a head.", ["black-green-1992", "louvre-pazuzu"], {"note": "Verify details."}]
+   ]
+  },
+  "nature": {
+   "claims": [
+    ["D", "In Mesopotamian sources he is a demon (a being from the underworld and the winds) whose power could be used apotropaically — to ward off other evils.", ["black-green-1992", "heessel-2002"]],
+    ["M", "He therefore does not fit the modern category of 'evil demon' as used in later Judaeo-Christian demonology.", ["black-green-1992"]]
+   ]
+  },
+  "behaviour": {
+   "claims": [
+    ["T", "Inscriptions and associated texts describe him as a wind-demon and king of winds, associated with the destructive winds that cause famine and disease.", ["heessel-2002"], {"note": "Verify which wind (southwest) is named in which text."}]
+   ]
+  },
+  "powers": {
+   "claims": [
+    ["T", "Powers described in texts and objects include controlling winds and driving away other malevolent beings, especially Lamashtu.", ["heessel-2002", "wiggermann-2000"]]
+   ]
+  },
+  "weaknesses": {
+   "claims": [
+    ["U", "No weaknesses are documented in Mesopotamian sources. In The Exorcist the character is defeated by Christian exorcism, a modern invention.", ["film-exorcist-1973"]]
+   ]
+  },
+  "manifestations": {
+   "claims": [
+    ["T", "Pazuzu's presence is usually evoked through the amulet or statue itself, which was hung in homes or worn by pregnant women and mothers.", ["heessel-2002"], {"note": "Verify."}]
+   ]
+  },
+  "habitat": {
+   "claims": [
+    ["T", "Associated with mountains, winds and the underworld in text and inscription.", ["heessel-2002"]]
+   ]
+  },
+  "victims": {
+   "claims": [
+    ["D", "In Mesopotamian sources the victims of Pazuzu are not the focus; his protective role shielded the vulnerable (mothers and infants) from Lamashtu.", ["wiggermann-2000"]]
+   ]
+  },
+  "encounters": {
+   "claims": [
+    ["U", "No reported 'encounters' in the folklore sense are documented from antiquity. Modern 'encounters' arise only in fiction and in later occult writing.", []]
+   ]
+  },
+  "famous-cases": {
+   "claims": [
+    ["X", "The 1973 film and its aftermath are treated in a case file on how the figure was reinterpreted.", ["film-exorcist-1973"]]
+   ]
+  },
+  "rituals": {
+   "claims": [
+    ["D", "Pazuzu objects were used in apotropaic magic: heads and statuettes in houses, amulets worn on the body, and Lamashtu plaques bearing his image.", ["heessel-2002", "wiggermann-2000"]]
+   ]
+  },
+  "protection": {
+   "claims": [
+    ["D", "Pazuzu was the protective figure used against Lamashtu rather than something that people needed protection from.", ["wiggermann-2000"]]
+   ]
+  },
+  "variations": {
+   "claims": [
+    ["D", "Surviving objects vary in size and form: free-standing statuettes, heads, pendants and plaques.", ["louvre-pazuzu", "heessel-2002"]]
+   ]
+  },
+  "related-entities": {
+   "claims": [
+    ["D", "Lamashtu is his principal antagonist in the sources; other Mesopotamian demons and protective figures form his wider context.", ["black-green-1992", "wiggermann-2000"]]
+   ]
+  },
+  "religious-context": {
+   "claims": [
+    ["D", "Part of Mesopotamian magical and religious practice in which demons could be invoked or placated; there is no known cult of worship of Pazuzu as a deity.", ["heessel-2002"], {"note": "Verify."}]
+   ]
+  },
+  "literature": {
+   "claims": [
+    ["X", "The Exorcist (Blatty, 1971) is the principal modern literary source of Pazuzu's fame.", ["blatty-1971"]]
+   ]
+  },
+  "historical-records": {
+   "claims": [
+    ["D", "Inscriptions on Pazuzu statuettes and Lamashtu texts are the primary ancient written records.", ["heessel-2002", "wiggermann-2000"]]
+   ]
+  },
+  "academic-research": {
+   "claims": [
+    ["M", "Heeßel (2002) is the standard monograph; Black & Green (1992) is the accessible overview; Wiggermann (2000) clarifies the Lamashtu relationship.", ["heessel-2002", "black-green-1992", "wiggermann-2000"]]
+   ]
+  },
+  "modern-culture": {
+   "claims": [
+    ["X", "The Exorcist (novel 1971, film 1973) casts Pazuzu as the possessing demon; this has largely replaced the historical figure in public awareness.", ["blatty-1971", "film-exorcist-1973"]]
+   ]
+  },
+  "bibliography": {"claims": []}
+ },
+ "versions": [
+  {"label": "Mesopotamian protective demon", "kind": "regional", "era": "1st millennium BCE", "summary": "A wind-demon king whose image protected homes, mothers and infants against Lamashtu.", "src": ["heessel-2002", "wiggermann-2000"]},
+  {"label": "Museum and archaeological interpretation", "kind": "literary", "era": "19th century to present", "summary": "Objects excavated and studied as examples of apotropaic magic.", "src": ["louvre-pazuzu", "black-green-1992"]},
+  {"label": "Modern horror-film interpretation", "kind": "modern-media", "era": "1971–1973 onwards", "summary": "A malevolent possessing demon; a role not supported by ancient evidence.", "src": ["blatty-1971", "film-exorcist-1973"]}
+ ],
+ "features": [
+  {"feature": "Son of Hanbi / king of wind-demons", "first_year": -800, "label": "1st millennium BCE (inscriptions)", "src": ["heessel-2002"]},
+  {"feature": "Protector against Lamashtu", "first_year": -800, "label": "1st millennium BCE", "src": ["wiggermann-2000"]},
+  {"feature": "Demon of possession", "first_year": 1971, "label": "1971 (Blatty's novel)", "src": ["blatty-1971"]}
+ ],
+ "timeline": [
+  {"year": -800, "precision": "circa", "label": "Pazuzu statuettes and amulets", "text": "First-millennium BCE objects, with inscriptions naming Pazuzu.", "tag": "D", "src": ["heessel-2002", "louvre-pazuzu"], "first_appearance": true},
+  {"year": 1971, "precision": "year", "label": "The Exorcist (novel)", "text": "Pazuzu becomes the possessing demon of fiction.", "tag": "X", "src": ["blatty-1971"], "case": "pazuzu-exorcist"},
+  {"year": 1973, "precision": "year", "label": "The Exorcist (film)", "text": "Film release; global audience for the figure.", "tag": "X", "src": ["film-exorcist-1973"], "case": "pazuzu-exorcist"},
+  {"year": 2002, "precision": "year", "label": "Heeßel's Pazuzu monograph", "text": "Standard scholarly study.", "tag": "M", "src": ["heessel-2002"]}
+ ],
+ "passages": [
+  {"id": "pazuzu-inscription", "source": "heessel-2002", "locator": "Statuette inscriptions — to be located", "original": null, "original_lang": "akk", "translation": null, "status": "pending-transcription", "note": "Research task: transcribe and translate a Pazuzu statuette inscription from a museum catalogue with rights cleared; record the museum, object number and the translator.", "highlights": []}
+ ],
+ "relationships": [
+  {"to": "lamashtu", "type": "opposed", "note": "Pazuzu amulets were used against Lamashtu."},
+  {"to": "asmodeus", "type": "related", "note": "A demon of later Judaeo-Christian demonology; no historical connection claimed."}
+ ],
+ "locations": [{"name": "Nineveh / Nimrud region", "lat": 36.36, "lon": 43.15}, {"name": "Babylon", "lat": 32.54, "lon": 44.42}],
+ "leads": [
+  {"text": "Obtain inventory numbers, dates and inscriptions for Pazuzu objects in the Louvre, British Museum and other collections, with image rights noted."},
+  {"text": "Confirm the 'southwest wind' attribution and the spelling of Hanbi/Hanbu in Heeßel (2002)."}
+ ]
+}

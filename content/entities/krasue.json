@@ -1,0 +1,192 @@
+{
+ "id": "KTZ-ENT-0006",
+ "slug": "krasue",
+ "name": "The Krasue",
+ "names": [
+  {"name": "Krasue", "lang": "th", "script": "Latin", "kind": "romanised Thai (phi krasue)"},
+  {"name": "กระสือ", "lang": "th", "script": "Thai", "kind": "Thai script (to verify)"},
+  {"name": "Kasu", "lang": "lo", "script": "Latin", "kind": "Lao cognate (to verify)"},
+  {"name": "Ahp", "lang": "km", "script": "Latin", "kind": "Khmer cognate (to verify)"}
+ ],
+ "tagline": "A floating head, a trailing glow, a hunger for what is unclean.",
+ "summary": "A female spirit of mainland Southeast Asian folklore, usually described as a woman whose head detaches at night and flies with trailing internal organs, often glowing — related to the Malay penanggalan.",
+ "classifications": ["ghosts-human-spirits", "undead-death"],
+ "primary_classification": "ghosts-human-spirits",
+ "entity_type": "Female spirit / detached-head being",
+ "traditions": ["Thai", "Lao", "Khmer"],
+ "region_label": "Mainland Southeast Asia",
+ "regions": [
+  {"country": "Thailand", "iso": "764", "lat": 13.75, "lon": 100.5},
+  {"country": "Laos", "iso": "418", "lat": 17.97, "lon": 102.6},
+  {"country": "Cambodia", "iso": "116", "lat": 11.56, "lon": 104.9}
+ ],
+ "earliest_period": "c19-20",
+ "earliest_documented": {"year": 1900, "label": "Not established for the krasue itself. Skeat (1900) is the earliest located source for the related Malay penanggalan; Thai-language sources remain to be searched."},
+ "added": "2026-12-05",
+ "verification": {"status": "draft", "note": "Thin-evidence draft. Few sources are cited; many claims are flagged as needing sources. Thai- and Khmer-language scholarship should be consulted before verification."},
+ "sensitivity": {"level": "standard", "note": "Thai, Lao and Khmer folk belief intersects with Buddhist and spirit-cult practice. Accounts of 'a woman cursed for dark magic' reflect cultural attitudes to women and should be recorded neutrally."},
+ "origin_timeline": [
+  {"era": "ancient", "status": "unknown", "claims": [["U", "No datable origin is known. Detached-head female spirits occur across mainland and maritime Southeast Asia, and any relationship between them has not been demonstrated.", []]]},
+  {"era": "early-written", "status": "unknown", "claims": [["U", "No pre-19th-century written description of the krasue has been located by this archive; Thai and Khmer manuscript and literary sources remain to be searched.", []]]},
+  {"era": "medieval", "status": "unknown", "claims": [["U", "No datable medieval account has been identified.", []]]},
+  {"era": "c19-20", "status": "documented", "claims": [["T", "The related Malay penanggalan — a woman whose head flies off with trailing organs — is described in English ethnography by 1900.", ["skeat-1900"]], ["T", "Thai folklorist Phya Anuman Rajadhon wrote essays on Thai folk belief and spirits; whether and how he discusses the krasue must be confirmed.", ["anuman-1968"], {"note": "Verify."}]]},
+  {"era": "modern", "status": "documented", "claims": [["X", "Thai cinema and television feature the krasue as a recurring horror figure, including Inhuman Kiss (2019), which reimagines her as a tragic romantic character.", ["film-inhuman-kiss-2019"]], ["E", "Modern 'sightings' of glowing lights attributed to krasue are reported in rural Thai communities.", [], {"needs_source": true}]]}
+ ],
+ "sections": {
+  "identity": {
+   "claims": [
+    ["F", "The krasue (Thai: กระสือ, phi krasue) is a female spirit in Thai folklore, and related figures are found in Lao and Khmer tradition.", ["anuman-1968"], {"note": "Verify."}],
+    ["M", "Classification here: Ghosts & Human Spirits (primary) and Undead & Death-Related Entities. The archive classifies; the tradition does not.", []]
+   ]
+  },
+  "etymology": {
+   "claims": [
+    ["U", "The origin of the word 'krasue' is not established in the sources consulted; no etymology is endorsed here.", [], {"needs_source": true}]
+   ]
+  },
+  "origin": {
+   "claims": [
+    ["U", "Origin unknown. Some tellings say the krasue was a woman who practised dark magic or incurred a curse; others describe a hereditary or contagious condition.", [], {"needs_source": true}]
+   ]
+  },
+  "history": {
+   "claims": [
+    ["T", "The related penanggalan is documented in English by 1900.", ["skeat-1900"]],
+    ["X", "From the late 20th century the krasue appears in Thai cinema and television.", ["film-inhuman-kiss-2019"]],
+    ["U", "The history of the krasue before the 20th century cannot be traced from the sources consulted.", []]
+   ]
+  },
+  "geography": {
+   "claims": [
+    ["F", "Reported in Thailand, Laos and Cambodia, with related beings in Malay and Philippine tradition.", ["skeat-1900"]]
+   ]
+  },
+  "appearance": {
+   "claims": [
+    ["F", "By day she appears as an ordinary woman. At night her head separates from her body, trailing her heart, stomach and intestines, and glows with an eerie light.", [], {"needs_source": true}]
+   ]
+  },
+  "nature": {
+   "claims": [
+    ["F", "Described as a hungry spirit that feeds on blood, raw flesh or filth; accounts differ about whether she chooses her fate.", [], {"needs_source": true}]
+   ]
+  },
+  "behaviour": {
+   "claims": [
+    ["F", "Roams at night near villages in search of food, particularly raw meat, blood, animals and excrement; attacks vulnerable people and livestock in some accounts.", [], {"needs_source": true}]
+   ]
+  },
+  "powers": {
+   "claims": [
+    ["F", "Flight (of the detached head), a glow that can look like a will-o'-the-wisp, and in some accounts the ability to cause illness.", [], {"needs_source": true}]
+   ]
+  },
+  "weaknesses": {
+   "claims": [
+    ["F", "Thorny plants or fishing nets placed around a house are said to entangle her trailing entrails.", [], {"needs_source": true}],
+    ["F", "If her body is found and moved or damaged during the night, the head cannot rejoin it and she dies.", [], {"needs_source": true}]
+   ]
+  },
+  "manifestations": {
+   "claims": [
+    ["F", "A glowing light seen floating at night, and an eerie, bad smell.", [], {"needs_source": true}]
+   ]
+  },
+  "habitat": {
+   "claims": [
+    ["F", "Villages, rice fields, rural paths and the edges of settlements.", [], {"needs_source": true}]
+   ]
+  },
+  "victims": {
+   "claims": [
+    ["F", "Livestock, newborns and sleeping people; the most vulnerable are described as women in childbirth and the sick.", [], {"needs_source": true}]
+   ]
+  },
+  "encounters": {
+   "claims": [
+    ["E", "Rural 'sightings' of glowing lights, and household accounts of krasue near homes, are reported in Thai communities; none verified.", [], {"needs_source": true}]
+   ]
+  },
+  "famous-cases": {
+   "gap": "No archival case has been identified. This is an open research task, not a finding that none exists.",
+   "claims": []
+  },
+  "rituals": {
+   "claims": [
+    ["F", "Household protection may include thorny branches, monks' blessings and spirit-house offerings; details need sourcing.", [], {"needs_source": true}]
+   ]
+  },
+  "protection": {
+   "claims": [
+    ["F", "Thorny branches or fishing nets around the house; keeping clean; Buddhist protective rites.", [], {"needs_source": true}]
+   ]
+  },
+  "variations": {
+   "claims": [
+    ["F", "The Lao kasu and Khmer ahp are related figures; the Malay penanggalan is a close parallel, and the Philippine manananggal differs in important respects.", ["skeat-1900"], {"note": "Verify each against sources."}],
+    ["M", "Modern Thai media sometimes sort krasue and related spirits into a standard set, erasing local differences.", ["film-inhuman-kiss-2019"]]
+   ]
+  },
+  "related-entities": {
+   "claims": [
+    ["F", "Penanggalan (Malay), Manananggal (Philippines) and Ahp (Cambodia) are the closest parallels; Mae Nak is an unrelated Thai ghost.", ["skeat-1900"]]
+   ]
+  },
+  "religious-context": {
+   "claims": [
+    ["M", "Belief in phi (spirits) coexists with Theravada Buddhism in Thailand, forming a layered religious system in which spirit belief is common.", ["anuman-1968"], {"note": "Verify."}]
+   ]
+  },
+  "literature": {
+   "claims": [
+    ["U", "Thai literary mentions have not been catalogued.", []]
+   ]
+  },
+  "historical-records": {
+   "gap": "No archival or newspaper record has been located yet.",
+   "claims": []
+  },
+  "academic-research": {
+   "claims": [
+    ["U", "Academic work on Thai spirit belief exists, but specific studies of the krasue have not been catalogued here.", []]
+   ]
+  },
+  "modern-culture": {
+   "claims": [
+    ["X", "Inhuman Kiss (Sai Krasue, 2019) is a Thai film that recasts a krasue as a tragic romantic character.", ["film-inhuman-kiss-2019"]]
+   ]
+  },
+  "bibliography": {"claims": []}
+ },
+ "versions": [
+  {"label": "Older regional description", "kind": "regional", "era": "Before the 20th century (undated)", "summary": "A woman whose head detaches at night and flies, trailing organs. Not yet traced to a dated written source.", "src": []},
+  {"label": "English-language ethnography of a close parallel", "kind": "literary", "era": "c. 1900", "summary": "Skeat's description of the penanggalan as a flying head with trailing organs.", "src": ["skeat-1900"]},
+  {"label": "Modern horror-film interpretation", "kind": "modern-media", "era": "20th–21st century", "summary": "The krasue as a horror villain and, in Inhuman Kiss, a tragic heroine.", "src": ["film-inhuman-kiss-2019"]}
+ ],
+ "features": [
+  {"feature": "Detached flying head with trailing organs", "first_year": 1900, "label": "1900 (Skeat, for the Malay penanggalan)", "src": ["skeat-1900"], "note": "Earliest located for a related being, not for the krasue."},
+  {"feature": "Glowing light", "first_year": null, "label": "Not yet traced", "src": []},
+  {"feature": "Tragic-romantic krasue on screen", "first_year": 2019, "label": "2019 (Inhuman Kiss)", "src": ["film-inhuman-kiss-2019"]}
+ ],
+ "timeline": [
+  {"year": 1900, "precision": "year", "label": "Skeat on the penanggalan", "text": "English-language description of a related being.", "tag": "T", "src": ["skeat-1900"], "first_appearance": true},
+  {"year": 1968, "precision": "year", "label": "Anuman Rajadhon's Essays on Thai Folklore", "text": "Pioneering study of Thai folk belief; relevance to the krasue to be confirmed.", "tag": "T", "src": ["anuman-1968"]},
+  {"year": 2019, "precision": "year", "label": "Inhuman Kiss", "text": "Thai film reimagines the krasue.", "tag": "X", "src": ["film-inhuman-kiss-2019"]}
+ ],
+ "passages": [
+  {"id": "skeat-penanggalan", "source": "skeat-1900", "locator": "Chapter on spirits — penanggalan; page to be confirmed", "original": null, "original_lang": "en", "translation": null, "status": "pending-transcription", "note": "Research task: transcribe Skeat's description of the penanggalan for comparison with later Thai descriptions of the krasue.", "highlights": []}
+ ],
+ "relationships": [
+  {"to": "penanggalan", "type": "variant", "note": "Close Malay parallel."},
+  {"to": "manananggal", "type": "related", "note": "Philippine being; differs in important respects."},
+  {"to": "ahp", "type": "variant", "note": "Khmer cognate (to verify)."},
+  {"to": "mae-nak", "type": "related", "note": "Unrelated Thai ghost often discussed alongside it."},
+  {"to": "pontianak", "type": "related", "note": "Regional neighbour. No direct descent claimed."}
+ ],
+ "locations": [{"name": "Thailand", "lat": 13.75, "lon": 100.5}],
+ "leads": [
+  {"text": "Search Thai-language sources and Thai folklore collections for the earliest dated krasue description."},
+  {"text": "Verify whether Anuman Rajadhon discusses the krasue, and where."},
+  {"text": "Find Khmer-language and Lao-language sources for ahp and kasu."}
+ ]
+}

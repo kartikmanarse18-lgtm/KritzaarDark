@@ -1,0 +1,58 @@
+{
+ "id": "KTZ-CASE-0007",
+ "slug": "founding-of-pontianak-1771",
+ "title": "The Founding of Pontianak",
+ "date_label": "1771",
+ "year": 1771,
+ "location": {
+  "name": "Kapuas–Landak confluence, West Kalimantan",
+  "country": "Indonesia",
+  "iso": "360"
+ },
+ "entities": [
+  "pontianak"
+ ],
+ "classification": "unexplained-cases",
+ "summary": "Tradition says that when Syarif Abdurrahman Alkadrie established a settlement here in 1771, ghosts disturbed his party and were driven off with cannon fire, and the city took the spirit's name.",
+ "context": "The founding of the city and the Qadriyah sultanate is a historical event; the ghost episode is local tradition. Both need sourcing in this dossier.",
+ "witnesses": [
+  {
+   "who": "Local tradition",
+   "account": "Retold in local histories and tourism; no primary account has been cited yet.",
+   "tag": "F",
+   "src": []
+  }
+ ],
+ "explanations": [
+  {
+   "label": "Local legend explaining the place name",
+   "argument": "The story explains why the city is named after the spirit.",
+   "for": "Typical of place-name legends.",
+   "against": "Competing etymologies may exist.",
+   "src": []
+  },
+  {
+   "label": "Real hardship on a frontier river site",
+   "argument": "Settlers faced fear and illness, rendered as spirits.",
+   "for": "Plausible context.",
+   "against": "Speculative.",
+   "src": []
+  }
+ ],
+ "timeline": [
+  {
+   "year": 1771,
+   "text": "Settlement founded (date to verify with a source)."
+  }
+ ],
+ "leads": [
+  {
+   "text": "Find a historical source for the 1771 founding and for the legend's earliest telling."
+  }
+ ],
+ "src": [],
+ "verification": {
+  "status": "draft",
+  "note": "Editorial draft; names, dates and quotations must be confirmed against primary records."
+ }
+}

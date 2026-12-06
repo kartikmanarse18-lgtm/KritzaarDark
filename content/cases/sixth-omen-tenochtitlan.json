@@ -1,0 +1,84 @@
+{
+ "id": "KTZ-CASE-0003",
+ "slug": "sixth-omen-tenochtitlan",
+ "title": "The Sixth Omen of Tenochtitlan",
+ "date_label": "Years before 1519; recorded c. 1545–1590s",
+ "year": 1550,
+ "location": {
+  "name": "Tenochtitlan (Mexico City)",
+  "country": "Mexico",
+  "iso": "484"
+ },
+ "entities": [
+  "la-llorona"
+ ],
+ "classification": "unexplained-cases",
+ "summary": "The Florentine Codex records a woman heard weeping at night among omens said to have preceded the Spanish arrival. It is the earliest widely cited parallel to La Llorona.",
+ "context": "Book 12 was compiled with Nahua informants after the conquest. Omens narrated after catastrophe may be shaped by hindsight and by the need to explain the fall of Tenochtitlan.",
+ "witnesses": [
+  {
+   "who": "Nahua informants of Sahagún",
+   "account": "A woman was heard weeping at night, lamenting for her children. Exact wording to be taken from the Nahuatl and translation.",
+   "tag": "T",
+   "src": [
+    "sahagun-florentine"
+   ]
+  }
+ ],
+ "explanations": [
+  {
+   "label": "A pre-conquest omen of Nahua tradition",
+   "argument": "A genuine pre-conquest belief about a weeping woman, linked to Cihuacoatl.",
+   "for": "Nahua informants.",
+   "against": "Retrospective telling.",
+   "src": [
+    "sahagun-florentine",
+    "loc-llorona-2021"
+   ]
+  },
+  {
+   "label": "Post-conquest narrative shaping",
+   "argument": "The omens were arranged after the fact to make sense of defeat.",
+   "for": "Compiled decades later.",
+   "against": "Does not rule out an earlier basis.",
+   "src": [
+    "sahagun-florentine"
+   ]
+  },
+  {
+   "label": "Unrelated to La Llorona",
+   "argument": "The modern drowned-children legend has other sources, such as Spanish tradition.",
+   "for": "Different story core.",
+   "against": "Shared weeping-woman motif.",
+   "src": [
+    "kirtley-1960",
+    "loc-llorona-2021"
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "year": 1519,
+   "text": "Spanish arrival, the event the omens are said to precede."
+  },
+  {
+   "year": 1550,
+   "text": "Recording of the Codex begins (approx.)."
+  }
+ ],
+ "leads": [
+  {
+   "text": "Add the Nahuatl text and a rights-cleared translation.",
+   "url": "https://florentinecodex.getty.edu/"
+  }
+ ],
+ "src": [
+  "sahagun-florentine",
+  "loc-llorona-2021",
+  "kirtley-1960"
+ ],
+ "verification": {
+  "status": "draft",
+  "note": "Editorial draft; names, dates and quotations must be confirmed against primary records."
+ }
+}

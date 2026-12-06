@@ -1,0 +1,30 @@
+{
+  "name": "forbidden-archive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@fontsource/cinzel": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/libre-baskerville": "^5.3.0",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node src/build.mjs",
+    "check": "node scripts/validate.mjs && node src/build.mjs && node scripts/check-links.mjs",
+    "dev": "node src/build.mjs && npx --yes http-server dist -p 8080 -c-1",
+    "research": "node scripts/research.mjs",
+    "promote": "node scripts/promote.mjs",
+    "queue": "node scripts/queue.mjs",
+    "test:research": "node scripts/research.mjs --name Vetala --tradition Indian --classification undead-death --out test/out --fixtures test/research-fixtures.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "Kritzaar \u2014 The Forbidden Archive: a sourced encyclopedia of folklore, spirits and unexplained history. Static site + GitHub Actions research pipeline."
+}

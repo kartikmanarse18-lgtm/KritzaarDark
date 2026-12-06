@@ -1,0 +1,44 @@
+name: Request a dossier
+description: Ask for a new entity to be researched. A research draft pull request is generated for human verification.
+title: "Research request: "
+labels: ["research-request"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Entity name
+      placeholder: e.g. Vetala
+    validations:
+      required: true
+  - type: input
+    id: tradition
+    attributes:
+      label: Tradition / region
+      placeholder: e.g. Hindu folklore, India
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Classification
+      options:
+        - Ghosts & Human Spirits
+        - Demons & Infernal Entities
+        - Mythological Monsters
+        - Nature & Forest Spirits
+        - Cursed Objects & Artifacts
+        - Haunted Places
+        - Rituals, Curses & Occult Traditions
+        - Sleep & Paranormal Phenomena
+        - Undead & Death-Related Entities
+        - Cosmic & Unknown Entities
+        - Angels, Guardians & Otherworldly Beings
+        - Unexplained Cases & Historical Accounts
+  - type: input
+    id: aliases
+    attributes:
+      label: Known aliases
+      description: Comma separated, any language or script.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Why this entity, and any sources you already know
+      description: Books, manuscripts, articles, community sources. Never paste copyrighted text.

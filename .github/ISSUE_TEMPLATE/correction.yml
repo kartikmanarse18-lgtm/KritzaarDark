@@ -1,0 +1,22 @@
+name: Report a correction or add a source
+description: Something is wrong, missing or unsourced in a dossier.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Dossier or page
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Title, author, date, page and a link. Do not paste copyrighted text.

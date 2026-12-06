@@ -1,0 +1,195 @@
+{
+ "id": "KTZ-ENT-0005",
+ "slug": "la-llorona",
+ "name": "La Llorona",
+ "names": [
+  {"name": "La Llorona", "lang": "es", "script": "Latin", "kind": "primary ('the weeping woman')"},
+  {"name": "The Weeping Woman", "lang": "en", "script": "Latin", "kind": "English translation"},
+  {"name": "La Siguanaba", "lang": "es", "script": "Latin", "kind": "related figure (Central America; to verify)"}
+ ],
+ "tagline": "Heard by the water before she is ever seen.",
+ "summary": "A weeping female ghost of Latin American and US Southwest tradition, most commonly said to wander by water mourning her lost children, with debated roots in Mesoamerican, Spanish and colonial-era sources.",
+ "classifications": ["ghosts-human-spirits"],
+ "primary_classification": "ghosts-human-spirits",
+ "entity_type": "Weeping female ghost",
+ "traditions": ["Mexican", "Latin American", "Chicano / Mexican-American"],
+ "region_label": "Mexico, Latin America and the US Southwest",
+ "regions": [
+  {"country": "Mexico", "iso": "484", "lat": 19.4, "lon": -99.1},
+  {"country": "United States", "iso": "840", "lat": 32.0, "lon": -106.0, "note": "Southwest and Mexican-American communities."},
+  {"country": "Guatemala", "iso": "320", "lat": 14.6, "lon": -90.5},
+  {"country": "Colombia", "iso": "170", "lat": 4.6, "lon": -74.1}
+ ],
+ "earliest_period": "medieval",
+ "earliest_documented": {"year": 1550, "label": "16th century — Sahagún's Florentine Codex records a weeping-woman omen said to have preceded the Spanish arrival; whether this is the same figure is debated."},
+ "added": "2026-12-05",
+ "verification": {"status": "draft", "note": "Editorial draft. Variant counts, geographic spread and links to Mesoamerican and Spanish sources must be checked."},
+ "sensitivity": {"level": "living-tradition", "note": "A widely told living legend that is central to Chicano and Latin American identity. Interpretations of her as a symbol of colonial violence or of women's suffering are real cultural readings and should be attributed."},
+ "origin_timeline": [
+  {"era": "ancient", "status": "disputed", "claims": [["U", "Some scholars link La Llorona to Nahua goddesses such as Cihuacoatl and the Cihuateteo (women who died in childbirth). The link is interpretive and disputed.", ["kirtley-1960", "loc-llorona-2021"]]]},
+  {"era": "early-written", "status": "documented", "claims": [["T", "The Florentine Codex (Book 12) records a weeping woman heard at night as one of the omens before the Spanish arrival. It was compiled decades after the events, in hindsight.", ["sahagun-florentine"]]]},
+  {"era": "medieval", "status": "disputed", "claims": [["U", "Some scholars point to Spanish and European legends of grieving mothers and water spirits as contributing sources; the exact path of influence is debated.", ["loc-llorona-2021", "kirtley-1960"]]]},
+  {"era": "c19-20", "status": "documented", "claims": [["T", "By the 19th and 20th centuries La Llorona is widely collected across Mexico and the US Southwest, with the story of the drowned children as the common core. Kirtley (1960) surveys variants.", ["kirtley-1960"]]]},
+  {"era": "modern", "status": "documented", "claims": [["X", "Modern fiction, art and film reinterpret La Llorona: Anaya (1984), Cisneros (1991), and two 2019 films (The Curse of La Llorona; La Llorona, from Guatemala).", ["anaya-1984", "cisneros-1991", "film-curse-llorona-2019", "film-llorona-2019"]]]}
+ ],
+ "sections": {
+  "identity": {
+   "claims": [
+    ["F", "La Llorona ('the weeping woman') is a ghost of Hispanic American tradition who is said to wander near rivers and lakes, wailing for her lost children.", ["kirtley-1960", "loc-llorona-2021"]],
+    ["M", "Classification here: Ghosts & Human Spirits. Some readings also place her among water spirits and in the category of the dangerous dead.", ["kirtley-1960"]]
+   ]
+  },
+  "etymology": {
+   "claims": [
+    ["D", "Llorona is Spanish for 'weeping woman' (from llorar, 'to weep').", [], {"needs_source": true}],
+    ["U", "Related names in Central America (such as La Siguanaba) are distinct in detail and require separate study.", [], {"needs_source": true}]
+   ]
+  },
+  "origin": {
+   "claims": [
+    ["T", "The Florentine Codex describes a weeping woman heard before the Spanish arrival; this is the earliest widely cited written parallel.", ["sahagun-florentine"]],
+    ["U", "Whether the Codex omen, Nahua goddess traditions and Spanish ballads and legends are all ancestors of La Llorona is disputed.", ["loc-llorona-2021", "kirtley-1960"]]
+   ]
+  },
+  "history": {
+   "claims": [
+    ["T", "The sixth omen in the Florentine Codex describes a woman crying at night, lamenting for her children, in the years before the Spanish conquest of Tenochtitlan.", ["sahagun-florentine"], {"note": "Dating is retrospective; compiled by Nahua informants and Sahagún decades later."}],
+    ["M", "In the 19th and 20th centuries the legend is collected in many local variants, becoming a foundational ghost story in Mexican and Mexican-American culture.", ["kirtley-1960"]],
+    ["M", "Chicana and Chicano writers and artists reinterpret her from the 1980s onward, sometimes as a symbol of colonial violence and gendered suffering.", ["anaya-1984", "cisneros-1991"]]
+   ]
+  },
+  "geography": {
+   "claims": [
+    ["F", "Mexico, Guatemala and other parts of Central and South America, and Mexican-American communities in the US Southwest.", ["kirtley-1960"]]
+   ]
+  },
+  "appearance": {
+   "claims": [
+    ["F", "Typically a woman in a long white dress with long dark hair, sometimes with a veiled or horse-like or skeletal face.", ["kirtley-1960"], {"note": "Verify variants."}],
+    ["F", "Chiefly heard: a wail such as 'Ay, mis hijos' ('Oh, my children').", [], {"needs_source": true}]
+   ]
+  },
+  "nature": {
+   "claims": [
+    ["F", "A ghost doomed to search eternally for the children she killed or lost.", ["kirtley-1960"]]
+   ]
+  },
+  "behaviour": {
+   "claims": [
+    ["F", "She walks near water at night, weeping; some accounts say she steals children who wander out after dark, mistaking them for her own.", ["kirtley-1960"]]
+   ]
+  },
+  "powers": {
+   "claims": [
+    ["F", "Variants attribute to her the ability to appear and vanish, to lure with her cry and to drown or carry away children.", [], {"needs_source": true}]
+   ]
+  },
+  "weaknesses": {
+   "claims": [
+    ["U", "Traditional weaknesses are not consistently documented; the legend rarely treats her as a being to be defeated.", []]
+   ]
+  },
+  "manifestations": {
+   "claims": [
+    ["F", "Heard before seen: a woman's weeping or wailing near water at night.", ["kirtley-1960", "sahagun-florentine"]]
+   ]
+  },
+  "habitat": {
+   "claims": [
+    ["F", "Rivers, canals, lakes and streams.", ["kirtley-1960"]]
+   ]
+  },
+  "victims": {
+   "claims": [
+    ["F", "Children who stay out at night; in some versions men who stray at night.", ["kirtley-1960"]]
+   ]
+  },
+  "encounters": {
+   "claims": [
+    ["E", "Modern reports of sightings and sounds near rivers occur in Mexico and the US Southwest; none verified.", []],
+    ["T", "The Codex omen of the weeping woman is the earliest widely cited 'encounter'.", ["sahagun-florentine"], {"case": "sixth-omen-tenochtitlan"}]
+   ]
+  },
+  "famous-cases": {"claims": [["T", "See case file: The Sixth Omen of Tenochtitlan.", ["sahagun-florentine"]]]},
+  "rituals": {
+   "claims": [
+    ["F", "The story is used in parenting as a cautionary tale for children not to go to the river after dark.", [], {"needs_source": true}]
+   ]
+  },
+  "protection": {
+   "claims": [
+    ["F", "Staying away from water at night; in some accounts, sacramental or religious protection.", [], {"needs_source": true}]
+   ]
+  },
+  "variations": {
+   "claims": [
+    ["F", "The most common version: a woman drowns her children, usually after being abandoned by a lover or husband, and then dies of grief or is condemned to search for them.", ["kirtley-1960"]],
+    ["M", "Some modern readings link her to Malintzin (La Malinche), an interpretation without a documented historical basis in the earliest sources.", ["anaya-1984"], {"note": "Literary and cultural reading."}]
+   ]
+  },
+  "related-entities": {
+   "claims": [
+    ["M", "Parallels include Nahua Cihuacoatl and the Cihuateteo, European legends of grieving mothers, and figures such as La Siguanaba in Central America.", ["loc-llorona-2021"]]
+   ]
+  },
+  "religious-context": {
+   "claims": [
+    ["M", "The tale is told within a Catholic cultural context, with themes of sin, damnation and maternal grief.", ["kirtley-1960"]]
+   ]
+  },
+  "literature": {
+   "claims": [
+    ["T", "Florentine Codex Book 12 (the weeping-woman omen).", ["sahagun-florentine"]],
+    ["X", "Anaya's The Legend of La Llorona (1984) and Cisneros's Woman Hollering Creek (1991) are major literary reworkings.", ["anaya-1984", "cisneros-1991"]]
+   ]
+  },
+  "historical-records": {
+   "claims": [
+    ["T", "The Florentine Codex is the key historical record; digital facsimiles are available through the Getty.", ["sahagun-florentine"]]
+   ]
+  },
+  "academic-research": {
+   "claims": [
+    ["M", "Kirtley (1960) surveys comparative variants; the Library of Congress Folklife blog (2021) surveys proposed roots.", ["kirtley-1960", "loc-llorona-2021"]]
+   ]
+  },
+  "modern-culture": {
+   "claims": [
+    ["X", "The Curse of La Llorona (2019, part of the Conjuring universe) and La Llorona (2019, Guatemala) are two contrasting film treatments.", ["film-curse-llorona-2019", "film-llorona-2019"]]
+   ]
+  },
+  "bibliography": {"claims": []}
+ },
+ "versions": [
+  {"label": "Pre-conquest omen (as written down in the 16th century)", "kind": "regional", "era": "Recorded c. 1545–1590s", "summary": "A woman weeping at night, lamenting for her children, as one of the omens before the Spanish arrival.", "src": ["sahagun-florentine"]},
+  {"label": "Folk legend of the drowned children", "kind": "regional", "era": "19th–20th century", "summary": "A betrayed woman drowns her children and wanders by water forever.", "src": ["kirtley-1960"]},
+  {"label": "Chicana and Chicano reinterpretation", "kind": "literary", "era": "1980s onward", "summary": "She is read as a symbol of colonial and gendered violence; sometimes linked to Malintzin.", "src": ["anaya-1984", "cisneros-1991"]},
+  {"label": "Modern horror-film interpretation", "kind": "modern-media", "era": "2019", "summary": "A franchise villain (US) and a political allegory (Guatemala).", "src": ["film-curse-llorona-2019", "film-llorona-2019"]}
+ ],
+ "features": [
+  {"feature": "Weeping woman heard at night (before the conquest)", "first_year": 1550, "label": "c. 1550s–1590s (Florentine Codex; omen dated to years before 1519)", "src": ["sahagun-florentine"]},
+  {"feature": "Drowned-children story", "first_year": null, "label": "Not yet traced to a dated primary source", "src": ["kirtley-1960"]},
+  {"feature": "Link to Malintzin", "first_year": 1984, "label": "1984 (Anaya, literary)", "src": ["anaya-1984"]}
+ ],
+ "timeline": [
+  {"year": 1550, "precision": "circa", "label": "Florentine Codex omen recorded", "text": "Weeping-woman omen recorded in Book 12; events dated by the text to before 1519.", "tag": "T", "src": ["sahagun-florentine"], "first_appearance": true, "case": "sixth-omen-tenochtitlan"},
+  {"year": 1960, "precision": "year", "label": "Kirtley's comparative survey", "text": "Maps variants and parallels.", "tag": "M", "src": ["kirtley-1960"]},
+  {"year": 1984, "precision": "year", "label": "Anaya's novel", "text": "Chicano literary reworking.", "tag": "X", "src": ["anaya-1984"]},
+  {"year": 1991, "precision": "year", "label": "Cisneros's Woman Hollering Creek", "text": "Chicana feminist reworking.", "tag": "X", "src": ["cisneros-1991"]},
+  {"year": 2019, "precision": "year", "label": "Two films", "text": "The Curse of La Llorona and La Llorona.", "tag": "X", "src": ["film-curse-llorona-2019", "film-llorona-2019"]}
+ ],
+ "passages": [
+  {"id": "codex-sixth-omen", "source": "sahagun-florentine", "locator": "Book 12, ch. 1, the sixth omen — folio to be confirmed", "original": null, "original_lang": "nah", "translation": null, "status": "pending-transcription", "note": "Archivist's summary (to verify): the sixth omen is a woman heard weeping at night and crying out about her children and where to take them. Add the Nahuatl text and a rights-cleared translation from the Getty digital edition.", "highlights": ["weeping", "her children"]}
+ ],
+ "relationships": [
+  {"to": "cihuacoatl", "type": "influenced", "note": "Proposed Mesoamerican antecedent (disputed)."},
+  {"to": "banshee", "type": "related", "note": "Parallel wailing-woman motif. No historical link claimed."},
+  {"to": "pontianak", "type": "related", "note": "Parallel dead-mother motif. No historical link claimed."}
+ ],
+ "locations": [{"name": "Tenochtitlan (Mexico City)", "lat": 19.43, "lon": -99.13}, {"name": "US Southwest", "lat": 32.0, "lon": -106.0}],
+ "leads": [
+  {"text": "Add the Nahuatl text and a rights-cleared English translation of the sixth omen from the Getty digital Florentine Codex.", "url": "https://florentinecodex.getty.edu/"},
+  {"text": "Trace the earliest dated version of the drowned-children story in Spanish-language sources."},
+  {"text": "Review Library of Congress American Folklife Center collections for oral recordings of La Llorona."}
+ ]
+}

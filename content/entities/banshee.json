@@ -1,0 +1,208 @@
+{
+ "id": "KTZ-ENT-0002",
+ "slug": "banshee",
+ "name": "The Banshee",
+ "names": [
+  {"name": "Banshee", "lang": "en", "script": "Latin", "kind": "anglicised form"},
+  {"name": "Bean sí", "lang": "ga", "script": "Latin", "kind": "Modern Irish"},
+  {"name": "Bean sídhe", "lang": "ga", "script": "Latin", "kind": "older Irish spelling"},
+  {"name": "Bean-nighe", "lang": "gd", "script": "Latin", "kind": "related Scottish figure (washer at the ford)"}
+ ],
+ "tagline": "She does not bring death. She announces it.",
+ "summary": "A female spirit of Irish tradition whose wailing or keening is said to foretell the death of a family member — most often attached to particular old families.",
+ "classifications": ["ghosts-human-spirits"],
+ "primary_classification": "ghosts-human-spirits",
+ "entity_type": "Death-messenger spirit",
+ "traditions": ["Irish", "Gaelic"],
+ "region_label": "Ireland and Gaelic Scotland",
+ "regions": [
+  {"country": "Ireland", "iso": "372", "lat": 53.2, "lon": -8.2},
+  {"country": "United Kingdom", "iso": "826", "lat": 57.2, "lon": -4.5, "note": "Related Scottish figure: the bean-nighe."}
+ ],
+ "earliest_period": "medieval",
+ "earliest_documented": {"year": 1100, "label": "12th century (approx.) — a medieval Irish chronicle features a supernatural woman who foretells death; whether she is a 'banshee' is itself debated."},
+ "added": "2026-12-05",
+ "verification": {"status": "draft", "note": "Editorial draft. Page references, the Fanshawe dating and the 'families' lists must be confirmed against named scans."},
+ "sensitivity": {"level": "standard", "note": "Irish and Scottish Gaelic cultural material. Prefer Irish-language terms and Irish scholarship."},
+ "origin_timeline": [
+  {"era": "ancient", "status": "unknown", "claims": [["U", "The origin of the banshee is unknown. Scholars connect the figure to the keening tradition (ritual lamentation for the dead) and to older Irish mythic women of the sídhe (otherworld mounds), but no specific ancient date is established.", ["lysaght-1986"]]]},
+  {"era": "early-written", "status": "disputed", "claims": [["U", "A medieval chronicle about the Battle of Clontarf (1014) includes Aoibheall, a supernatural woman of the otherworld who foretells death. It is frequently cited as a precursor of the banshee, but equating the two is a later interpretation.", ["cogad-todd-1867"], {"note": "Locate the passage and the manuscript tradition before relying on this."}]]},
+  {"era": "medieval", "status": "documented", "claims": [["M", "The Irish word bean sí ('woman of the sí', the fairy mound) becomes the standard term in later centuries as a death-omen figure attached to particular families.", ["lysaght-1986"]]]},
+  {"era": "c19-20", "status": "documented", "claims": [["T", "Croker (1825), Wilde (1887) and later popular writers such as O'Donnell publish banshee accounts for English-language readers; Campbell (1900) records the Scottish bean-nighe.", ["croker-1825", "wilde-1887", "odonnell-1920", "campbell-1900"]], ["T", "Ann Fanshawe's memoirs (written 1676) describe a woman's apparition and wailing during an Irish stay dated by her to 1650, later widely cited as an early banshee-like account.", ["fanshawe-memoirs"], {"note": "Verify date and household; see case file."}]]},
+  {"era": "modern", "status": "documented", "claims": [["X", "The banshee became an international screen and fantasy figure, for example in Disney's Darby O'Gill and the Little People (1959), often as a frightening hag unlike most traditional accounts.", ["film-darby-1959"]], ["M", "Lysaght (1986) provides the standard scholarly synthesis of the tradition.", ["lysaght-1986"]]]}
+ ],
+ "sections": {
+  "identity": {
+   "claims": [
+    ["F", "The banshee (Irish bean sí) is a female spirit whose cry — wailing, keening or a sharp shriek — is said to announce an approaching death in a family.", ["lysaght-1986", "croker-1825"]],
+    ["M", "Classification here: Ghosts & Human Spirits. The banshee is usually treated by tradition as a spirit-messenger rather than a ghost of a specific dead person, though some accounts identify her with a woman of the family.", ["lysaght-1986"]]
+   ]
+  },
+  "etymology": {
+   "claims": [
+    ["D", "The English word 'banshee' comes from Irish bean sí (older bean sídhe), literally 'woman of the sí' — the sí being the fairy mounds or otherworld dwellings of Irish tradition.", ["lysaght-1986"]],
+    ["U", "The word's first printed use in English is not established in this dossier; it is established in the 18th–19th century literature but has not been dated here.", []]
+   ]
+  },
+  "origin": {
+   "claims": [
+    ["U", "No single origin is established. Scholars connect the banshee to the lament tradition of keening and to supernatural women of Irish mythic literature.", ["lysaght-1986"]],
+    ["M", "Some writers claim the banshee began as an ancestral or tutelary spirit of noble Gaelic families. The claim is common but should be read as an interpretation.", ["lysaght-1986"], {"note": "Verify the specific page."}]
+   ]
+  },
+  "history": {
+   "claims": [
+    ["T", "A medieval chronicle about the Battle of Clontarf (1014), the Cogadh Gaedhel re Gallaibh, features Aoibheall, a supernatural woman associated with the Dál Cais, who foretells death.", ["cogad-todd-1867"], {"note": "Whether she is a banshee is disputed."}],
+    ["T", "Ann Fanshawe's Memoirs record an apparition and wailing during an Irish stay in 1650; the memoir was written in 1676 and printed in 1829.", ["fanshawe-memoirs"], {"note": "Verify."}],
+    ["T", "In the 19th century Croker, Wilde and others popularise the banshee for English-language readers, partly shaping the image of an old woman with white hair and a cloak.", ["croker-1825", "wilde-1887"]],
+    ["M", "Lysaght's 1986 study documents the tradition from archival folklore collections and charts its regional variation.", ["lysaght-1986"]]
+   ]
+  },
+  "geography": {
+   "claims": [
+    ["F", "Strongest in Irish tradition across the island; related figures are found in Gaelic Scotland (the bean-nighe) and, with different features, in Wales.", ["lysaght-1986", "campbell-1900"]],
+    ["F", "Emigrant communities in North America, Australia and Britain carried the belief overseas.", [], {"needs_source": true}]
+   ]
+  },
+  "appearance": {
+   "claims": [
+    ["F", "Described variously as an old woman with long white or grey hair, a young beautiful woman, or a woman in white or grey; frequently she is combing her hair.", ["croker-1825", "lysaght-1986"]],
+    ["F", "Many accounts say she is heard, not seen: the cry is the primary manifestation.", ["lysaght-1986"]],
+    ["X", "The red-eyed, shrieking hag of film and fantasy owes more to modern horror than to most traditional accounts.", ["film-darby-1959"]]
+   ]
+  },
+  "nature": {
+   "claims": [
+    ["F", "Traditionally understood as a spirit of the otherworld (the sí) who attends specific families, as a form of death-omen rather than as an agent of death.", ["lysaght-1986"]],
+    ["F", "Some tellings describe her as the ghost of a woman who died in childbirth or was wronged by the family she follows.", ["odonnell-1920"], {"note": "Popular, not archival; treat with caution."}]
+   ]
+  },
+  "behaviour": {
+   "claims": [
+    ["F", "Heard at night, typically outside the house of the person who is about to die, and often not visible; her cry may be repeated through the night.", ["lysaght-1986"]],
+    ["F", "Said to be benevolent in intent in that she forewarns, and not to be offended or driven away.", ["lysaght-1986"]]
+   ]
+  },
+  "powers": {
+   "claims": [
+    ["F", "Foreknowledge of death is her defining ability.", ["lysaght-1986"]],
+    ["F", "In some accounts she can take the form of an animal, such as a hooded crow, a hare or a weasel.", ["lysaght-1986"], {"note": "Verify."}]
+   ]
+  },
+  "weaknesses": {
+   "claims": [
+    ["F", "Traditional accounts do not generally treat her as an enemy to be defeated; the response is to receive the warning.", ["lysaght-1986"]],
+    ["U", "Some modern retellings invent weaknesses (iron, salt). These are not documented in the sources consulted.", []]
+   ]
+  },
+  "manifestations": {
+   "claims": [
+    ["F", "A keening or wailing cry heard at night, sometimes near a window; sometimes the sound of a comb being dragged or of water being wrung.", ["lysaght-1986"], {"note": "Verify details."}],
+    ["F", "In Scotland the bean-nighe is seen washing the bloodied clothes of the soon-to-die at a ford.", ["campbell-1900"]]
+   ]
+  },
+  "habitat": {
+   "claims": [
+    ["F", "Near the home of the family she is attached to; also at fords, streams and old trees, where the Scottish washer is found.", ["campbell-1900"]]
+   ]
+  },
+  "victims": {
+   "claims": [
+    ["F", "Not victims in the usual sense: she attends old families (traditionally lists such as the O'Neills, O'Briens, O'Connors, O'Gradys and Kavanaghs are given) and foretells deaths within them.", ["lysaght-1986", "wilde-1887"], {"note": "Verify the exact list and who gives it."}]
+   ]
+  },
+  "encounters": {
+   "claims": [
+    ["E", "Encounters in folklore archives typically record the cry heard before a death, often retrospectively linked by the family.", ["lysaght-1986"]],
+    ["E", "Ann Fanshawe's account of an apparition at a window during an Irish visit in 1650 is the best-known early first-person report.", ["fanshawe-memoirs"], {"case": "lady-fanshawe-1650"}]
+   ]
+  },
+  "famous-cases": {"claims": [["E", "See the case file on Lady Fanshawe's 1650 experience.", ["fanshawe-memoirs"]]]},
+  "rituals": {
+   "claims": [
+    ["D", "Keening — ritual lamentation for the dead, led by women — was a documented funerary practice in Ireland and is often linked by scholars to banshee tradition.", ["lysaght-1986"]]
+   ]
+  },
+  "protection": {
+   "claims": [
+    ["F", "No consistent protective rite exists because the banshee is not typically seen as hostile; the traditional response is to prepare for death in the family.", ["lysaght-1986"]]
+   ]
+  },
+  "variations": {
+   "claims": [
+    ["F", "In Scotland, the bean-nighe or washer at the ford is a related but distinct death omen.", ["campbell-1900"]],
+    ["F", "Other Celtic omens include the Welsh gwrach y rhibyn (a hag who shrieks at the window); these are related by function, not shown to be the same.", [], {"needs_source": true}]
+   ]
+  },
+  "related-entities": {
+   "claims": [
+    ["F", "The bean-nighe (Scotland) and the gwrach y rhibyn (Wales) are the principal Celtic parallels.", ["campbell-1900"]]
+   ]
+  },
+  "religious-context": {
+   "claims": [
+    ["M", "Tradition is Gaelic and pre-modern; it persisted within Christian Ireland, where it was reinterpreted as an omen rather than a demon.", ["lysaght-1986"]]
+   ]
+  },
+  "literature": {
+   "claims": [
+    ["T", "Croker (1825), Wilde (1887), Campbell (1900) and O'Donnell (1920) are the main English-language collections included here.", ["croker-1825", "wilde-1887", "campbell-1900", "odonnell-1920"]],
+    ["T", "The Cogadh Gaedhel re Gallaibh, a medieval chronicle, features Aoibheall of the Dál Cais, a supernatural woman who foretells death.", ["cogad-todd-1867"]]
+   ]
+  },
+  "historical-records": {
+   "claims": [
+    ["T", "Fanshawe's Memoirs (1676; printed 1829) are the earliest first-person account located here.", ["fanshawe-memoirs"]]
+   ],
+   "gap": "No newspaper records have been compiled; the Irish Newspaper Archives and Folklore Commission questionnaires are the first leads."
+  },
+  "academic-research": {
+   "claims": [
+    ["M", "Lysaght (1986) is the standard monograph, tracing regional and chronological variation and the family-attachment motif.", ["lysaght-1986"]]
+   ]
+  },
+  "modern-culture": {
+   "claims": [
+    ["X", "Darby O'Gill and the Little People (1959) brought a banshee to international screens.", ["film-darby-1959"]],
+    ["X", "Banshee names recur in comics, games and fantasy fiction as generic wailing or screaming creatures.", []]
+   ]
+  },
+  "bibliography": {"claims": []}
+ },
+ "versions": [
+  {"label": "Older regional description", "kind": "regional", "era": "Medieval to 19th century", "summary": "A death-omen spirit who is heard, attached to specific families, and not an enemy.", "src": ["lysaght-1986", "cogad-todd-1867"]},
+  {"label": "Scottish variant", "kind": "regional", "era": "19th century", "summary": "The bean-nighe washes the bloodied clothes of the soon-to-die at a ford.", "src": ["campbell-1900"]},
+  {"label": "19th-century literary interpretation", "kind": "literary", "era": "1825–1920", "summary": "Collectors and popular writers shape the banshee for English-language readers, emphasising the white-haired, cloaked old woman.", "src": ["croker-1825", "wilde-1887", "odonnell-1920"]},
+  {"label": "Modern horror / fantasy interpretation", "kind": "modern-media", "era": "1959 onwards", "summary": "A shrieking, frightening monster, unlike most traditional accounts of a warning spirit.", "src": ["film-darby-1959"]}
+ ],
+ "features": [
+  {"feature": "Cry that foretells death", "first_year": 1650, "label": "1650 (Fanshawe's report; written 1676)", "src": ["fanshawe-memoirs"], "note": "Disputed; the earlier Cogadh passage describes a supernatural woman foretelling death."},
+  {"feature": "Attachment to specific families", "first_year": 1825, "label": "19th century (Croker, Wilde)", "src": ["croker-1825", "wilde-1887"]},
+  {"feature": "Washer at the ford", "first_year": 1900, "label": "1900 (Campbell)", "src": ["campbell-1900"]},
+  {"feature": "Shrieking monster on screen", "first_year": 1959, "label": "1959 (film)", "src": ["film-darby-1959"]}
+ ],
+ "timeline": [
+  {"year": 1100, "precision": "century", "label": "Cogadh Gaedhel re Gallaibh (12th c.)", "text": "Chronicle with Aoibheall, a supernatural woman who foretells death.", "tag": "T", "src": ["cogad-todd-1867"], "first_appearance": true},
+  {"year": 1650, "precision": "circa", "label": "Fanshawe's Irish night", "text": "Apparition and wailing recorded in a memoir written in 1676.", "tag": "E", "src": ["fanshawe-memoirs"], "case": "lady-fanshawe-1650"},
+  {"year": 1825, "precision": "year", "label": "Croker's Fairy Legends", "text": "Popularises Irish fairy belief for English readers.", "tag": "T", "src": ["croker-1825"]},
+  {"year": 1887, "precision": "year", "label": "Lady Wilde's Ancient Legends", "text": "Literary compilation of Irish superstition.", "tag": "T", "src": ["wilde-1887"]},
+  {"year": 1900, "precision": "year", "label": "Campbell: bean-nighe", "text": "Scottish washer at the ford.", "tag": "T", "src": ["campbell-1900"]},
+  {"year": 1959, "precision": "year", "label": "Darby O'Gill film", "text": "International screen banshee.", "tag": "X", "src": ["film-darby-1959"]},
+  {"year": 1986, "precision": "year", "label": "Lysaght's monograph", "text": "Standard scholarly study published.", "tag": "M", "src": ["lysaght-1986"]}
+ ],
+ "passages": [
+  {"id": "fanshawe-window", "source": "fanshawe-memoirs", "locator": "Irish episode, 1650 — page to be confirmed", "original": null, "original_lang": "en", "translation": null, "status": "pending-transcription", "note": "Archivist's summary (to verify): Fanshawe describes being woken at night by a voice, seeing a woman at the window, and learning next morning that someone connected to the household had died during the night. Confirm all details against the text.", "highlights": ["woman at the window", "died during the night"]}
+ ],
+ "relationships": [
+  {"to": "bean-nighe", "type": "variant", "note": "Scottish washer at the ford."},
+  {"to": "la-llorona", "type": "related", "note": "Parallel wailing-woman motif. No historical link claimed."},
+  {"to": "pontianak", "type": "related", "note": "Another female spirit bound up with death, but not linked historically."}
+ ],
+ "locations": [{"name": "Ireland", "lat": 53.2, "lon": -8.2}, {"name": "Scottish Highlands", "lat": 57.2, "lon": -4.5}],
+ "leads": [
+  {"text": "Locate the Aoibheall passage in the Cogadh Gaedhel re Gallaibh and its manuscript witnesses."},
+  {"text": "Confirm the date and household of Fanshawe's 1650 night against a named edition of the Memoirs."},
+  {"text": "Search the National Folklore Collection (Ireland) and Irish Newspaper Archives for banshee reports."},
+  {"text": "Verify the 'five families' list and who first gives it."}
+ ]
+}

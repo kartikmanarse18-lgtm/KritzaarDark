@@ -1,0 +1,85 @@
+{
+ "id": "KTZ-CASE-0004",
+ "slug": "lady-fanshawe-1650",
+ "title": "Lady Fanshawe's Night in Ireland",
+ "date_label": "1650 (as dated in her memoir; to verify)",
+ "year": 1650,
+ "location": {
+  "name": "A country house in Ireland (Co. Clare per some secondary accounts; to verify)",
+  "country": "Ireland",
+  "iso": "372"
+ },
+ "entities": [
+  "banshee"
+ ],
+ "classification": "unexplained-cases",
+ "summary": "Ann Fanshawe, in memoirs written in 1676, describes being woken at night by a voice and seeing a woman at her window, and learning next morning that a relative of the household had died.",
+ "context": "The Fanshawes were Royalists in Ireland during Cromwell's campaign. The memoir was written for her son decades later and printed in 1829.",
+ "witnesses": [
+  {
+   "who": "Ann, Lady Fanshawe",
+   "account": "First-person report of the apparition and its cry, and of the household's explanation. Details must be checked against the text.",
+   "tag": "E",
+   "src": [
+    "fanshawe-memoirs"
+   ]
+  }
+ ],
+ "explanations": [
+  {
+   "label": "Banshee death omen",
+   "argument": "The family's own explanation fits the later banshee tradition.",
+   "for": "Household told her it was a family spirit.",
+   "against": "The word 'banshee' is not clearly used by her.",
+   "src": [
+    "fanshawe-memoirs",
+    "lysaght-1986"
+   ]
+  },
+  {
+   "label": "Dream, sleep disturbance or a living woman",
+   "argument": "A natural experience later interpreted in light of a death.",
+   "for": "Written decades afterwards.",
+   "against": "Cannot be tested.",
+   "src": [
+    "fanshawe-memoirs"
+   ]
+  },
+  {
+   "label": "Literary shaping",
+   "argument": "The memoir's account may have been shaped by genre and memory.",
+   "for": "Memoirs of the period often include omens.",
+   "against": "Speculative.",
+   "src": [
+    "fanshawe-memoirs"
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "year": 1650,
+   "text": "The night in Ireland (as dated by her)."
+  },
+  {
+   "year": 1676,
+   "text": "Memoir written."
+  },
+  {
+   "year": 1829,
+   "text": "Memoir first published."
+  }
+ ],
+ "leads": [
+  {
+   "text": "Confirm date, house and wording against a named edition."
+  }
+ ],
+ "src": [
+  "fanshawe-memoirs",
+  "lysaght-1986"
+ ],
+ "verification": {
+  "status": "draft",
+  "note": "Editorial draft; names, dates and quotations must be confirmed against primary records."
+ }
+}

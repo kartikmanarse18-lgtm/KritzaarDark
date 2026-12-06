@@ -1,0 +1,168 @@
+[
+ {
+  "slug": "langsuir",
+  "name": "Langsuir",
+  "tradition": "Malay",
+  "classification": "ghosts-human-spirits",
+  "note": "Flying, owl-associated spirit of a woman who died in childbirth.",
+  "iso": "458",
+  "related_to": [
+   "pontianak"
+  ]
+ },
+ {
+  "slug": "penanggalan",
+  "name": "Penanggalan",
+  "tradition": "Malay",
+  "classification": "undead-death",
+  "note": "Flying head with trailing organs.",
+  "iso": "458",
+  "related_to": [
+   "pontianak",
+   "krasue"
+  ]
+ },
+ {
+  "slug": "manananggal",
+  "name": "Manananggal",
+  "tradition": "Filipino",
+  "classification": "mythological-monsters",
+  "note": "Self-segmenting female predator.",
+  "iso": "608",
+  "related_to": [
+   "krasue"
+  ]
+ },
+ {
+  "slug": "ahp",
+  "name": "Ahp",
+  "tradition": "Khmer",
+  "classification": "ghosts-human-spirits",
+  "note": "Khmer detached-head spirit.",
+  "iso": "116",
+  "related_to": [
+   "krasue"
+  ]
+ },
+ {
+  "slug": "mae-nak",
+  "name": "Mae Nak",
+  "tradition": "Thai",
+  "classification": "ghosts-human-spirits",
+  "note": "The ghost of Nang Nak, devoted to her husband beyond death.",
+  "iso": "764",
+  "related_to": [
+   "krasue"
+  ]
+ },
+ {
+  "slug": "bean-nighe",
+  "name": "Bean-nighe",
+  "tradition": "Scottish Gaelic",
+  "classification": "ghosts-human-spirits",
+  "note": "Washer at the ford who washes the clothes of the doomed.",
+  "iso": "826",
+  "related_to": [
+   "banshee"
+  ]
+ },
+ {
+  "slug": "cihuacoatl",
+  "name": "Cihuacoatl",
+  "tradition": "Nahua / Aztec",
+  "classification": "angels-guardians",
+  "note": "Nahua goddess associated with childbirth, linked in interpretation to La Llorona.",
+  "iso": "484",
+  "related_to": [
+   "la-llorona"
+  ]
+ },
+ {
+  "slug": "lamashtu",
+  "name": "Lamashtu",
+  "tradition": "Mesopotamian",
+  "classification": "demons-infernal",
+  "note": "Demoness feared for harming mothers and infants.",
+  "iso": "368",
+  "related_to": [
+   "pazuzu"
+  ]
+ },
+ {
+  "slug": "lilith",
+  "name": "Lilith",
+  "tradition": "Jewish / Mesopotamian",
+  "classification": "demons-infernal",
+  "note": "Female demon of Jewish tradition with debated origins.",
+  "iso": "376",
+  "related_to": [
+   "dybbuk"
+  ]
+ },
+ {
+  "slug": "asmodeus",
+  "name": "Asmodeus",
+  "tradition": "Jewish / Christian",
+  "classification": "demons-infernal",
+  "note": "Demon of the Book of Tobit and later demonology.",
+  "iso": "376",
+  "related_to": [
+   "pazuzu"
+  ]
+ },
+ {
+  "slug": "ibbur",
+  "name": "Ibbur",
+  "tradition": "Jewish / Kabbalistic",
+  "classification": "angels-guardians",
+  "note": "Entry of a righteous soul into a living person.",
+  "iso": "376",
+  "related_to": [
+   "dybbuk"
+  ]
+ },
+ {
+  "slug": "chenoo",
+  "name": "Chenoo",
+  "tradition": "Haudenosaunee",
+  "classification": "mythological-monsters",
+  "note": "Cannibal ice giant; a distinct being.",
+  "iso": "840",
+  "related_to": [
+   "wendigo"
+  ]
+ },
+ {
+  "slug": "ithaqua",
+  "name": "Ithaqua",
+  "tradition": "Modern fiction (Derleth)",
+  "classification": "cosmic-unknown",
+  "note": "Fictional wind-walker, not part of Algonquian tradition.",
+  "iso": "840",
+  "related_to": [
+   "wendigo"
+  ]
+ },
+ {
+  "slug": "hanako-san",
+  "name": "Hanako-san",
+  "tradition": "Japanese",
+  "classification": "ghosts-human-spirits",
+  "note": "Girl ghost of school toilets.",
+  "iso": "392",
+  "related_to": [
+   "aka-manto"
+  ]
+ },
+ {
+  "slug": "kuchisake-onna",
+  "name": "Kuchisake-onna",
+  "tradition": "Japanese",
+  "classification": "ghosts-human-spirits",
+  "note": "The slit-mouthed woman.",
+  "iso": "392",
+  "related_to": [
+   "aka-manto"
+  ]
+ }
+]

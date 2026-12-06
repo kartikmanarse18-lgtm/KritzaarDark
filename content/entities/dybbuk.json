@@ -1,0 +1,205 @@
+{
+ "id": "KTZ-ENT-0007",
+ "slug": "dybbuk",
+ "name": "The Dybbuk",
+ "names": [
+  {"name": "Dybbuk", "lang": "en", "script": "Latin", "kind": "common English spelling"},
+  {"name": "Dibbuk", "lang": "yi", "script": "Latin", "kind": "Yiddish transliteration"},
+  {"name": "דיבוק", "lang": "he", "script": "Hebrew", "kind": "Hebrew"},
+  {"name": "Dibbuk me-ruah ra'ah", "lang": "he", "script": "Latin", "kind": "fuller Hebrew phrase (to verify)"}
+ ],
+ "tagline": "A soul that has nowhere else to go.",
+ "summary": "A wandering soul of the dead that, in Jewish folk belief and early modern Jewish texts, attaches itself to a living person and possesses them until exorcised.",
+ "classifications": ["ghosts-human-spirits", "rituals-curses-occult"],
+ "primary_classification": "ghosts-human-spirits",
+ "entity_type": "Possessing spirit of the dead",
+ "traditions": ["Jewish", "Ashkenazi folk belief", "Kabbalistic"],
+ "region_label": "Eastern and Central Europe; Ottoman Palestine (Safed)",
+ "regions": [
+  {"country": "Israel", "iso": "376", "lat": 32.96, "lon": 35.5, "note": "Safed, a centre of 16th-century Kabbalah."},
+  {"country": "Poland", "iso": "616", "lat": 52.2, "lon": 21.0},
+  {"country": "Ukraine", "iso": "804", "lat": 50.4, "lon": 30.5},
+  {"country": "Lithuania", "iso": "440", "lat": 54.7, "lon": 25.3},
+  {"country": "United States", "iso": "840", "lat": 38.6, "lon": -90.2, "note": "Modern 'Dibbuk Box' case."}
+ ],
+ "earliest_period": "medieval",
+ "earliest_documented": {"year": 1600, "label": "16th–17th century — possession by souls of the dead is documented in early modern Jewish sources; the term 'dybbuk' becomes common in the 17th century."},
+ "added": "2026-12-05",
+ "verification": {"status": "draft", "note": "Editorial draft. The date of the earliest use of the term 'dybbuk', and details of Vital's accounts, must be confirmed against Chajes (2003) and primary texts."},
+ "sensitivity": {"level": "living-tradition", "note": "The dybbuk belongs to a living religious tradition and to a history of Jewish communal life destroyed in the Holocaust. The 'Dibbuk Box' marketing story trades on this. Treat respectfully and distinguish tradition from commercial and fictional appropriation."},
+ "origin_timeline": [
+  {"era": "ancient", "status": "documented", "claims": [["T", "Exorcism of demons is attested in Jewish and Greco-Roman antiquity; Josephus describes an exorcism he says he witnessed (Antiquities 8.45–49). This is the prehistory of exorcism practices, not of the dybbuk specifically.", ["josephus-antiquities"]]]},
+  {"era": "early-written", "status": "unknown", "claims": [["U", "A fully formed concept of the dybbuk — a dead soul clinging to the living — is not securely documented in early rabbinic literature. Origins in earlier ideas about spirits and transmigration are debated.", ["chajes-2003"]]]},
+  {"era": "medieval", "status": "documented", "claims": [["T", "In 16th-century Safed, Lurianic Kabbalah develops the doctrine of gilgul (transmigration of souls) and accounts of possession by wandering souls; Hayyim Vital is the key writer.", ["vital-gilgulim", "chajes-2003"]], ["M", "By the 17th century possession by the souls of the dead, called dybbuk, is widely discussed in Jewish sources across Europe.", ["chajes-2003"]]]},
+  {"era": "c19-20", "status": "documented", "claims": [["X", "S. An-sky's Yiddish play The Dybbuk (written c. 1913–1916; premiered 1920) makes the dybbuk famous; a 1937 Yiddish film followed.", ["ansky-dybbuk", "film-dybbuk-1937"]], ["M", "Trachtenberg (1939) surveys dybbuk possession within Jewish folk religion.", ["trachtenberg-1939"]]]},
+  {"era": "modern", "status": "documented", "claims": [["X", "The 'Dibbuk Box' (from 2003) and the film The Possession (2012) popularise the dybbuk in the English-speaking world, in forms far from the tradition.", ["film-possession-2012"], {"case": "dybbuk-box-2003"}]]}
+ ],
+ "sections": {
+  "identity": {
+   "claims": [
+    ["T", "A dybbuk is, in early modern Jewish tradition, the soul of a dead person that has clung (Hebrew davak, 'to cling') to a living person and is said to possess them.", ["chajes-2003"]],
+    ["M", "Classification here: Ghosts & Human Spirits, with a secondary place under Rituals, Curses & Occult Traditions because of exorcism practice.", []]
+   ]
+  },
+  "etymology": {
+   "claims": [
+    ["D", "The word dybbuk derives from Hebrew dibbuk, from the root d-b-k, 'to cling or adhere'.", ["chajes-2003"], {"note": "Verify."}],
+    ["U", "The earliest written use of the term is not fixed here; scholars date its common use to the 17th century.", ["chajes-2003"], {"note": "Verify."}]
+   ]
+  },
+  "origin": {
+   "claims": [
+    ["T", "The roots of belief in possession by the dead include Lurianic ideas of gilgul and ibbur (the entry of a soul into another person), developed in 16th-century Safed.", ["vital-gilgulim", "chajes-2003"]],
+    ["U", "Whether earlier medieval Jewish sources contain a fully developed dybbuk is debated in the scholarship.", ["chajes-2003"]]
+   ]
+  },
+  "history": {
+   "claims": [
+    ["T", "Hayyim Vital and others record accounts of possession and exorcism in 16th-century Safed.", ["vital-gilgulim"]],
+    ["M", "In 17th–18th century Central and Eastern Europe, dybbuk possession cases and exorcisms are reported in the Jewish communal record, and exorcists became known figures.", ["chajes-2003"]],
+    ["X", "An-sky's play (premiered 1920) and the 1937 Yiddish film turn the dybbuk into a symbol of unfulfilled love and ethnographic memory.", ["ansky-dybbuk", "film-dybbuk-1937"]],
+    ["D", "A 2003 online sale of a 'Dibbuk Box' on eBay launched a modern commercial legend (see case file).", [], {"case": "dybbuk-box-2003", "needs_source": true}]
+   ]
+  },
+  "geography": {
+   "claims": [
+    ["T", "Safed (Ottoman Palestine) in the 16th century; the Jewish communities of Poland, Ukraine, Lithuania and neighbouring regions in the 17th–19th centuries.", ["chajes-2003"]]
+   ]
+  },
+  "appearance": {
+   "claims": [
+    ["F", "A dybbuk is generally invisible; it manifests through the possessed person, who may speak in the voice of the dead.", ["chajes-2003"]]
+   ]
+  },
+  "nature": {
+   "claims": [
+    ["T", "In traditional accounts a dybbuk is a soul that could not find rest because of sin or unfinished business; it is not a demon, though the possession may be called by that name in popular speech.", ["chajes-2003"]]
+   ]
+  },
+  "behaviour": {
+   "claims": [
+    ["T", "The possessed person may show fits, a changed voice and knowledge of the dead person; the dybbuk speaks through them and may name its sins and reasons.", ["chajes-2003"]]
+   ]
+  },
+  "powers": {
+   "claims": [
+    ["T", "A dybbuk's power is limited to possession of a person; in some accounts it can reveal secrets of the dead.", ["chajes-2003"]]
+   ]
+  },
+  "weaknesses": {
+   "claims": [
+    ["T", "Exorcism by a qualified person, typically a rabbi or kabbalist; the dybbuk is made to speak and is adjured to leave.", ["chajes-2003", "vital-gilgulim"]]
+   ]
+  },
+  "manifestations": {
+   "claims": [
+    ["T", "Sudden changes in the behaviour and voice of a person, convulsions and statements in the persona of the dead.", ["chajes-2003"]]
+   ]
+  },
+  "habitat": {
+   "claims": [
+    ["F", "A dybbuk is not tied to a place; it inhabits its human host.", ["chajes-2003"]]
+   ]
+  },
+  "victims": {
+   "claims": [
+    ["T", "Both men and women are reported possessed; later accounts and literature emphasise young women.", ["chajes-2003"], {"note": "Verify; scholarship discusses gender patterns."}]
+   ]
+  },
+  "encounters": {
+   "claims": [
+    ["T", "Early modern accounts of exorcism cases circulate in manuscripts and printed pamphlets.", ["chajes-2003"], {"case": "safed-exorcisms"}],
+    ["E", "A 2003 eBay sale of a 'Dibbuk Box' and its stories of haunting is the best-known modern case; it is disputed.", [], {"case": "dybbuk-box-2003", "needs_source": true}]
+   ]
+  },
+  "famous-cases": {
+   "claims": [
+    ["T", "Case files: Safed exorcisms (16th century) and the 'Dibbuk Box' (2003).", ["vital-gilgulim"]]
+   ]
+  },
+  "rituals": {
+   "claims": [
+    ["T", "Exorcism by a rabbi or kabbalist in the presence of a quorum, involving interrogation of the spirit and adjuration to depart.", ["chajes-2003", "trachtenberg-1939"]]
+   ]
+  },
+  "protection": {
+   "claims": [
+    ["F", "Folk practices to protect against dybbuk possession include amulets, prayer, avoiding certain places and attending to the dead properly.", ["trachtenberg-1939"], {"note": "Verify specifics."}]
+   ]
+  },
+  "variations": {
+   "claims": [
+    ["T", "Ibbur (the entry of a righteous soul to help the living) differs from dybbuk, which is a harmful possession by a sinful soul.", ["chajes-2003"]]
+   ]
+  },
+  "related-entities": {
+   "claims": [
+    ["T", "Related ideas: gilgul (transmigration), ibbur and, in other traditions, possession-spirits such as the zar. No historical identity claimed.", ["chajes-2003"]]
+   ]
+  },
+  "religious-context": {
+   "claims": [
+    ["T", "Within early modern Judaism, belief in dybbuks was widespread; rabbinic authorities differed on whether and how to deal with them.", ["chajes-2003"]],
+    ["M", "The dybbuk should be read as part of a living and historical Jewish religious culture, not as generic horror.", ["chajes-2003"]]
+   ]
+  },
+  "literature": {
+   "claims": [
+    ["T", "Hayyim Vital's writings (Sha'ar ha-Gilgulim, Sefer ha-Hezyonot) include accounts of possession and exorcism.", ["vital-gilgulim"]],
+    ["X", "An-sky's The Dybbuk (premiered 1920) and later adaptations.", ["ansky-dybbuk", "film-dybbuk-1937"]]
+   ]
+  },
+  "historical-records": {
+   "claims": [
+    ["T", "Early modern Hebrew and Yiddish pamphlets, communal records and responsa document cases of alleged possession.", ["chajes-2003"]]
+   ]
+  },
+  "academic-research": {
+   "claims": [
+    ["M", "Chajes (2003) is the leading modern study; Trachtenberg (1939) is the older survey.", ["chajes-2003", "trachtenberg-1939"]]
+   ]
+  },
+  "modern-culture": {
+   "claims": [
+    ["X", "The Possession (2012), marketed as inspired by the Dibbuk Box, and many other films use the word 'dybbuk' loosely.", ["film-possession-2012"]],
+    ["X", "Der Dibuk (1937) remains a landmark of Yiddish cinema.", ["film-dybbuk-1937"]]
+   ]
+  },
+  "bibliography": {"claims": []}
+ },
+ "versions": [
+  {"label": "Early modern Jewish tradition", "kind": "religious", "era": "16th–18th century", "summary": "A dead soul clings to a living person; exorcists adjure it to depart.", "src": ["vital-gilgulim", "chajes-2003"]},
+  {"label": "Folk religion survey", "kind": "regional", "era": "1939", "summary": "Trachtenberg places the dybbuk within Jewish folk magic and belief.", "src": ["trachtenberg-1939"]},
+  {"label": "Literary and theatrical dybbuk", "kind": "literary", "era": "1913–1937", "summary": "An-sky's play and the 1937 Yiddish film turn the dybbuk into a tragedy of love and memory.", "src": ["ansky-dybbuk", "film-dybbuk-1937"]},
+  {"label": "Modern horror and 'cursed object' interpretation", "kind": "modern-media", "era": "2003 onward", "summary": "A malevolent entity trapped in a box, far from the tradition.", "src": ["film-possession-2012"]}
+ ],
+ "features": [
+  {"feature": "Exorcism of demons (precursor)", "first_year": 94, "label": "c. 93–94 CE (Josephus)", "src": ["josephus-antiquities"]},
+  {"feature": "Possession by a dead soul", "first_year": 1600, "label": "16th–17th century (Safed and after)", "src": ["vital-gilgulim", "chajes-2003"]},
+  {"feature": "Dybbuk as tragic lover", "first_year": 1920, "label": "1920 (An-sky's play)", "src": ["ansky-dybbuk"]},
+  {"feature": "Dybbuk confined in a box", "first_year": 2003, "label": "2003 (eBay story)", "src": []}
+ ],
+ "timeline": [
+  {"year": 94, "precision": "circa", "label": "Josephus on exorcism", "text": "Describes an exorcism; context for later practice.", "tag": "T", "src": ["josephus-antiquities"]},
+  {"year": 1550, "precision": "circa", "label": "Safed circle of Luria and Vital", "text": "Doctrine of gilgul and accounts of possession and exorcism.", "tag": "T", "src": ["vital-gilgulim"], "first_appearance": true, "case": "safed-exorcisms"},
+  {"year": 1920, "precision": "year", "label": "An-sky's The Dybbuk premieres", "text": "Warsaw premiere by the Vilna Troupe.", "tag": "X", "src": ["ansky-dybbuk"]},
+  {"year": 1937, "precision": "year", "label": "Der Dibuk (film)", "text": "Landmark Yiddish film.", "tag": "X", "src": ["film-dybbuk-1937"]},
+  {"year": 2003, "precision": "year", "label": "The Dibbuk Box", "text": "eBay sale launches a modern legend; disputed.", "tag": "U", "src": [], "case": "dybbuk-box-2003"},
+  {"year": 2012, "precision": "year", "label": "The Possession (film)", "text": "Hollywood film inspired by the box legend.", "tag": "X", "src": ["film-possession-2012"]}
+ ],
+ "passages": [
+  {"id": "josephus-eleazar", "source": "josephus-antiquities", "locator": "Antiquities 8.2.5, §§45–49", "original": null, "original_lang": "grc", "translation": null, "status": "pending-transcription", "note": "Archivist's summary (to verify): Josephus says he saw a man named Eleazar draw a demon out of a possessed man in the presence of the Roman general Vespasian, using a ring and a root associated with Solomon. Add a public-domain translation and Greek text.", "highlights": ["Eleazar"]}
+ ],
+ "relationships": [
+  {"to": "ibbur", "type": "opposed", "note": "Entry of a righteous soul to help the living, in contrast to dybbuk."},
+  {"to": "lilith", "type": "related", "note": "Another Jewish demonic tradition; no historical identity claimed."},
+  {"to": "pazuzu", "type": "related", "note": "Another possessing figure in popular culture; no historical connection."}
+ ],
+ "locations": [{"name": "Safed", "lat": 32.96, "lon": 35.5}, {"name": "Vilna (Vilnius)", "lat": 54.69, "lon": 25.28}],
+ "leads": [
+  {"text": "Confirm the first use and meaning of 'dybbuk' in Chajes (2003); add page numbers."},
+  {"text": "Locate specific passages of Hayyim Vital on possession and exorcism; add a translation with rights cleared."},
+  {"text": "Document the 2003 eBay listing and later statements about it, using primary or high-quality secondary sources."},
+  {"text": "Consult Jewish scholars and sources before marking the dossier verified."}
+ ]
+}

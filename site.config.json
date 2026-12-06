@@ -1,0 +1,18 @@
+{
+  "name": "The Forbidden Archive",
+  "brand": "Kritzaar",
+  "kicker": "A Kritzaar Original Project",
+  "subtitle": "A Global Encyclopedia of Folklore, Spirits, Entities & Unexplained History",
+  "epigraph": "Some things are remembered for a reason.",
+  "taglines": [
+    "Every legend has a darker origin.",
+    "An archive of things humanity was never meant to understand.",
+    "Where forgotten horrors are remembered.",
+    "Documenting the things that haunt human history."
+  ],
+  "description": "Kritzaar: The Forbidden Archive — a deeply sourced encyclopedia of folklore, spirits, entities and unexplained history. Every claim is tagged, every source graded, every contradiction preserved.",
+  "domain": "dark.kritzaar.online",
+  "repo": "YOUR-GITHUB-USER/forbidden-archive",
+  "defaultBranch": "main",
+  "currentDate": "2026-12-05"
+}

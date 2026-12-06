@@ -1,0 +1,203 @@
+{
+ "id": "KTZ-ENT-0003",
+ "slug": "wendigo",
+ "name": "The Wendigo",
+ "names": [
+  {"name": "Wendigo", "lang": "en", "script": "Latin", "kind": "common English spelling"},
+  {"name": "Windigo", "lang": "en", "script": "Latin", "kind": "common ethnographic spelling"},
+  {"name": "Wiindigoo", "lang": "oj", "script": "Latin", "kind": "Anishinaabemowin (double-vowel spelling; verify with speakers)"},
+  {"name": "Wîhtikow", "lang": "cr", "script": "Latin", "kind": "Cree (standard Roman orthography; verify with speakers)"},
+  {"name": "Witiko", "lang": "cr", "script": "Latin", "kind": "older ethnographic spelling"}
+ ],
+ "tagline": "A hunger that no meal can end.",
+ "summary": "A being of Algonquian-speaking peoples' traditions — chiefly Anishinaabe and Cree — associated with winter, starvation, cannibalism and insatiable hunger. Dossier written with priority given to Indigenous sources.",
+ "classifications": ["mythological-monsters", "cosmic-unknown"],
+ "primary_classification": "mythological-monsters",
+ "entity_type": "Cannibal spirit / monster",
+ "traditions": ["Algonquian", "Anishinaabe", "Cree"],
+ "region_label": "Northern North America (Great Lakes and subarctic)",
+ "regions": [
+  {"country": "Canada", "iso": "124", "lat": 52.0, "lon": -91.0, "note": "Northern Ontario, Manitoba, Quebec and the Prairies."},
+  {"country": "United States", "iso": "840", "lat": 46.5, "lon": -92.5, "note": "Great Lakes region (Minnesota, Wisconsin, Michigan)."}
+ ],
+ "earliest_period": "medieval",
+ "earliest_documented": {"year": 1600, "label": "17th century (approx.) — Jesuit missionary reports are the likely earliest written sources; the specific passage has not been located here."},
+ "added": "2026-12-05",
+ "verification": {"status": "draft", "note": "Editorial draft. A living-tradition entity: before verification, Indigenous scholars and community sources must be consulted, and any use of sacred or restricted stories avoided."},
+ "sensitivity": {"level": "living-tradition", "note": "The wiindigoo is part of living Anishinaabe and Cree belief and storytelling. Horror adaptations often distort it. This dossier prioritises Indigenous authors, treats 'windigo psychosis' as contested and does not reproduce restricted or seasonal stories."},
+ "origin_timeline": [
+  {"era": "ancient", "status": "unknown", "claims": [["F", "Oral tradition places the being in Algonquian winter and survival stories long before European contact. No datable first appearance exists, and none is claimed.", ["johnston-1995"], {"note": "Oral tradition cannot be dated from outside sources."}]]},
+  {"era": "early-written", "status": "unknown", "claims": [["U", "Early missionary and trader records are believed to mention cannibal-spirit beliefs among Algonquian peoples. The specific earliest passage has not been located in this archive.", ["jesuit-relations"], {"note": "Do not name a year until a passage is cited."}]]},
+  {"era": "medieval", "status": "unknown", "claims": [["U", "Before sustained written records, there is no external evidence for how the tradition developed over time.", []]]},
+  {"era": "c19-20", "status": "documented", "claims": [["D", "Late-19th and 20th-century records include court cases involving killings said to be responses to windigo transformation, notably the Swift Runner case (1879) and the Fiddler case (1907).", ["dcb-fiddler"], {"case": "swift-runner-1879"}], ["T", "Anthropologists Cooper (1933), then Teicher (1960) and others popularised the notion of 'windigo psychosis'; critics such as Marano (1982) argue it is not a valid syndrome.", ["cooper-1933", "marano-1982"]], ["X", "Blackwood's short story 'The Wendigo' (1910) fixes the word in English horror literature.", ["blackwood-1910"]]]},
+  {"era": "modern", "status": "documented", "claims": [["M", "Brightman (1988) and Johnston (1995) represent academic and Anishinaabe perspectives that emphasise the wiindigoo as part of living belief and moral teaching.", ["brightman-1988", "johnston-1995"]], ["X", "Modern horror films such as Ravenous (1999) and Antlers (2021) use the creature in forms differing from traditional accounts.", ["film-ravenous-1999", "film-antlers-2021"]]]}
+ ],
+ "sections": {
+  "identity": {
+   "claims": [
+    ["F", "The wiindigoo (wendigo, windigo; Cree wîhtikow) is a being of Algonquian-speaking peoples associated with winter, famine, cannibalism and greed.", ["johnston-1995", "brightman-1988"]],
+    ["M", "The English spelling 'wendigo' reflects non-Indigenous usage; Indigenous speakers use their own words and local understandings that differ between communities.", ["brightman-1988"]]
+   ]
+  },
+  "etymology": {
+   "claims": [
+    ["U", "The word's etymology is disputed. Meanings suggested in the literature include 'evil spirit that devours mankind' and derivations connected to 'cannibal'; no proposed etymology is endorsed here.", ["brightman-1988"], {"note": "Verify with Algonquian-language linguists."}]
+   ]
+  },
+  "origin": {
+   "claims": [
+    ["F", "Anishinaabe and Cree oral tradition holds that the wiindigoo is an ancient and recurring presence rather than a being with a recorded origin date.", ["johnston-1995"]],
+    ["U", "No authoritative external dating exists, and none is invented here.", []]
+   ]
+  },
+  "history": {
+   "claims": [
+    ["T", "Missionary and trader writings from the early colonial period contain references to cannibalism-related beliefs among Algonquian peoples; locating specific passages is an open task.", ["jesuit-relations"]],
+    ["D", "Court records document several cases in which people were killed or executed in connection with alleged windigo transformation (the Swift Runner and Fiddler cases).", ["dcb-fiddler"]],
+    ["M", "In the 20th century anthropologists proposed 'windigo psychosis', a culture-bound syndrome; this has been strongly challenged.", ["cooper-1933", "marano-1982"]],
+    ["X", "From 1910, horror fiction adapted the word, generally detaching it from Indigenous belief.", ["blackwood-1910"]]
+   ]
+  },
+  "geography": {
+   "claims": [
+    ["F", "The belief is attested across Algonquian-speaking peoples of the Great Lakes and subarctic: Anishinaabe (Ojibwe, Odawa, Potawatomi), Cree, Innu and neighbouring communities.", ["brightman-1988", "johnston-1995"]]
+   ]
+  },
+  "appearance": {
+   "claims": [
+    ["F", "Described in many accounts as gaunt, ravenous and often very tall, with an ice-cold heart; in some accounts a human transformed into a monster by greed or desperation.", ["johnston-1995"], {"note": "Verify."}],
+    ["X", "The antlered skeletal figure of modern horror is largely a recent invention and is not part of most traditional descriptions.", ["film-antlers-2021"]]
+   ]
+  },
+  "nature": {
+   "claims": [
+    ["F", "Understood in tradition as an embodiment of insatiable hunger and a warning against greed and consumption.", ["johnston-1995"]],
+    ["M", "Anthropologists have interpreted the figure as a moral teaching tool for survival societies, and as a response to the real threat of starvation.", ["brightman-1988"]]
+   ]
+  },
+  "behaviour": {
+   "claims": [
+    ["F", "Said to hunt humans, especially in winter, and never to be satisfied; in some accounts a person who eats human flesh may become one.", ["johnston-1995"]]
+   ]
+  },
+  "powers": {
+   "claims": [
+    ["F", "Strength, endurance, and a hunger that grows as it feeds; some accounts say it can cause others to become wiindigoo.", ["brightman-1988"]]
+   ]
+  },
+  "weaknesses": {
+   "claims": [
+    ["F", "Traditional accounts describe the need for shamanic or community action to deal with a person believed to be turning wiindigoo; some mention melting the heart of ice.", ["brightman-1988"], {"note": "Verify; avoid reproducing sacred practices."}]
+   ]
+  },
+  "manifestations": {
+   "claims": [
+    ["F", "Winter, starvation, isolation and a craving for human flesh are described as signs that a person is at risk of becoming wiindigoo.", ["brightman-1988"]]
+   ]
+  },
+  "habitat": {
+   "claims": [
+    ["F", "The deep northern forest, frozen lakes and the edges of winter camps.", ["johnston-1995"]]
+   ]
+  },
+  "victims": {
+   "claims": [
+    ["F", "Anyone isolated in winter; family members of the person transforming are often described as most at risk.", ["brightman-1988"]]
+   ]
+  },
+  "encounters": {
+   "claims": [
+    ["D", "Court records document killings of people believed by their communities to be turning into wiindigoo, notably in the Fiddler case of 1907.", ["dcb-fiddler"], {"case": "fiddler-1907"}],
+    ["D", "In 1878–79 a Cree trapper known as Swift Runner killed and consumed members of his family and was executed in 1879; he is reported to have described himself as possessed by a windigo.", [], {"case": "swift-runner-1879", "needs_source": true}]
+   ]
+  },
+  "famous-cases": {"claims": [["D", "See case files: Swift Runner (1878–79) and the Fiddler brothers (1907).", ["dcb-fiddler"]]]},
+  "rituals": {
+   "claims": [
+    ["F", "Ceremonies and community action to restore a person said to be afflicted are described in ethnography. Details are intentionally omitted here out of respect for sacred and restricted practice.", ["brightman-1988"]]
+   ]
+  },
+  "protection": {
+   "claims": [
+    ["F", "Cultural teachings emphasise sharing food and avoiding greed as the primary protection.", ["johnston-1995"]]
+   ]
+  },
+  "variations": {
+   "claims": [
+    ["F", "Cree, Ojibwe and neighbouring traditions differ in details of the being's origin and form.", ["brightman-1988"]],
+    ["U", "Related beings among neighbouring nations (for example the Haudenosaunee Genonsgwa or Chenoo) are distinct and are not treated as variants here without sources.", []]
+   ]
+  },
+  "related-entities": {
+   "claims": [
+    ["U", "Fictional descendants (Ithaqua, comic-book Wendigo) are modern creations and are not part of the tradition.", []]
+   ]
+  },
+  "religious-context": {
+   "claims": [
+    ["F", "Within Anishinaabe teachings the wiindigoo is one of the manitous and a part of a moral universe in which greed and consumption are social dangers.", ["johnston-1995"]]
+   ]
+  },
+  "literature": {
+   "claims": [
+    ["T", "The Jesuit Relations are the likeliest earliest written sources of references to cannibal-spirit beliefs; specific passages are to be located.", ["jesuit-relations"]],
+    ["X", "Algernon Blackwood's 'The Wendigo' (1910) is the first major English horror story with the word in its title.", ["blackwood-1910"]]
+   ]
+  },
+  "historical-records": {
+   "claims": [
+    ["D", "Court and police records of the Swift Runner (1879) and Fiddler (1907) cases survive and are summarised in biographical reference works.", ["dcb-fiddler"]]
+   ]
+  },
+  "academic-research": {
+   "claims": [
+    ["M", "Cooper (1933) wrote about a Cree 'witiko psychosis'; Marano (1982) challenged the syndrome as an anthropologists' construct built on weak evidence.", ["cooper-1933", "marano-1982"]],
+    ["M", "Brightman (1988) argues for situating windigo belief in its material and social context.", ["brightman-1988"]],
+    ["U", "Whether windigo psychosis exists as a distinct clinical syndrome remains disputed.", ["marano-1982"]]
+   ]
+  },
+  "modern-culture": {
+   "claims": [
+    ["X", "Ravenous (1999) and Antlers (2021) are films using wendigo-derived ideas; both depart from Indigenous accounts.", ["film-ravenous-1999", "film-antlers-2021"]]
+   ]
+  },
+  "bibliography": {"claims": []}
+ },
+ "versions": [
+  {"label": "Indigenous teaching and oral tradition", "kind": "regional", "era": "Time immemorial (undated)", "summary": "A being of hunger and winter; a moral teaching about greed and survival.", "src": ["johnston-1995"]},
+  {"label": "Missionary and colonial records", "kind": "religious", "era": "17th–19th century", "summary": "Reports filtered through missionary, trader and police perspectives, describing cannibal-spirit beliefs and responses.", "src": ["jesuit-relations", "dcb-fiddler"]},
+  {"label": "Anthropological 'windigo psychosis'", "kind": "literary", "era": "1933–1982", "summary": "A proposed culture-bound syndrome of cannibalistic craving; later heavily contested.", "src": ["cooper-1933", "marano-1982"]},
+  {"label": "Modern horror fiction and film", "kind": "modern-media", "era": "1910 onwards", "summary": "A monster of the northern woods, often antlered or skeletal, largely detached from Indigenous teaching.", "src": ["blackwood-1910", "film-ravenous-1999", "film-antlers-2021"]}
+ ],
+ "features": [
+  {"feature": "Association with winter and famine", "first_year": null, "label": "Oral tradition; first written account not yet located", "src": ["johnston-1995"]},
+  {"feature": "'Windigo psychosis' concept", "first_year": 1933, "label": "1933 (Cooper)", "src": ["cooper-1933"]},
+  {"feature": "Wendigo as horror monster", "first_year": 1910, "label": "1910 (Blackwood)", "src": ["blackwood-1910"]},
+  {"feature": "Antlered skeletal figure", "first_year": 2021, "label": "Popular modern iconography; earliest instance not traced", "src": ["film-antlers-2021"]}
+ ],
+ "timeline": [
+  {"year": 1600, "precision": "century", "label": "Early missionary records", "text": "Jesuit Relations (1610–1791) are the likeliest early written source; specific passages to be located.", "tag": "T", "src": ["jesuit-relations"], "first_appearance": true},
+  {"year": 1879, "precision": "year", "label": "Swift Runner executed", "text": "Cree trapper executed after the winter of 1878–79. Case file.", "tag": "D", "src": [], "case": "swift-runner-1879"},
+  {"year": 1907, "precision": "year", "label": "Fiddler case", "text": "Jack and Joseph Fiddler arrested in connection with a killing believed to be of a windigo.", "tag": "D", "src": ["dcb-fiddler"], "case": "fiddler-1907"},
+  {"year": 1910, "precision": "year", "label": "Blackwood's 'The Wendigo'", "text": "Horror story fixes the word in English fiction.", "tag": "X", "src": ["blackwood-1910"]},
+  {"year": 1933, "precision": "year", "label": "Cooper: Cree Witiko Psychosis", "text": "Early anthropological article.", "tag": "T", "src": ["cooper-1933"]},
+  {"year": 1982, "precision": "year", "label": "Marano's critique", "text": "Argues windigo psychosis is an anthropological confusion.", "tag": "M", "src": ["marano-1982"]},
+  {"year": 1988, "precision": "year", "label": "Brightman's study", "text": "Windigo in its material and social world.", "tag": "M", "src": ["brightman-1988"]},
+  {"year": 1995, "precision": "year", "label": "Johnston's The Manitous", "text": "Anishinaabe author presents the wiindigoo within Ojibway spiritual teaching.", "tag": "M", "src": ["johnston-1995"]}
+ ],
+ "passages": [
+  {"id": "jesuit-cannibal-spirit", "source": "jesuit-relations", "locator": "Passages on cannibal-spirit beliefs — volume and page to be located", "original": null, "original_lang": "fr", "translation": null, "status": "pending-transcription", "note": "Research task: search the Thwaites edition for early references to cannibal-spirit beliefs among Algonquian peoples; note the missionary framing of each report.", "highlights": []}
+ ],
+ "relationships": [
+  {"to": "chenoo", "type": "related", "note": "A distinct Haudenosaunee being sometimes compared; not a variant."},
+  {"to": "ithaqua", "type": "adapted", "note": "Fictional descendant in Lovecraftian fiction. Not part of the tradition."},
+  {"to": "krasue", "type": "related", "note": "Both are linked to hunger and the consumption of the human body. No historical link claimed."}
+ ],
+ "locations": [{"name": "Great Lakes region", "lat": 46.5, "lon": -87.0}, {"name": "Subarctic Canada", "lat": 55.0, "lon": -95.0}],
+ "leads": [
+  {"text": "Seek Anishinaabe and Cree-authored accounts and language-speaker verification of terms before marking the dossier verified."},
+  {"text": "Locate the earliest windigo reference in the Jesuit Relations, with volume and page."},
+  {"text": "Find the primary police and court records for the Swift Runner (1879) and Fiddler (1907) cases."},
+  {"text": "Review Teicher (1960) and subsequent critiques of 'windigo psychosis'."}
+ ]
+}

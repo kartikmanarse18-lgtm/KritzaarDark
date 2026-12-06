@@ -1,0 +1,186 @@
+{
+ "id": "KTZ-ENT-0008",
+ "slug": "aka-manto",
+ "name": "Aka Manto",
+ "names": [
+  {"name": "Aka Manto", "lang": "ja", "script": "Latin", "kind": "romanised"},
+  {"name": "赤マント", "lang": "ja", "script": "Japanese", "kind": "Japanese ('Red Cloak')"},
+  {"name": "Red Cloak", "lang": "en", "script": "Latin", "kind": "English translation"},
+  {"name": "Aoi Manto", "lang": "ja", "script": "Latin", "kind": "variant: 'Blue Cloak' (to verify)"},
+  {"name": "Aka Gami, Ao Gami", "lang": "ja", "script": "Latin", "kind": "'Red Paper, Blue Paper' variant"}
+ ],
+ "tagline": "Red paper, or blue paper?",
+ "summary": "A Japanese urban legend of a cloaked figure in school toilets who asks the person trapped inside to choose between red and blue paper — and punishes either choice.",
+ "classifications": ["unexplained-cases", "ghosts-human-spirits"],
+ "primary_classification": "unexplained-cases",
+ "entity_type": "Urban legend figure / toilet spirit",
+ "traditions": ["Japanese", "Gakkō no kaidan (school ghost stories)"],
+ "region_label": "Japan",
+ "regions": [
+  {"country": "Japan", "iso": "392", "lat": 36.2, "lon": 138.25}
+ ],
+ "earliest_period": "modern",
+ "earliest_documented": {"year": null, "label": "Not established. Some secondary sources assert an early 20th-century origin; no primary record is cited here. The legend is documented in 20th-century school-ghost-story research."},
+ "added": "2026-12-05",
+ "verification": {"status": "draft", "note": "Editorial draft. The earliest record of Aka Manto has not been identified; do not assert a founding date until a primary source is located."},
+ "sensitivity": {"level": "standard", "note": "A children's contemporary legend; avoid sensationalising. Some variants involve violence and are mostly told among schoolchildren."},
+ "origin_timeline": [
+  {"era": "ancient", "status": "unknown", "claims": [["U", "No pre-modern ancestor is documented. The legend is modern; the archive does not assign it an ancient origin.", []]]},
+  {"era": "early-written", "status": "unknown", "claims": [["U", "The earliest written record of Aka Manto has not been identified. Some online sources claim 1930s newspaper panic; this must be verified against a primary source before inclusion.", [], {"note": "Do not publish a date until located."}]]},
+  {"era": "medieval", "status": "unknown", "claims": [["U", "There is no premodern record.", []]]},
+  {"era": "c19-20", "status": "documented", "claims": [["T", "Aka Manto is discussed within research on Japanese school ghost stories (gakkō no kaidan), including work by Tsunemitsu Tōru, as a toilet-ghost legend transmitted orally among children.", ["tsunemitsu-1993", "foster-2015"]]]},
+  {"era": "modern", "status": "documented", "claims": [["M", "Foster's The Book of Yokai (2015) treats school and urban legends as part of Japan's modern yokai culture.", ["foster-2015"]], ["X", "The figure recurs in Japanese manga, games and horror anthologies.", [], {"needs_source": true}]]}
+ ],
+ "sections": {
+  "identity": {
+   "claims": [
+    ["F", "Aka Manto ('Red Cloak') is a toilet-dwelling figure of Japanese school legend who offers a victim a choice of coloured paper.", ["foster-2015", "tsunemitsu-1993"], {"note": "Verify."}],
+    ["M", "Classification here: Unexplained Cases & Historical Accounts (primary), because the legend is documented as modern oral tradition rather than as a long-standing spirit belief, with Ghosts & Human Spirits as secondary.", []]
+   ]
+  },
+  "etymology": {
+   "claims": [
+    ["D", "Aka means 'red' and manto means 'cloak' or 'mantle' in Japanese.", [], {"needs_source": true}]
+   ]
+  },
+  "origin": {
+   "claims": [
+    ["U", "The origin of the legend is unknown. Competing stories name a murdered man, a masked criminal or a spirit, but none is established.", [], {"needs_source": true}]
+   ]
+  },
+  "history": {
+   "claims": [
+    ["T", "The legend is recorded in the 20th century within research on school ghost stories (gakkō no kaidan).", ["tsunemitsu-1993"], {"note": "Verify date of first record."}],
+    ["U", "Claims that Aka Manto began as a 1930s rumour of a masked cloaked attacker are repeated online without the primary source being cited here.", [], {"needs_source": true}]
+   ]
+  },
+  "geography": {
+   "claims": [
+    ["F", "Japan, with local variants, mostly in schools.", ["foster-2015"]]
+   ]
+  },
+  "appearance": {
+   "claims": [
+    ["F", "A figure in a red cloak and often a mask, described in some versions as a handsome man and in others as a woman or a faceless figure.", ["foster-2015"], {"note": "Verify variants."}]
+   ]
+  },
+  "nature": {
+   "claims": [
+    ["F", "Variously a ghost, a monster or a human murderer; the story does not specify.", ["foster-2015"]],
+    ["M", "As a contemporary legend, it is mainly a story-form passed among children, including as a dare.", ["tsunemitsu-1993"]]
+   ]
+  },
+  "behaviour": {
+   "claims": [
+    ["F", "Appears to a person in a school toilet (often the last stall at night) and asks, 'Do you want red paper or blue paper?'", ["foster-2015"]]
+   ]
+  },
+  "powers": {
+   "claims": [
+    ["F", "Compels a choice and punishes whichever choice is made.", ["foster-2015"]]
+   ]
+  },
+  "weaknesses": {
+   "claims": [
+    ["F", "Variants say the victim can escape by refusing both choices, or choosing another colour (yellow, for example).", [], {"needs_source": true}]
+   ]
+  },
+  "manifestations": {
+   "claims": [
+    ["F", "A voice from above or from the next stall, then a hand holding the paper.", [], {"needs_source": true}]
+   ]
+  },
+  "habitat": {
+   "claims": [
+    ["F", "School toilets, especially at night or after hours.", ["foster-2015"]]
+   ]
+  },
+  "victims": {
+   "claims": [
+    ["F", "Children and students in school toilets; in some variants, anyone who enters.", ["foster-2015"]]
+   ]
+  },
+  "encounters": {
+   "claims": [
+    ["E", "The legend circulates as a story that is told as a dare; individual 'encounters' are folklore, not reported incidents.", ["tsunemitsu-1993"]]
+   ]
+  },
+  "famous-cases": {
+   "claims": [
+    ["M", "See case file: The School Ghost-Story Boom and Aka Manto.", ["tsunemitsu-1993"]]
+   ]
+  },
+  "rituals": {
+   "claims": [
+    ["F", "A ritual dare: going alone to the toilet at night and saying a prescribed phrase.", [], {"needs_source": true}]
+   ]
+  },
+  "protection": {
+   "claims": [
+    ["F", "Answering with a refusal or with a different colour is said to avoid harm.", [], {"needs_source": true}]
+   ]
+  },
+  "variations": {
+   "claims": [
+    ["F", "Red paper results in being killed in a way that covers you in blood; blue paper results in being strangled or drained of blood until the body turns blue. Other versions add more colours.", ["foster-2015"], {"note": "Verify details."}],
+    ["F", "A related variant is Aoi Manto ('Blue Cloak').", [], {"needs_source": true}]
+   ]
+  },
+  "related-entities": {
+   "claims": [
+    ["F", "Related toilet and school legends include Hanako-san of the toilet and Kuchisake-onna (the slit-mouthed woman), who triggered a widely reported scare in 1979.", ["foster-2015"], {"note": "Verify the 1979 date."}]
+   ]
+  },
+  "religious-context": {
+   "claims": [
+    ["M", "The legend belongs to modern secular children's folklore; it is not part of Shinto or Buddhist doctrine, although it draws on yokai and ghost-story conventions.", ["foster-2015"]]
+   ]
+  },
+  "literature": {
+   "claims": [
+    ["T", "Scholarly discussions in Japanese folklore research on school ghost stories (Tsunemitsu) and in English (Foster).", ["tsunemitsu-1993", "foster-2015"]]
+   ]
+  },
+  "historical-records": {
+   "gap": "No newspaper or archival record has been located yet. Searching Japanese newspaper archives for 'akamanto' is a first lead.",
+   "claims": []
+  },
+  "academic-research": {
+   "claims": [
+    ["M", "Scholars treat Aka Manto as a case study of how legends spread orally among children and, later, through media and the internet.", ["foster-2015", "tsunemitsu-1993"]]
+   ]
+  },
+  "modern-culture": {
+   "claims": [
+    ["X", "The figure appears in Japanese manga, games and horror anthologies; specific titles have not been catalogued here.", [], {"needs_source": true}]
+   ]
+  },
+  "bibliography": {"claims": []}
+ },
+ "versions": [
+  {"label": "Oral school legend", "kind": "regional", "era": "20th century", "summary": "A cloaked figure in a school toilet who asks you to choose red or blue paper.", "src": ["tsunemitsu-1993", "foster-2015"]},
+  {"label": "Folkloristic interpretation", "kind": "literary", "era": "1990s onward", "summary": "The legend as a case of children's oral tradition and of the gakkō no kaidan boom.", "src": ["tsunemitsu-1993", "foster-2015"]},
+  {"label": "Modern media interpretation", "kind": "modern-media", "era": "Late 20th–21st century", "summary": "The figure in manga, games and horror anthologies; titles not yet catalogued.", "src": []}
+ ],
+ "features": [
+  {"feature": "Red and blue paper choice", "first_year": null, "label": "Not yet traced to a dated primary record", "src": ["foster-2015"]},
+  {"feature": "Red cloak and mask", "first_year": null, "label": "Not yet traced", "src": []}
+ ],
+ "timeline": [
+  {"year": 1993, "precision": "year", "label": "Tsunemitsu's school ghost-story research", "text": "Scholarly study of gakkō no kaidan (title and edition to be confirmed).", "tag": "T", "src": ["tsunemitsu-1993"]},
+  {"year": 2015, "precision": "year", "label": "Foster's The Book of Yokai", "text": "English-language treatment of urban legends as modern yokai.", "tag": "M", "src": ["foster-2015"]}
+ ],
+ "passages": [
+  {"id": "foster-akamanto", "source": "foster-2015", "locator": "Entry on Aka Manto / school legends — page to be confirmed", "original": null, "original_lang": "en", "translation": null, "status": "pending-transcription", "note": "Research task: summarise Foster's treatment of Aka Manto and its place among school legends; add page numbers. In-copyright text; quote only briefly.", "highlights": []}
+ ],
+ "relationships": [
+  {"to": "hanako-san", "type": "related", "note": "Another school-toilet legend."},
+  {"to": "kuchisake-onna", "type": "related", "note": "Another contemporary Japanese legend with a widely reported scare."}
+ ],
+ "locations": [{"name": "Japan", "lat": 36.2, "lon": 138.25}],
+ "leads": [
+  {"text": "Search Japanese newspaper archives and school-legend collections for the earliest dated record of Aka Manto."},
+  {"text": "Obtain Tsunemitsu's work and confirm title, edition and relevant pages."},
+  {"text": "Catalogue manga, games and films that use the figure."}
+ ]
+}

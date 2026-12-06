@@ -1,0 +1,76 @@
+{
+ "id": "KTZ-CASE-0008",
+ "slug": "pazuzu-exorcist",
+ "title": "How The Exorcist Rewrote Pazuzu",
+ "date_label": "1971–1973",
+ "year": 1973,
+ "location": {
+  "name": "Hollywood and Mesopotamian museum collections",
+  "country": "United States",
+  "iso": "840"
+ },
+ "entities": [
+  "pazuzu"
+ ],
+ "classification": "unexplained-cases",
+ "summary": "A protective Mesopotamian wind-demon became, through a 1971 novel and a 1973 film, the world's best-known possessing demon.",
+ "context": "The film's opening shows an archaeological dig in Iraq and the discovery of a Pazuzu statuette, linking the ancient object to a modern possession story.",
+ "witnesses": [
+  {
+   "who": "William Peter Blatty and William Friedkin (authors)",
+   "account": "Fiction. Evidence of reception, not belief.",
+   "tag": "X",
+   "src": [
+    "blatty-1971",
+    "film-exorcist-1973"
+   ]
+  }
+ ],
+ "explanations": [
+  {
+   "label": "Creative appropriation",
+   "argument": "The creators borrowed an exotic archaeological figure for its menace.",
+   "for": "The film's story.",
+   "against": "Nothing in ancient sources supports a possession role.",
+   "src": [
+    "film-exorcist-1973",
+    "heessel-2002"
+   ]
+  },
+  {
+   "label": "Protective demon misread as evil",
+   "argument": "A demon that wards off demons was read through a Christian lens as simply evil.",
+   "for": "Heeßel and Black & Green on his apotropaic function.",
+   "against": "Modern reception is intentional creative choice.",
+   "src": [
+    "heessel-2002",
+    "black-green-1992"
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "year": 1971,
+   "text": "Novel published."
+  },
+  {
+   "year": 1973,
+   "text": "Film released."
+  }
+ ],
+ "leads": [
+  {
+   "text": "Document the creators' own statements on their choice of Pazuzu."
+  }
+ ],
+ "src": [
+  "blatty-1971",
+  "film-exorcist-1973",
+  "heessel-2002",
+  "black-green-1992"
+ ],
+ "verification": {
+  "status": "draft",
+  "note": "Editorial draft; names, dates and quotations must be confirmed against primary records."
+ }
+}

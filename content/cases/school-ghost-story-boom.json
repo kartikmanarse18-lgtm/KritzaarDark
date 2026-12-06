@@ -1,0 +1,68 @@
+{
+ "id": "KTZ-CASE-0009",
+ "slug": "school-ghost-story-boom",
+ "title": "The School Ghost-Story Boom and Aka Manto",
+ "date_label": "20th century; boom documented from the late century",
+ "year": 1990,
+ "location": {
+  "name": "Schools across Japan",
+  "country": "Japan",
+  "iso": "392"
+ },
+ "entities": [
+  "aka-manto"
+ ],
+ "classification": "unexplained-cases",
+ "summary": "School ghost stories, among them Aka Manto, were collected and studied by folklorists as living oral literature among Japanese schoolchildren.",
+ "context": "Collections of school stories from the 1990s fed a media boom in books, television and film. The exact chronology needs verification.",
+ "witnesses": [
+  {
+   "who": "Schoolchildren and collectors (as reported)",
+   "account": "Stories told as dares and warnings; no individual incident is documented.",
+   "tag": "F",
+   "src": [
+    "tsunemitsu-1993"
+   ]
+  }
+ ],
+ "explanations": [
+  {
+   "label": "Children's oral tradition",
+   "argument": "A story-form spread by peers as entertainment and rite of passage.",
+   "for": "Folklorists' collection work.",
+   "against": "Does not explain specific motifs.",
+   "src": [
+    "tsunemitsu-1993",
+    "foster-2015"
+   ]
+  },
+  {
+   "label": "Media amplification",
+   "argument": "Books and television spread and standardised the stories.",
+   "for": "The 1990s publishing boom.",
+   "against": "Origins remain untraced.",
+   "src": [
+    "foster-2015"
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "year": 1993,
+   "text": "Tsunemitsu's research (to verify)."
+  }
+ ],
+ "leads": [
+  {
+   "text": "Establish the chronology of the earliest recorded Aka Manto stories."
+  }
+ ],
+ "src": [
+  "tsunemitsu-1993",
+  "foster-2015"
+ ],
+ "verification": {
+  "status": "draft",
+  "note": "Editorial draft; names, dates and quotations must be confirmed against primary records."
+ }
+}

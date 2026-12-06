@@ -1,0 +1,14 @@
+{
+ "en.wikipedia.org/w/api.php?action=query&list=search": {"query":{"search":[{"title":"Vetala"}]}},
+ "rest_v1/page/summary": {"extract":"A vetala is a spirit in Indian folklore.","description":"Spirit in Hindu folklore","content_urls":{"desktop":{"page":"https://en.wikipedia.org/wiki/Vetala"}}},
+ "prop=langlinks": {"query":{"pages":{"1":{"langlinks":[{"lang":"hi","*":"बेताल"},{"lang":"bn","*":"বেতাল"}]}}}},
+ "wbsearchentities": {"search":[{"id":"Q1"}]},
+ "wbgetentities": {"entities":{"Q1":{"labels":{"en":{"value":"Vetala"}},"descriptions":{"en":{"value":"spirit"}},"aliases":{"en":[{"value":"Baital"},{"value":"Betaal"}]}}}},
+ "archive.org/advancedsearch": {"response":{"docs":[{"identifier":"vikramandvampire00burt","title":"Vikram and the Vampire","creator":"Richard F. Burton","date":"1870-01-01T00:00:00Z","language":"eng"}]}},
+ "loc.gov/search": {"results":[{"title":"Indian fairy tales","date":"1892","url":"https://www.loc.gov/item/x/"}]},
+ "gutendex.com": {"results":[{"id":1,"title":"Vikram and the Vampire","authors":[{"name":"Burton, Richard Francis"}],"languages":["en"],"download_count":10,"formats":{"text/plain; charset=utf-8":"https://example.test/t.txt"}}]},
+ "openlibrary.org": {"docs":[{"key":"/works/OL1W","title":"Vetalapanchavimshati","author_name":["Anon"],"first_publish_year":1100}]},
+ "en.wikisource.org": {"query":{"search":[{"title":"Vikram and the Vampire"}]}},
+ "api.crossref.org": {"message":{"items":[{"DOI":"10.1/xyz","title":["The Vetala in folklore"],"author":[{"given":"A","family":"Scholar"}],"issued":{"date-parts":[[1999]]},"container-title":["Folklore Journal"]}]}},
+ "__gutenberg_text__": "Intro text. The Vetala hung from the tree, and the king carried the Vetala on his shoulder through the cemetery. More text follows here for padding. And much later the Vetala asked a riddle of the king again and again."
+}

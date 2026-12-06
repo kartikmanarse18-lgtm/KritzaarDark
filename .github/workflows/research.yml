@@ -1,0 +1,110 @@
+name: Research a dossier
+
+# Builds a research DRAFT for one entity from free public archives (Wikipedia/Wikidata, Internet Archive,
+# Library of Congress, Project Gutenberg, Open Library, Wikisource, Crossref). No AI, no API keys, no tokens.
+# Opens a pull request. A human verifies it before anything is published.
+
+on:
+  workflow_dispatch:
+    inputs:
+      name: { description: 'Entity name', required: true, type: string }
+      tradition: { description: 'Tradition / region', required: false, type: string, default: '' }
+      classification: { description: 'Classification slug (e.g. undead-death)', required: false, type: string, default: 'unexplained-cases' }
+      aliases: { description: 'Known aliases, comma separated', required: false, type: string, default: '' }
+      slug: { description: 'Slug (optional)', required: false, type: string, default: '' }
+  workflow_call:
+    inputs:
+      name: { required: true, type: string }
+      tradition: { required: false, type: string, default: '' }
+      classification: { required: false, type: string, default: 'unexplained-cases' }
+      aliases: { required: false, type: string, default: '' }
+      slug: { required: false, type: string, default: '' }
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: research-${{ github.event.issue.number || inputs.slug || inputs.name || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  research:
+    # Issue-driven runs: only for trusted authors on open, or when a maintainer adds the "approved" label.
+    if: >
+      github.event_name != 'issues' ||
+      (github.event.action == 'opened' &&
+        contains(github.event.issue.labels.*.name, 'research-request') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)) ||
+      (github.event.action == 'labeled' && github.event.label.name == 'approved' &&
+        contains(github.event.issue.labels.*.name, 'research-request'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Resolve input
+        id: in
+        env:
+          EVENT: ${{ github.event_name }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          IN_NAME: ${{ inputs.name }}
+          IN_TRADITION: ${{ inputs.tradition }}
+          IN_CLASSIFICATION: ${{ inputs.classification }}
+          IN_ALIASES: ${{ inputs.aliases }}
+          IN_SLUG: ${{ inputs.slug }}
+        run: node scripts/resolve-input.mjs
+
+      - name: Run research engine
+        env:
+          NAME: ${{ steps.in.outputs.name }}
+          SLUG: ${{ steps.in.outputs.slug }}
+          TRADITION: ${{ steps.in.outputs.tradition }}
+          CLASSIFICATION: ${{ steps.in.outputs.classification }}
+          ALIASES: ${{ steps.in.outputs.aliases }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          node scripts/research.mjs --name "$NAME" --slug "$SLUG" --tradition "$TRADITION" \
+            --classification "$CLASSIFICATION" --aliases "$ALIASES"
+
+      - name: Mark queue item
+        env:
+          SLUG: ${{ steps.in.outputs.slug }}
+        run: node scripts/queue.mjs mark "$SLUG" in-review
+
+      - name: Check the draft is well-formed
+        run: node scripts/validate.mjs
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.in.outputs.name }}
+          SLUG: ${{ steps.in.outputs.slug }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          set -e
+          git config user.name "kritzaar-research-bot"
+          git config user.email "kritzaar-research-bot@users.noreply.github.com"
+          BR="research/$SLUG"
+          git checkout -B "$BR"
+          git add content
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "Research draft: $NAME"
+          git push --force origin "$BR"
+          gh label create research-draft --color 722F35 --description "Unverified research draft" --force || true
+          BODY="content/drafts/$SLUG.md"
+          [ -n "$ISSUE" ] && echo -e "\n\nCloses #$ISSUE" >> "$BODY"
+          if gh pr view "$BR" >/dev/null 2>&1; then
+            gh pr edit "$BR" --body-file "$BODY"
+          else
+            gh pr create --base "${{ github.event.repository.default_branch }}" --head "$BR" \
+              --title "Research draft: $NAME" --body-file "$BODY" --label research-draft
+          fi

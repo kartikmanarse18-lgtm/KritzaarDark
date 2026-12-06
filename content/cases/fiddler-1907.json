@@ -1,0 +1,78 @@
+{
+ "id": "KTZ-CASE-0002",
+ "slug": "fiddler-1907",
+ "title": "The Fiddler Brothers and the Windigo Killing",
+ "date_label": "1907",
+ "year": 1907,
+ "location": {
+  "name": "Sandy Lake region, northern Ontario / Keewatin",
+  "country": "Canada",
+  "iso": "124"
+ },
+ "entities": [
+  "wendigo"
+ ],
+ "classification": "unexplained-cases",
+ "summary": "Jack Fiddler and his brother Joseph, Oji-Cree leaders, were arrested in 1907 over the killing of a woman believed by the community to be turning into a windigo. Jack died in custody; Joseph was tried.",
+ "context": "Canadian criminal law was extended to northern First Nations communities whose own practices, including responses to windigo, were treated as crimes. Jack Fiddler was reportedly respected as a leader who had dealt with windigo threats.",
+ "witnesses": [
+  {
+   "who": "Community members (as reported)",
+   "account": "The victim was believed to be a windigo, and the killing was understood within the community as protective. Specific testimony to be located.",
+   "tag": "U",
+   "src": [
+    "dcb-fiddler"
+   ]
+  }
+ ],
+ "explanations": [
+  {
+   "label": "Community response to a perceived windigo",
+   "argument": "A recognised, if grave, communal protective act.",
+   "for": "Ethnographic accounts of how windigo cases were handled.",
+   "against": "Seen by Canadian law as murder.",
+   "src": [
+    "brightman-1988",
+    "dcb-fiddler"
+   ]
+  },
+  {
+   "label": "Illness or psychological crisis",
+   "argument": "The woman may have been seriously ill and was killed on that belief.",
+   "for": "Reported symptoms in similar cases.",
+   "against": "The 'windigo psychosis' category is itself disputed.",
+   "src": [
+    "marano-1982"
+   ]
+  },
+  {
+   "label": "Colonial legal conflict",
+   "argument": "The case shows the clash between Indigenous and settler legal and spiritual worlds.",
+   "for": "Timing of Canadian law's extension.",
+   "against": "Not an explanation of the belief itself.",
+   "src": [
+    "dcb-fiddler"
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "year": 1907,
+   "text": "Arrests; Jack Fiddler dies in custody; Joseph tried (details to verify)."
+  }
+ ],
+ "leads": [
+  {
+   "text": "Verify Jack Fiddler's fate, Joseph Fiddler's sentence and later outcome in primary records and the Dictionary of Canadian Biography."
+  }
+ ],
+ "src": [
+  "dcb-fiddler",
+  "brightman-1988",
+  "marano-1982"
+ ],
+ "verification": {
+  "status": "draft",
+  "note": "Editorial draft; names, dates and quotations must be confirmed against primary records."
+ }
+}

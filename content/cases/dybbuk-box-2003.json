@@ -1,0 +1,71 @@
+{
+ "id": "KTZ-CASE-0006",
+ "slug": "dybbuk-box-2003",
+ "title": "The Dibbuk Box",
+ "date_label": "2003 onward",
+ "year": 2003,
+ "location": {
+  "name": "Online sale; Missouri, United States",
+  "country": "United States",
+  "iso": "840"
+ },
+ "entities": [
+  "dybbuk"
+ ],
+ "classification": "cursed-objects",
+ "summary": "A wine cabinet sold on eBay in 2003 with a story that it was haunted by a dybbuk became a modern legend, a book subject and the inspiration for the 2012 film The Possession.",
+ "context": "The tale trades on Jewish religious terms and on Holocaust imagery, while sharing little with the traditional dybbuk. It has been reported that the seller later described the story as invented.",
+ "witnesses": [
+  {
+   "who": "Original seller and later owners",
+   "account": "Reported accounts of haunting, bad luck and nightmares. Provenance claims are disputed.",
+   "tag": "U",
+   "src": []
+  }
+ ],
+ "explanations": [
+  {
+   "label": "Commercial hoax or creative storytelling",
+   "argument": "A story created to sell an object and later amplified.",
+   "for": "Reported statements by the seller.",
+   "against": "Needs primary documentation.",
+   "src": []
+  },
+  {
+   "label": "Suggestion and confirmation bias",
+   "argument": "Owners primed by the story interpreted ordinary events as haunting.",
+   "for": "Common pattern.",
+   "against": "Not a test of any individual claim.",
+   "src": []
+  },
+  {
+   "label": "Genuine haunting",
+   "argument": "The object is truly haunted.",
+   "for": "Owners' reports.",
+   "against": "No evidence beyond testimony; the archive documents the belief and does not claim it is true.",
+   "src": []
+  }
+ ],
+ "timeline": [
+  {
+   "year": 2003,
+   "text": "eBay listing and sale."
+  },
+  {
+   "year": 2012,
+   "text": "Film The Possession released."
+  }
+ ],
+ "leads": [
+  {
+   "text": "Cite the original eBay listing and the seller's later statements from primary or high-quality secondary sources."
+  }
+ ],
+ "src": [
+  "film-possession-2012"
+ ],
+ "verification": {
+  "status": "draft",
+  "note": "Editorial draft; names, dates and quotations must be confirmed against primary records."
+ }
+}

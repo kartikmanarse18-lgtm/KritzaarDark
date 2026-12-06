@@ -1,0 +1,56 @@
+name: Weekly research queue
+
+# Every Monday, picks the next entity from content/queue.json and opens a research-draft PR for it.
+# Pauses automatically while 3 or more research drafts are still waiting for human review.
+
+on:
+  schedule:
+    - cron: '30 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs:
+      found: ${{ steps.next.outputs.found }}
+      name: ${{ steps.next.outputs.name }}
+      slug: ${{ steps.next.outputs.slug }}
+      tradition: ${{ steps.next.outputs.tradition }}
+      classification: ${{ steps.next.outputs.classification }}
+      paused: ${{ steps.cap.outputs.paused }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Count open research drafts
+        id: cap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(gh pr list --label research-draft --state open --json number --jq 'length')
+          echo "Open drafts: $N"
+          if [ "$N" -ge 3 ]; then echo "paused=true" >> "$GITHUB_OUTPUT"; else echo "paused=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Pick next entity
+        id: next
+        if: steps.cap.outputs.paused == 'false'
+        run: node scripts/queue.mjs next
+
+  research:
+    needs: pick
+    if: needs.pick.outputs.found == 'true' && needs.pick.outputs.paused == 'false'
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    uses: ./.github/workflows/research.yml
+    with:
+      name: ${{ needs.pick.outputs.name }}
+      slug: ${{ needs.pick.outputs.slug }}
+      tradition: ${{ needs.pick.outputs.tradition }}
+      classification: ${{ needs.pick.outputs.classification }}

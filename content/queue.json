@@ -1,0 +1,422 @@
+[
+ {
+  "slug": "lamashtu",
+  "name": "Lamashtu",
+  "tradition": "Mesopotamian",
+  "classification": "demons-infernal",
+  "iso": "368",
+  "status": "queued",
+  "priority": 1,
+  "indian_focus": false
+ },
+ {
+  "slug": "langsuir",
+  "name": "Langsuir",
+  "tradition": "Malay",
+  "classification": "ghosts-human-spirits",
+  "iso": "458",
+  "status": "queued",
+  "priority": 2,
+  "indian_focus": false
+ },
+ {
+  "slug": "penanggalan",
+  "name": "Penanggalan",
+  "tradition": "Malay",
+  "classification": "undead-death",
+  "iso": "458",
+  "status": "queued",
+  "priority": 3,
+  "indian_focus": false
+ },
+ {
+  "slug": "bean-nighe",
+  "name": "Bean-nighe",
+  "tradition": "Scottish Gaelic",
+  "classification": "ghosts-human-spirits",
+  "iso": "826",
+  "status": "queued",
+  "priority": 4,
+  "indian_focus": false
+ },
+ {
+  "slug": "cihuacoatl",
+  "name": "Cihuacoatl",
+  "tradition": "Nahua",
+  "classification": "angels-guardians",
+  "iso": "484",
+  "status": "queued",
+  "priority": 5,
+  "indian_focus": false
+ },
+ {
+  "slug": "hanako-san",
+  "name": "Hanako-san",
+  "tradition": "Japanese",
+  "classification": "ghosts-human-spirits",
+  "iso": "392",
+  "status": "queued",
+  "priority": 6,
+  "indian_focus": false
+ },
+ {
+  "slug": "kuchisake-onna",
+  "name": "Kuchisake-onna",
+  "tradition": "Japanese",
+  "classification": "ghosts-human-spirits",
+  "iso": "392",
+  "status": "queued",
+  "priority": 7,
+  "indian_focus": false
+ },
+ {
+  "slug": "manananggal",
+  "name": "Manananggal",
+  "tradition": "Filipino",
+  "classification": "mythological-monsters",
+  "iso": "608",
+  "status": "queued",
+  "priority": 8,
+  "indian_focus": false
+ },
+ {
+  "slug": "mae-nak",
+  "name": "Mae Nak",
+  "tradition": "Thai",
+  "classification": "ghosts-human-spirits",
+  "iso": "764",
+  "status": "queued",
+  "priority": 9,
+  "indian_focus": false
+ },
+ {
+  "slug": "ahp",
+  "name": "Ahp",
+  "tradition": "Khmer",
+  "classification": "ghosts-human-spirits",
+  "iso": "116",
+  "status": "queued",
+  "priority": 10,
+  "indian_focus": false
+ },
+ {
+  "slug": "lilith",
+  "name": "Lilith",
+  "tradition": "Jewish / Mesopotamian",
+  "classification": "demons-infernal",
+  "iso": "376",
+  "status": "queued",
+  "priority": 11,
+  "indian_focus": false
+ },
+ {
+  "slug": "asmodeus",
+  "name": "Asmodeus",
+  "tradition": "Jewish / Christian",
+  "classification": "demons-infernal",
+  "iso": "376",
+  "status": "queued",
+  "priority": 12,
+  "indian_focus": false
+ },
+ {
+  "slug": "bael",
+  "name": "Bael",
+  "tradition": "Grimoire tradition (Ars Goetia)",
+  "classification": "demons-infernal",
+  "iso": "250",
+  "status": "queued",
+  "priority": 13,
+  "indian_focus": false
+ },
+ {
+  "slug": "minotaur",
+  "name": "Minotaur",
+  "tradition": "Greek",
+  "classification": "mythological-monsters",
+  "iso": "300",
+  "status": "queued",
+  "priority": 14,
+  "indian_focus": false
+ },
+ {
+  "slug": "cerberus",
+  "name": "Cerberus",
+  "tradition": "Greek",
+  "classification": "mythological-monsters",
+  "iso": "300",
+  "status": "queued",
+  "priority": 15,
+  "indian_focus": false
+ },
+ {
+  "slug": "jorogumo",
+  "name": "Jorogumo",
+  "tradition": "Japanese",
+  "classification": "mythological-monsters",
+  "iso": "392",
+  "status": "queued",
+  "priority": 16,
+  "indian_focus": false
+ },
+ {
+  "slug": "kappa",
+  "name": "Kappa",
+  "tradition": "Japanese",
+  "classification": "nature-forest-spirits",
+  "iso": "392",
+  "status": "queued",
+  "priority": 17,
+  "indian_focus": false
+ },
+ {
+  "slug": "yaksha",
+  "name": "Yaksha",
+  "tradition": "Indian",
+  "classification": "nature-forest-spirits",
+  "iso": "356",
+  "status": "queued",
+  "priority": 18,
+  "indian_focus": true
+ },
+ {
+  "slug": "leshy",
+  "name": "Leshy",
+  "tradition": "Slavic",
+  "classification": "nature-forest-spirits",
+  "iso": "643",
+  "status": "queued",
+  "priority": 19,
+  "indian_focus": false
+ },
+ {
+  "slug": "dryads",
+  "name": "Dryads",
+  "tradition": "Greek",
+  "classification": "nature-forest-spirits",
+  "iso": "300",
+  "status": "queued",
+  "priority": 20,
+  "indian_focus": false
+ },
+ {
+  "slug": "white-lady",
+  "name": "White Lady",
+  "tradition": "European",
+  "classification": "ghosts-human-spirits",
+  "iso": "276",
+  "status": "queued",
+  "priority": 21,
+  "indian_focus": false
+ },
+ {
+  "slug": "vetala",
+  "name": "Vetala",
+  "tradition": "Indian",
+  "classification": "undead-death",
+  "iso": "356",
+  "status": "queued",
+  "priority": 22,
+  "indian_focus": true
+ },
+ {
+  "slug": "churel",
+  "name": "Churel",
+  "tradition": "Indian / Pakistani",
+  "classification": "ghosts-human-spirits",
+  "iso": "356",
+  "status": "queued",
+  "priority": 23,
+  "indian_focus": true
+ },
+ {
+  "slug": "brahmarakshasa",
+  "name": "Brahmarakshasa",
+  "tradition": "Indian",
+  "classification": "undead-death",
+  "iso": "356",
+  "status": "queued",
+  "priority": 24,
+  "indian_focus": true
+ },
+ {
+  "slug": "pishacha",
+  "name": "Pishacha",
+  "tradition": "Indian",
+  "classification": "demons-infernal",
+  "iso": "356",
+  "status": "queued",
+  "priority": 25,
+  "indian_focus": true
+ },
+ {
+  "slug": "rakshasa",
+  "name": "Rakshasa",
+  "tradition": "Indian",
+  "classification": "demons-infernal",
+  "iso": "356",
+  "status": "queued",
+  "priority": 26,
+  "indian_focus": true
+ },
+ {
+  "slug": "chudail",
+  "name": "Chudail",
+  "tradition": "Indian",
+  "classification": "ghosts-human-spirits",
+  "iso": "356",
+  "status": "queued",
+  "priority": 27,
+  "indian_focus": true
+ },
+ {
+  "slug": "bhoot",
+  "name": "Bhoot (Bengali tradition)",
+  "tradition": "Bengali",
+  "classification": "ghosts-human-spirits",
+  "iso": "356",
+  "status": "queued",
+  "priority": 28,
+  "indian_focus": true
+ },
+ {
+  "slug": "jinn",
+  "name": "Jinn",
+  "tradition": "Islamic / Arabian",
+  "classification": "cosmic-unknown",
+  "iso": "682",
+  "status": "queued",
+  "priority": 29,
+  "indian_focus": false
+ },
+ {
+  "slug": "ghoul",
+  "name": "Ghoul",
+  "tradition": "Arabic",
+  "classification": "undead-death",
+  "iso": "682",
+  "status": "queued",
+  "priority": 30,
+  "indian_focus": false
+ },
+ {
+  "slug": "strigoi",
+  "name": "Strigoi",
+  "tradition": "Romanian",
+  "classification": "undead-death",
+  "iso": "642",
+  "status": "queued",
+  "priority": 31,
+  "indian_focus": false
+ },
+ {
+  "slug": "draugr",
+  "name": "Draugr",
+  "tradition": "Norse",
+  "classification": "undead-death",
+  "iso": "578",
+  "status": "queued",
+  "priority": 32,
+  "indian_focus": false
+ },
+ {
+  "slug": "lamia",
+  "name": "Lamia",
+  "tradition": "Greek",
+  "classification": "mythological-monsters",
+  "iso": "300",
+  "status": "queued",
+  "priority": 33,
+  "indian_focus": false
+ },
+ {
+  "slug": "lamassu",
+  "name": "Lamassu",
+  "tradition": "Mesopotamian",
+  "classification": "angels-guardians",
+  "iso": "368",
+  "status": "queued",
+  "priority": 34,
+  "indian_focus": false
+ },
+ {
+  "slug": "robert-the-doll",
+  "name": "Robert the Doll",
+  "tradition": "American",
+  "classification": "cursed-objects",
+  "iso": "840",
+  "status": "queued",
+  "priority": 35,
+  "indian_focus": false
+ },
+ {
+  "slug": "poveglia-island",
+  "name": "Poveglia Island",
+  "tradition": "Italian",
+  "classification": "haunted-places",
+  "iso": "380",
+  "status": "queued",
+  "priority": 36,
+  "indian_focus": false
+ },
+ {
+  "slug": "hungry-ghost-festival",
+  "name": "Hungry Ghost Festival",
+  "tradition": "Chinese / East and Southeast Asian",
+  "classification": "rituals-curses-occult",
+  "iso": "156",
+  "status": "queued",
+  "priority": 37,
+  "indian_focus": false
+ },
+ {
+  "slug": "old-hag",
+  "name": "Old Hag (sleep paralysis tradition)",
+  "tradition": "Newfoundland",
+  "classification": "sleep-paranormal",
+  "iso": "124",
+  "status": "queued",
+  "priority": 38,
+  "indian_focus": false
+ },
+ {
+  "slug": "kanashibari",
+  "name": "Kanashibari",
+  "tradition": "Japanese",
+  "classification": "sleep-paranormal",
+  "iso": "392",
+  "status": "queued",
+  "priority": 39,
+  "indian_focus": false
+ },
+ {
+  "slug": "mothman",
+  "name": "Mothman (Point Pleasant)",
+  "tradition": "American",
+  "classification": "cosmic-unknown",
+  "iso": "840",
+  "status": "queued",
+  "priority": 40,
+  "indian_focus": false
+ },
+ {
+  "slug": "bell-witch-haunting",
+  "name": "Bell Witch haunting",
+  "tradition": "American",
+  "classification": "unexplained-cases",
+  "iso": "840",
+  "status": "queued",
+  "priority": 41,
+  "indian_focus": false
+ },
+ {
+  "slug": "nuckelavee",
+  "name": "Nuckelavee",
+  "tradition": "Orcadian",
+  "classification": "mythological-monsters",
+  "iso": "826",
+  "status": "queued",
+  "priority": 42,
+  "indian_focus": false
+ }
+]

@@ -1,0 +1,230 @@
+{
+ "id": "KTZ-ENT-0001",
+ "slug": "pontianak",
+ "name": "The Pontianak",
+ "names": [
+  {"name": "Pontianak", "lang": "ms", "script": "Latin", "kind": "primary"},
+  {"name": "ڤونتياناق", "lang": "ms", "script": "Jawi", "kind": "native script (to verify)"},
+  {"name": "Kuntilanak", "lang": "id", "script": "Latin", "kind": "regional variant"},
+  {"name": "Matianak", "lang": "ms", "script": "Latin", "kind": "variant spelling"},
+  {"name": "Kunti", "lang": "id", "script": "Latin", "kind": "colloquial short form"}
+ ],
+ "tagline": "She is said to announce her presence before she is seen.",
+ "summary": "A female supernatural being in Malay and Indonesian folklore, commonly associated with death during childbirth, nighttime encounters and particular signs described in regional traditions.",
+ "classifications": ["ghosts-human-spirits", "undead-death"],
+ "primary_classification": "ghosts-human-spirits",
+ "entity_type": "Female spirit",
+ "traditions": ["Malay", "Indonesian"],
+ "region_label": "Malay Archipelago",
+ "regions": [
+  {"country": "Malaysia", "iso": "458", "lat": 4.2, "lon": 102.0},
+  {"country": "Indonesia", "iso": "360", "lat": -0.0263, "lon": 109.3425, "note": "Known as kuntilanak; the city of Pontianak (West Kalimantan) is linked to the tradition."},
+  {"country": "Singapore", "iso": "702", "lat": 1.3521, "lon": 103.8198},
+  {"country": "Brunei", "iso": "096", "lat": 4.5353, "lon": 114.7277}
+ ],
+ "earliest_period": "c19-20",
+ "earliest_documented": {"year": 1900, "label": "1900 — Skeat's Malay Magic is the earliest source located so far; earlier Malay-language sources have not yet been searched."},
+ "added": "2026-12-05",
+ "verification": {"status": "draft", "note": "Editorial draft. Bibliographic details and page references must be confirmed against named scans before this dossier is marked verified."},
+ "sensitivity": {"level": "standard", "note": "Belief about the dead sits alongside Islamic, Hindu-Buddhist and animist layers in the Malay world. Describe popular belief without ridiculing or endorsing it."},
+ "origin_timeline": [
+  {"era": "ancient", "status": "unknown", "claims": [["U", "The earliest origin of the pontianak is unknown. No datable first appearance is claimed here. Spirits of women who died in childbirth are reported widely in Southeast Asian tradition, but no direct line of descent has been demonstrated.", [], {"note": "Do not assign an ancient date without a located source."}]]},
+  {"era": "early-written", "status": "unknown", "claims": [["U", "No pre-19th-century written description of the pontianak has been located by this archive. Malay manuscript catalogues remain to be searched.", []]]},
+  {"era": "medieval", "status": "unknown", "claims": [["M", "Scholars of Malay belief describe layered traditions — animist, Hindu-Buddhist and later Islamic — that may have shaped such spirits over centuries; no specific dated text on the pontianak is cited.", ["winstedt-1951"]]]},
+  {"era": "c19-20", "status": "documented", "claims": [["T", "By 1900 the pontianak (also called matianak) is described in English ethnography of the Malay Peninsula alongside the langsuir and penanggalan, as the ghost of a woman who died in childbirth or of a stillborn child.", ["skeat-1900"], {"note": "Confirm exact wording and page on a named scan."}], ["T", "Winstedt's work (1925; revised 1951) places such spirits within a layered history of Malay belief.", ["winstedt-1951"]]]},
+  {"era": "modern", "status": "documented", "claims": [["D", "The pontianak became a staple of Malay-language cinema from the 1957 film Pontianak, with later horror films in 2004 (Malaysia) and 2006 (Indonesia, as Kuntilanak).", ["film-pontianak-1957", "film-pontianak-harum-2004", "film-kuntilanak-2006"]], ["E", "Modern sightings and ghost stories circulate widely on social media and in local press in Malaysia, Singapore and Indonesia; none are verified.", []]]}
+ ],
+ "sections": {
+  "identity": {
+   "intro": "A catalogue entry for a figure that has several names, several shapes and no single canonical story.",
+   "claims": [
+    ["F", "Pontianak is the Malay-language name of a female vengeful spirit in the folklore of the Malay world; in Indonesian the same or a closely related figure is called kuntilanak (often shortened to kunti).", ["skeat-1900", "winstedt-1951"]],
+    ["F", "Variant names include matianak, and the figure is closely grouped in older ethnography with the langsuir and the penanggalan, which are distinct beings with overlapping features.", ["skeat-1900"]],
+    ["M", "Classification here: Ghosts & Human Spirits (primary) and Undead & Death-Related Entities (secondary). The categories overlap and the classification is the archive's, not the tradition's.", []]
+   ]
+  },
+  "etymology": {
+   "claims": [
+    ["U", "A popular explanation derives the name from Malay words for a woman who died while giving birth (such as perempuan mati beranak, or 'mati anak'). This is a folk etymology until linguistic evidence is cited.", [], {"needs_source": true}],
+    ["T", "Skeat records 'matianak' as an alternative name for the pontianak and links the figure to deaths in childbirth.", ["skeat-1900"], {"note": "Verify page and exact wording."}],
+    ["F", "Local tradition connects the name of the city of Pontianak in West Kalimantan to the spirit; see the case file on the founding of Pontianak.", [], {"needs_source": true}]
+   ]
+  },
+  "origin": {
+   "claims": [
+    ["U", "The origin of the pontianak is unknown. Origin traditions in the sources consulted describe a woman who died in pregnancy or childbirth, or a stillborn child, returning as a spirit.", ["skeat-1900"]],
+    ["M", "The figure is often treated by scholars as one expression of widespread beliefs about the dangerous dead, especially those who die in 'liminal' states such as childbirth. This is an interpretation, not a documented origin.", [], {"needs_source": true}]
+   ]
+  },
+  "history": {
+   "claims": [
+    ["T", "By 1900 the pontianak is written about in English-language ethnography of the Malay Peninsula (Skeat).", ["skeat-1900"]],
+    ["T", "Winstedt's later studies (1925, revised 1951) interpret Malay spirit belief as layered across animist, Hindu-Buddhist and Islamic periods.", ["winstedt-1951"]],
+    ["D", "From 1957 the pontianak is a recurring subject of commercial cinema in the Malay world.", ["film-pontianak-1957"]],
+    ["U", "Whether the pontianak appears in pre-colonial Malay manuscripts is not established in this dossier.", []]
+   ]
+  },
+  "geography": {
+   "claims": [
+    ["F", "Reported across the Malay Peninsula, Singapore, Brunei and Malay-speaking parts of Indonesia including Sumatra and Borneo; in Indonesia usually called kuntilanak.", ["skeat-1900", "winstedt-1951"]],
+    ["F", "The city of Pontianak, at the confluence of the Kapuas and Landak rivers in West Kalimantan, is associated in local tradition with the spirit.", []]
+   ]
+  },
+  "appearance": {
+   "claims": [
+    ["F", "Commonly described as a woman with long black hair; in many tellings she can appear as a beautiful, pale woman and change to a monstrous form.", ["skeat-1900"]],
+    ["F", "Many tellings give her long fingernails and a hole in the back of the neck. In older ethnography these details attach to the langsuir; later popular tellings attach them to the pontianak.", ["skeat-1900", "winstedt-1951"]],
+    ["T", "Skeat describes the pontianak (matianak) in some accounts as taking the form of a bird at night, a detail absent from most modern tellings.", ["skeat-1900"], {"note": "Verify; this detail is recalled from the source and must be confirmed against the text."}],
+    ["X", "The white dress and long hair familiar from modern cinema are visual conventions fixed by film from 1957 onwards.", ["film-pontianak-1957"]]
+   ]
+  },
+  "nature": {
+   "claims": [
+    ["F", "Regarded as the restless spirit of a woman who died during pregnancy or childbirth, or of a stillborn child.", ["skeat-1900"]],
+    ["M", "In present-day Muslim-majority societies the figure is treated as popular belief (a hantu, or ghost) which coexists with formal religious teaching rather than being part of it.", []]
+   ]
+  },
+  "behaviour": {
+   "claims": [
+    ["F", "Said to be active at night, to lure or frighten people, and to attack men, pregnant women or newborn children, depending on the telling.", ["skeat-1900"]],
+    ["F", "Banana groves and large old trees are often named as places where she rests or hides.", [], {"needs_source": true}]
+   ]
+  },
+  "powers": {
+   "claims": [
+    ["F", "Attributed with shape-shifting between beautiful woman and monstrous form, with supernatural strength and with the ability to harm by touch or by attacking the abdomen of victims.", [], {"needs_source": true}],
+    ["X", "Modern films add fanged transformations and eviscerations. These are cinematic embellishments and should not be read back into older folklore.", ["film-pontianak-harum-2004", "film-kuntilanak-2006"]]
+   ]
+  },
+  "weaknesses": {
+   "claims": [
+    ["F", "In many tellings, driving a nail into the hole at the back of her neck tames her into an ordinary, docile woman. The motif is widely reported and is central to modern popular accounts.", [], {"needs_source": true}],
+    ["T", "Skeat records for the related langsuir a similar taming: cutting her nails and hair and stuffing them into the nape hole makes her an ordinary wife, until a festival dance causes her to revert and fly away.", ["skeat-1900"], {"note": "Verify details against the text."}]
+   ]
+  },
+  "manifestations": {
+   "claims": [
+    ["F", "A sweet floral scent (often frangipani) said to come before her, followed by a foul smell if she is near.", [], {"needs_source": true}],
+    ["F", "A baby's cry in the night. In a widely repeated reversal, a loud cry is said to mean she is far away and a faint cry that she is close.", [], {"needs_source": true}],
+    ["F", "Dogs howling and sudden cold are common accompaniments in popular accounts.", []]
+   ]
+  },
+  "habitat": {
+   "claims": [
+    ["F", "Cemeteries, banana groves, large trees, isolated roads and abandoned buildings are the typical places.", []],
+    ["E", "Contemporary reports place her in apartment blocks, hospitals and schools, reflecting urbanisation of the legend.", []]
+   ]
+  },
+  "victims": {
+   "claims": [
+    ["F", "Men travelling alone at night, pregnant women and newborns are the usual victims in folklore accounts.", ["skeat-1900"]],
+    ["M", "Some modern readers interpret the victim pattern as expressing anxiety about childbirth risk and about women's anger. This is an interpretive frame, not a folkloric statement.", [], {"needs_source": true}]
+   ]
+  },
+  "encounters": {
+   "claims": [
+    ["E", "Retold encounters generally follow a pattern: a night journey, a smell or a cry, a woman seen briefly, and a flight or a lucky escape. They are reported, not verified.", []],
+    ["E", "The city-founding legend of Pontianak, in which ghostly harassment is said to have been ended by cannon fire in 1771, is the best-known 'case' and is treated in a case file.", [], {"case": "founding-of-pontianak-1771"}]
+   ]
+  },
+  "famous-cases": {
+   "claims": [
+    ["F", "The founding of Pontianak (1771): see case file for the tradition and what is and is not documented.", []]
+   ]
+  },
+  "rituals": {
+   "claims": [
+    ["T", "Skeat records funerary precautions to stop a woman who died in childbirth from becoming a langsuir: glass beads in the mouth, an egg under each armpit and needles in the palms.", ["skeat-1900"], {"note": "Practice recorded for the langsuir; the same logic is applied to the pontianak in later accounts. Verify."}],
+    ["F", "Some accounts describe care in the burial of women who die in childbirth as a way to prevent return.", [], {"needs_source": true}]
+   ]
+  },
+  "protection": {
+   "claims": [
+    ["F", "Traditional protective measures in popular accounts include avoiding being outside at night, carrying sharp or iron objects, and reciting Quranic verses in Muslim communities.", [], {"needs_source": true}],
+    ["F", "Many accounts advise not to whistle or boast at night, and not to leave laundry out after dark.", [], {"needs_source": true}]
+   ]
+  },
+  "variations": {
+   "claims": [
+    ["F", "Kuntilanak (Indonesia) is generally described in much the same way as the pontianak, though local detail differs.", []],
+    ["F", "Older ethnography treats the langsuir (a flying, owl-associated, green-robed woman) and the penanggalan (a flying head with trailing entrails) as separate but related beings.", ["skeat-1900"]],
+    ["M", "Modern media tend to merge these distinct beings into a single 'pontianak', erasing regional and older distinctions.", ["film-pontianak-harum-2004"]]
+   ]
+  },
+  "related-entities": {
+   "claims": [
+    ["F", "Closely related beings: the langsuir, the penanggalan and, in mainland Southeast Asia, the krasue.", ["skeat-1900"]],
+    ["M", "A parallel motif elsewhere is the dead mother in La Llorona. No historical connection is claimed.", []]
+   ]
+  },
+  "religious-context": {
+   "claims": [
+    ["M", "In Muslim-majority Malaysia, Indonesia and Brunei, belief in the pontianak is popular rather than doctrinal; Quranic recitation is a common protective practice.", []],
+    ["M", "Winstedt reads Malay spirit belief as layered: pre-Islamic animism and Hindu-Buddhist ideas persisting beneath Islam.", ["winstedt-1951"]]
+   ]
+  },
+  "literature": {
+   "claims": [
+    ["T", "Skeat, Malay Magic (1900), is the earliest English-language catalogue located in this dossier.", ["skeat-1900"]],
+    ["U", "Malay-language literary and pulp-fiction treatments are widely reported but not yet catalogued here.", []]
+   ]
+  },
+  "historical-records": {
+   "gap": "No newspaper or archival account has been identified yet. The Singapore National Library Board's NewspaperSG archive is the first place to search for 1930s–1950s accounts.",
+   "claims": []
+  },
+  "academic-research": {
+   "claims": [
+    ["M", "Winstedt's layered-religion framework remains a common starting point for the study of Malay spirit belief.", ["winstedt-1951"]],
+    ["U", "Contemporary scholarship on Malay horror cinema and spirit belief exists but has not been catalogued in this dossier.", []]
+   ]
+  },
+  "modern-culture": {
+   "claims": [
+    ["X", "Pontianak (1957), directed by B. N. Rao and starring Maria Menado, is generally credited with launching a long run of pontianak films.", ["film-pontianak-1957"]],
+    ["X", "Pontianak Harum Sundal Malam (2004, Malaysia) and Kuntilanak (2006, Indonesia) are later landmark films.", ["film-pontianak-harum-2004", "film-kuntilanak-2006"]]
+   ]
+  },
+  "bibliography": {"claims": []}
+ },
+ "versions": [
+  {"label": "Older regional description", "kind": "regional", "era": "Before 1900 (as recorded by 1900)", "summary": "A spirit of a woman who died in childbirth, or of a stillborn child, grouped with the langsuir and penanggalan; funerary precautions can prevent her return.", "src": ["skeat-1900"]},
+  {"label": "Later religious / scholarly interpretation", "kind": "religious", "era": "1925–1951", "summary": "A layered survival of animist and Hindu-Buddhist belief under Islam, studied as part of Malay magic and spirit practice.", "src": ["winstedt-1951"]},
+  {"label": "19th–20th century colonial ethnography", "kind": "literary", "era": "c. 1900", "summary": "An English-language catalogue of Malay beliefs written by a colonial administrator, preserving detail but filtered through colonial categories.", "src": ["skeat-1900"]},
+  {"label": "Modern horror-film interpretation", "kind": "modern-media", "era": "1957–2006", "summary": "A visually codified figure — white dress, long hair, fangs, nail-in-nape plot device — that now shapes public expectations of the pontianak.", "src": ["film-pontianak-1957", "film-pontianak-harum-2004", "film-kuntilanak-2006"]}
+ ],
+ "features": [
+  {"feature": "Born of death in childbirth", "first_year": 1900, "label": "1900 (Skeat)", "src": ["skeat-1900"], "note": "Earliest located so far; not necessarily the earliest in existence."},
+  {"feature": "Funerary precautions (beads, eggs, needles)", "first_year": 1900, "label": "1900 (Skeat, for the langsuir)", "src": ["skeat-1900"]},
+  {"feature": "Taming by nail in the nape", "first_year": null, "label": "Not yet traced; Skeat records a nails-and-hair variant for the langsuir", "src": ["skeat-1900"]},
+  {"feature": "White dress and long hair on screen", "first_year": 1957, "label": "1957 (film)", "src": ["film-pontianak-1957"]},
+  {"feature": "Fragrance before appearance", "first_year": null, "label": "Not yet traced", "src": []}
+ ],
+ "timeline": [
+  {"year": 1771, "precision": "year", "label": "Founding of Pontianak", "text": "Settlement founded at the Kapuas–Landak confluence; tradition says spirits were driven out. See case file.", "tag": "U", "src": [], "case": "founding-of-pontianak-1771"},
+  {"year": 1900, "precision": "year", "label": "Skeat's Malay Magic", "text": "English-language catalogue of Malay spirits including the pontianak and langsuir.", "tag": "T", "src": ["skeat-1900"], "first_appearance": true},
+  {"year": 1951, "precision": "year", "label": "Winstedt's The Malay Magician", "text": "Layered-religion reading of Malay magic (revised from 1925).", "tag": "T", "src": ["winstedt-1951"]},
+  {"year": 1957, "precision": "year", "label": "Film: Pontianak", "text": "Cathay-Keris film begins a long cinematic tradition.", "tag": "X", "src": ["film-pontianak-1957"]},
+  {"year": 2004, "precision": "year", "label": "Film: Pontianak Harum Sundal Malam", "text": "Malaysian reboot of the genre.", "tag": "X", "src": ["film-pontianak-harum-2004"]},
+  {"year": 2006, "precision": "year", "label": "Film: Kuntilanak", "text": "Indonesian horror film and franchise.", "tag": "X", "src": ["film-kuntilanak-2006"]}
+ ],
+ "passages": [
+  {"id": "skeat-langsuir-funeral", "source": "skeat-1900", "locator": "Chapter on spirits — langsuir / pontianak; page to be confirmed", "original": null, "original_lang": "en", "translation": null, "status": "pending-transcription", "note": "Archivist's summary (to verify): Skeat describes funerary precautions meant to prevent a woman who died in childbirth from becoming a langsuir — glass beads in the mouth, an egg beneath each armpit and needles in the palms — and groups the langsuir with the pontianak.", "highlights": ["glass beads", "an egg beneath each armpit", "needles in the palms"]}
+ ],
+ "relationships": [
+  {"to": "langsuir", "type": "shared-origin", "note": "Childbirth-death spirit in older Malay ethnography."},
+  {"to": "penanggalan", "type": "related", "note": "Flying-head spirit grouped with it in older sources."},
+  {"to": "krasue", "type": "related", "note": "Mainland Southeast Asian parallel; no direct descent claimed."},
+  {"to": "la-llorona", "type": "related", "note": "Parallel motif (dead mother). No historical connection claimed."}
+ ],
+ "locations": [
+  {"name": "Pontianak, West Kalimantan", "lat": -0.0263, "lon": 109.3425},
+  {"name": "Malay Peninsula", "lat": 4.2, "lon": 102.0}
+ ],
+ "leads": [
+  {"text": "Search NewspaperSG (Singapore National Library Board) for 'pontianak' in 1930s–1950s English and Malay newspapers.", "url": "https://eresources.nlb.gov.sg/newspapers/"},
+  {"text": "Search Malay manuscript catalogues for hantu and pontianak references before 1850."},
+  {"text": "Find a primary or high-quality secondary source for the 1771 founding of Pontianak and the associated ghost tradition."},
+  {"text": "Confirm the Jawi spelling and the 'matianak' etymology with a Malay-language dictionary."}
+ ]
+}

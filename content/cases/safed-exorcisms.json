@@ -1,0 +1,67 @@
+{
+ "id": "KTZ-CASE-0005",
+ "slug": "safed-exorcisms",
+ "title": "Possession and Exorcism in Safed",
+ "date_label": "Late 16th century",
+ "year": 1580,
+ "location": {
+  "name": "Safed, Ottoman Galilee",
+  "country": "Israel",
+  "iso": "376"
+ },
+ "entities": [
+  "dybbuk"
+ ],
+ "classification": "unexplained-cases",
+ "summary": "Hayyim Vital and the circle of Isaac Luria are associated with accounts of possession by wandering souls and exorcisms, part of the background of the dybbuk tradition.",
+ "context": "Safed was a major centre of Kabbalah. The doctrine of gilgul gave a framework for souls wandering after death.",
+ "witnesses": [
+  {
+   "who": "Hayyim Vital",
+   "account": "Records Lurianic teachings and accounts of possession and exorcism; specific cases to be identified and cited.",
+   "tag": "T",
+   "src": [
+    "vital-gilgulim"
+   ]
+  }
+ ],
+ "explanations": [
+  {
+   "label": "Religious understanding of possession",
+   "argument": "A coherent religious framework explained certain afflictions.",
+   "for": "Chajes's historical studies.",
+   "against": "Not a verification of any individual case.",
+   "src": [
+    "chajes-2003"
+   ]
+  },
+  {
+   "label": "Illness, trauma or social crisis",
+   "argument": "Afflictions understood as possession may reflect medical or psychological conditions.",
+   "for": "Common cross-culturally.",
+   "against": "Modern reading of premodern evidence.",
+   "src": [
+    "chajes-2003"
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "year": 1580,
+   "text": "Approximate period of the Safed accounts."
+  }
+ ],
+ "leads": [
+  {
+   "text": "Identify specific exorcism cases in Vital's writings and chart their reception."
+  }
+ ],
+ "src": [
+  "vital-gilgulim",
+  "chajes-2003"
+ ],
+ "verification": {
+  "status": "draft",
+  "note": "Editorial draft; names, dates and quotations must be confirmed against primary records."
+ }
+}

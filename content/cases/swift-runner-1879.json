@@ -1,0 +1,82 @@
+{
+ "id": "KTZ-CASE-0001",
+ "slug": "swift-runner-1879",
+ "title": "Swift Runner and the Winter of 1878–79",
+ "date_label": "Winter 1878–79; executed 1879",
+ "year": 1879,
+ "location": {
+  "name": "Near Fort Saskatchewan, North-West Territories (now Alberta)",
+  "country": "Canada",
+  "iso": "124"
+ },
+ "entities": [
+  "wendigo"
+ ],
+ "classification": "unexplained-cases",
+ "summary": "A Cree trapper known as Swift Runner killed and consumed members of his family during a famine winter and was hanged in 1879. He is reported to have explained his acts as possession by a windigo.",
+ "context": "The winter followed the collapse of bison herds on the Plains and widespread hunger. Colonial police and missionaries were newly present in the region. Accounts of the case were written by outsiders and shaped by their assumptions.",
+ "witnesses": [
+  {
+   "who": "Swift Runner (reported statements)",
+   "account": "Reported to have said that a windigo spirit had possessed him. Statements come through police and missionary intermediaries.",
+   "tag": "U",
+   "src": []
+  },
+  {
+   "who": "North-West Mounted Police and missionary accounts",
+   "account": "Describe the discovery of remains and the trial. Specific records still to be located.",
+   "tag": "D",
+   "src": []
+  }
+ ],
+ "explanations": [
+  {
+   "label": "Starvation cannibalism",
+   "argument": "A man driven by famine killed and ate his family, then framed it in the vocabulary available to him.",
+   "for": "Documented regional famine in 1878–79.",
+   "against": "Does not explain why the windigo idiom was used.",
+   "src": []
+  },
+  {
+   "label": "Windigo possession as understood by the community",
+   "argument": "Swift Runner and others understood the acts as windigo transformation.",
+   "for": "His reported statements.",
+   "against": "Statements are mediated and unverified.",
+   "src": [
+    "brightman-1988"
+   ]
+  },
+  {
+   "label": "Murder with an excuse",
+   "argument": "The windigo account was a defence or later reinterpretation by outsiders.",
+   "for": "Convenient for narrators on several sides.",
+   "against": "No direct evidence.",
+   "src": [
+    "marano-1982"
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "year": 1878,
+   "text": "Famine winter begins."
+  },
+  {
+   "year": 1879,
+   "text": "Trial and execution (reported 20 December 1879; to verify)."
+  }
+ ],
+ "leads": [
+  {
+   "text": "Locate NWMP reports and court records, and missionary accounts, for 1879."
+  }
+ ],
+ "src": [
+  "brightman-1988",
+  "marano-1982"
+ ],
+ "verification": {
+  "status": "draft",
+  "note": "Editorial draft; names, dates and quotations must be confirmed against primary records."
+ }
+}
