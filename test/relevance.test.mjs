@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { nameVariants, rank, pickWikipediaHit, summaryIsAbout, wikidataMatches, cleanAliases, absUrl, imageIsRelevant, mentions } from '../scripts/lib/relevance.mjs';
+import { rankContext, nameVariants, rank, pickWikipediaHit, summaryIsAbout, wikidataMatches, cleanAliases, absUrl, imageIsRelevant, mentions } from '../scripts/lib/relevance.mjs';
 
 const real = JSON.parse(fs.readFileSync(new URL('./fixtures/lamashtu-real-run.json', import.meta.url), 'utf8'));
 const v = nameVariants('Lamashtu');
@@ -58,4 +58,14 @@ test('Images: genuine art of the entity is accepted', () => {
 test('mentions() is whole-word, accent-insensitive', () => {
   assert.equal(mentions('The Lámashtu amulet', v), true);
   assert.equal(mentions('Lamashtuesque', v), false);
+});
+
+test('Homonym: Indonesian "penanggalan" (calendar/dating) papers are not treated as vampire sources', () => {
+  const v = nameVariants('Penanggalan');
+  const noise = ['Studi Komparatif Sistem Penanggalan Istirhamiah dan Sistem Penanggalan Masehi', 'Penanggalan Radioaktif: Mengungkap Sejarah dan Peradaban Bumi', 'HISTORISITAS PENANGGALAN JAWA ISLAM', 'Sejarah Penanggalan India'].map(title => ({ title }));
+  const r = rankContext(noise, v);
+  assert.equal(r.strong.length, 3, 'with no folklore context at most 3 name-only hits are kept, flagged as low confidence');
+  const mixed = rankContext([...noise, { title: 'The Penanggalan vampire in Malay folklore' }], v, undefined, 0);
+  assert.deepEqual(mixed.strong.map(x => x.title), ['The Penanggalan vampire in Malay folklore']);
+  assert.equal(mixed.weak.length, 0);
 });
