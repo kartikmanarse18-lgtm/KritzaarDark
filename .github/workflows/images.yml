@@ -8,23 +8,28 @@ on:
 permissions:
   contents: write
   pull-requests: write
+concurrency:
+  group: images
+  cancel-in-progress: false
 jobs:
   images:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       SLUG: ${{ inputs.slug }}
-      GH_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ secrets.PR_TOKEN || github.token }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/fetch-images.mjs "$SLUG"
-      - name: Open a PR for human review
+      - name: Open (or update) one PR for human review
         run: |
           if [ -z "$(git status --porcelain content/images)" ]; then echo "No new images."; exit 0; fi
-          BR="images/$(date +%Y%m%d-%H%M%S)"
           git config user.name "kritzaar-bot"; git config user.email "bot@users.noreply.github.com"
-          git checkout -b "$BR"; git add content/images; git commit -m "Add openly licensed images (needs review)"
-          git push origin "$BR"
-          gh pr create --base "${{ github.event.repository.default_branch }}" --head "$BR" --title "Images for review" \
-            --body "Openly licensed images from Wikimedia Commons. Check each one is relevant, appropriate and correctly credited (content/images/credits.json) before merging. Remove any that are not."
+          BR="images/auto"   # one stable branch: re-runs update the same PR instead of piling up duplicates
+          git checkout -B "$BR"; git add content/images; git commit -m "Add openly licensed images (needs review)"
+          git push --force origin "$BR"
+          printf 'Openly licensed images from Wikimedia Commons.\n\nOnly files whose title, description or categories name the entity AND look like folklore or art are accepted (no memes, cosplay or wildlife), but **look at every image** and check the credit in `content/images/credits.json` before merging. Delete any that are wrong; entities with no good image are left blank on purpose.\n' > /tmp/body.md
+          bash scripts/open-pr.sh "$BR" "Images for review" /tmp/body.md

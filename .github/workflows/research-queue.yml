@@ -12,6 +12,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: write
 
 jobs:
   pick:
@@ -36,10 +37,13 @@ jobs:
           N=$(gh pr list --label research-draft --state open --json number --jq 'length')
           echo "Open drafts: $N"
           if [ "$N" -ge 3 ]; then echo "paused=true" >> "$GITHUB_OUTPUT"; else echo "paused=false" >> "$GITHUB_OUTPUT"; fi
-      - name: Pick next entity
+      - name: Pick next entity (skipping any whose research branch already exists)
         id: next
         if: steps.cap.outputs.paused == 'false'
-        run: node scripts/queue.mjs next
+        run: |
+          SKIP_SLUGS=$(git ls-remote --heads origin 'refs/heads/research/*' | sed 's#.*refs/heads/research/##' | tr '\n' ' ')
+          echo "Already in flight: ${SKIP_SLUGS:-none}"
+          SKIP_SLUGS="$SKIP_SLUGS" node scripts/queue.mjs next
 
   research:
     needs: pick
@@ -48,6 +52,7 @@ jobs:
       contents: write
       pull-requests: write
       issues: write
+      actions: write
     uses: ./.github/workflows/research.yml
     with:
       name: ${{ needs.pick.outputs.name }}

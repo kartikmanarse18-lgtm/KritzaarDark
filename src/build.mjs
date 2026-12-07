@@ -26,7 +26,9 @@ const { classifications, sources, sourceById, entities, entityBySlug, cases, stu
 const classBy = Object.fromEntries(classifications.map(c => [c.slug, c]));
 const stubBy = Object.fromEntries(stubs.map(s => [s.slug, s]));
 const caseBy = Object.fromEntries(cases.map(c => [c.slug, c]));
-const buildDate = process.env.BUILD_DATE || cfg.currentDate;
+// Real build date (UTC) so "tonight's telling" and "entity of the day" rotate on every rebuild.
+// Set BUILD_DATE=YYYY-MM-DD for reproducible builds.
+const buildDate = /^\d{4}-\d{2}-\d{2}$/.test(process.env.BUILD_DATE || '') ? process.env.BUILD_DATE : new Date().toISOString().slice(0, 10);
 
 const out = (p, html) => { const f = path.join(DIST, p.endsWith('/') ? p + 'index.html' : p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
 const page = (p, opts) => out(p, layout(ctx, { path: p, ...opts }));
@@ -40,6 +42,7 @@ fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'assets/fonts'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'src/assets/app.js'), path.join(DIST, 'assets/app.js'));
 fs.copyFileSync(path.join(ROOT, 'src/assets/listen.js'), path.join(DIST, 'assets/listen.js'));
+for (const f of ['favicon.svg', 'og.png']) fs.copyFileSync(path.join(ROOT, 'src/assets', f), path.join(DIST, 'assets', f));
 const FONTS = [['cinzel', 'Cinzel', [500, 700]], ['cormorant-garamond', 'Cormorant Garamond', [400, 500, 600], true], ['inter', 'Inter', [400, 500, 600]], ['libre-baskerville', 'Libre Baskerville', [400], true], ['ibm-plex-mono', 'IBM Plex Mono', [400, 500]]];
 let fontCss = '', fontsFound = 0;
 for (const [pkg, family, weights, italic] of FONTS) for (const style of italic ? ['normal', 'italic'] : ['normal']) for (const w of weights) {

@@ -16,16 +16,18 @@
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "build": "node src/build.mjs",
-    "check": "node scripts/validate.mjs && node src/build.mjs && node scripts/check-links.mjs",
+    "check": "node scripts/validate.mjs && node --test \"test/*.test.mjs\" && node src/build.mjs && node scripts/check-links.mjs",
     "dev": "node src/build.mjs && npx --yes http-server dist -p 8080 -c-1",
     "research": "node scripts/research.mjs",
     "promote": "node scripts/promote.mjs",
     "queue": "node scripts/queue.mjs",
     "test:research": "node scripts/research.mjs --name Vetala --tradition Indian --classification undead-death --out test/out --fixtures test/research-fixtures.json",
-    "narration": "node scripts/narration.mjs"
+    "narration": "node scripts/narration.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "quality": "node scripts/quality.mjs"
   },
   "engines": {
     "node": ">=20"
   },
-  "description": "Kritzaar \u2014 The Forbidden Archive: a sourced encyclopedia of folklore, spirits and unexplained history. Static site + GitHub Actions research pipeline."
+  "description": "Kritzaar — The Forbidden Archive: a sourced encyclopedia of folklore, spirits and unexplained history. Static site + GitHub Actions research pipeline."
 }

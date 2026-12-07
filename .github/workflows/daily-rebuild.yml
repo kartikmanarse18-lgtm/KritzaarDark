@@ -1,0 +1,22 @@
+name: Daily rebuild
+
+# "Tonight's telling" and "Entity of the day" are chosen at build time, so the site must rebuild daily.
+# Cloudflare Pages: Settings → Builds → Deploy hooks → create one, then add it as repo secret CF_DEPLOY_HOOK.
+on:
+  schedule:
+    - cron: '5 0 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger Cloudflare Pages build
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "::notice::CF_DEPLOY_HOOK secret not set; skipping. See docs/SETUP.md."; exit 0; fi
+          curl -fsS -X POST "$HOOK" >/dev/null && echo "Deploy hook triggered."

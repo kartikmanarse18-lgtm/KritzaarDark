@@ -87,7 +87,8 @@ export function layout(ctx, { title, desc, path: pagePath, body, cls = '', extra
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title><meta name="description" content="${esc(desc || cfg.description)}">
-<meta name="theme-color" content="#09090B"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc || cfg.description)}"><meta property="og:type" content="website">
+<meta name="theme-color" content="#09090B"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc || cfg.description)}"><meta property="og:type" content="website"><meta property="og:site_name" content="${esc(cfg.name)}">
+<link rel="icon" type="image/svg+xml" href="${u('/assets/favicon.svg')}">${ctx.siteUrl ? `<meta property="og:image" content="${ctx.siteUrl.replace(/\/$/, '') + u('/assets/og.png')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${canon ? `<meta property="og:url" content="${canon}">` : ''}` : ''}
 ${canon ? `<link rel="canonical" href="${canon}">` : ''}${noindex ? '<meta name="robots" content="noindex,nofollow">' : ''}
 <link rel="preload" href="${u('/assets/fonts/cinzel-latin-500-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${u('/assets/style.css')}">${extraHead}

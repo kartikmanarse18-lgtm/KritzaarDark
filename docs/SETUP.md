@@ -46,3 +46,9 @@ git commit -am "Dossier: <name>" && git push     # merge the PR → Cloudflare r
 
 ## 6. Day-to-day
 `npm run check` before pushing. The `/admin/` page on the live site shows completeness, claims needing sources, queue and drafts.
+
+## Updates (Dec 2026)
+- Set `repo` in `site.config.json` (done: `kartikmanarse18-lgtm/KritzaarDark`). Cloudflare does not set `GITHUB_REPOSITORY`, so the config value is what the site's GitHub links use.
+- Node 22 is pinned via `.node-version` / `.nvmrc`.
+- Daily rebuild: add the Cloudflare deploy hook URL as repo secret `CF_DEPLOY_HOOK`.
+- See `docs/PLAN.md` for the content and workflow roadmap.

@@ -13,7 +13,9 @@ if (cmd === 'next') {
   const { entities } = loadContent({ includeDrafts: false });
   const published = new Set(entities.map(e => e.slug));
   const drafted = new Set(fs.existsSync(path.join(ROOT, 'content/drafts')) ? fs.readdirSync(path.join(ROOT, 'content/drafts')).map(f => f.replace(/\.(json|md)$/, '')) : []);
-  const next = queue.filter(q => q.status === 'queued' && !published.has(q.slug) && !drafted.has(q.slug)).sort((a, b) => a.priority - b.priority)[0];
+  // slugs whose research branch/PR is still open (one per line in SKIP_SLUGS) must not be researched again
+  const skip = new Set((process.env.SKIP_SLUGS || '').split(/\s+/).filter(Boolean));
+  const next = queue.filter(q => q.status === 'queued' && !published.has(q.slug) && !drafted.has(q.slug) && !skip.has(q.slug)).sort((a, b) => a.priority - b.priority)[0];
   if (!next) { console.log('Queue empty.'); if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'found=false\n'); process.exit(0); }
   console.log('Next:', next);
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `found=true\nname=${next.name}\nslug=${next.slug}\ntradition=${next.tradition}\nclassification=${next.classification}\n`);

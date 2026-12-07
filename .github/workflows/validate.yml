@@ -1,8 +1,10 @@
-name: Validate pull request
+name: Validate
 
 on:
   pull_request:
-    paths: ['content/**', 'src/**', 'scripts/**', 'package*.json']
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -10,6 +12,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,7 +20,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Unit tests
+        run: npm test
       - name: Validate content
         run: npm run validate
       - name: Build and check links
         run: npm run build && node scripts/check-links.mjs
+      - name: Quality report
+        run: node scripts/quality.mjs
