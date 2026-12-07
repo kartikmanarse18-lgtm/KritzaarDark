@@ -91,7 +91,7 @@ export function layout(ctx, { title, desc, path: pagePath, body, cls = '', extra
 <link rel="icon" type="image/svg+xml" href="${u('/assets/favicon.svg')}">${ctx.siteUrl ? `<meta property="og:image" content="${ctx.siteUrl.replace(/\/$/, '') + u('/assets/og.png')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${canon ? `<meta property="og:url" content="${canon}">` : ''}` : ''}
 ${canon ? `<link rel="canonical" href="${canon}">` : ''}${noindex ? '<meta name="robots" content="noindex,nofollow">' : ''}
 <link rel="preload" href="${u('/assets/fonts/cinzel-latin-500-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${u('/assets/style.css')}">${extraHead}
+<link rel="stylesheet" href="${u('/assets/style.css')}?v=${globalThis.__ASSET_V?.['style.css'] || ''}">${extraHead}
 </head><body class="${cls}" data-base="${esc(ctx.base)}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="grain" aria-hidden="true"></div>
@@ -109,6 +109,6 @@ ${canon ? `<link rel="canonical" href="${canon}">` : ''}${noindex ? '<meta name=
 <div><h4>Contribute</h4><ul><li><a href="${ctx.requestUrl}">Request a dossier</a></li><li><a href="${ctx.correctionUrl}">Report a correction</a></li><li><a href="${ctx.repoUrl}">Source on GitHub</a></li><li><a href="${u('/admin/')}">Editorial dashboard</a></li></ul></div></div>
 <p class="legal small muted">Kritzaar documents supernatural <em>beliefs</em>, accounts and traditions. It does not claim that supernatural beings have been scientifically proven to exist. Every statement is tagged and sourced; contradictions are preserved. <button class="link-btn" id="sound-toggle" aria-pressed="false">Ambient sound: off</button></p>
 </div></footer>
-<script src="${u('/assets/app.js')}" defer></script><script src="${u('/assets/listen.js')}" defer></script>${script}
+<script src="${u('/assets/app.js')}?v=${globalThis.__ASSET_V?.['app.js'] || ''}" defer></script><script src="${u('/assets/listen.js')}?v=${globalThis.__ASSET_V?.['listen.js'] || ''}" defer></script>${script}
 </body></html>`;
 }

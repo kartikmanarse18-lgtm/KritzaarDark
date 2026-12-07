@@ -1,5 +1,6 @@
 // Static site generator for The Forbidden Archive. No runtime dependencies; map/fonts are build-time only.
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { listenPages, tellingCard } from './pages-listen.mjs';
 import { createRequire } from 'node:module';
@@ -52,6 +53,8 @@ for (const [pkg, family, weights, italic] of FONTS) for (const style of italic ?
   fontCss += `@font-face{font-family:'${family}';font-style:${style};font-weight:${w};font-display:swap;src:url(fonts/${file}) format('woff2')}\n`;
 }
 fs.writeFileSync(path.join(DIST, 'assets/style.css'), fontCss + fs.readFileSync(path.join(ROOT, 'src/assets/style.css'), 'utf8'));
+// Content-hash cache-busting: browsers/CDN can never serve a stale stylesheet or script against new HTML.
+globalThis.__ASSET_V = Object.fromEntries(['style.css', 'app.js', 'listen.js'].map(f => [f, crypto.createHash('sha1').update(fs.readFileSync(path.join(DIST, 'assets', f))).digest('hex').slice(0, 10)]));
 if (!fontsFound) console.warn('! No @fontsource fonts found (run npm ci). Falling back to system serif/sans.');
 
 // ============ derived data ============
@@ -419,8 +422,18 @@ fs.writeFileSync(path.join(DIST, '_headers'), `/*
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-/assets/*
+/assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+/assets/style.css
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/app.js
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/listen.js
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/og.png
+  Cache-Control: public, max-age=86400
+/assets/favicon.svg
+  Cache-Control: public, max-age=86400
 /data/*
   Cache-Control: public, max-age=3600
 /admin/*
