@@ -1,35 +1,69 @@
 name: Fetch open-licence images
+# Collects up to MAX openly licensed pictures per entity (Wikidata lead image, the entity's Wikipedia article,
+# its Commons category, strict search). Opens ONE pull request on a stable branch for human review.
 on:
   workflow_dispatch:
     inputs:
       slug:
-        description: "Entity slug (blank = every entity without an image)"
+        description: "Entity slug (blank = every entity that has fewer than MAX images)"
         required: false
+      max:
+        description: "Images per entity (default 8)"
+        required: false
+        default: "8"
+  schedule:
+    - cron: '30 4 * * 3'    # weekly top-up for newly added entities
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 concurrency:
   group: images
   cancel-in-progress: false
 jobs:
   images:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       SLUG: ${{ inputs.slug }}
+      MAX_IMAGES: ${{ inputs.max || '8' }}
       GH_TOKEN: ${{ secrets.PR_TOKEN || github.token }}
       DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      AUTO_MERGE: ${{ vars.AUTO_MERGE_IMAGES || 'true' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: node scripts/fetch-images.mjs "$SLUG"
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Fetch images
+        run: node scripts/fetch-images.mjs "$SLUG" | tee /tmp/fetch.log
       - name: Open (or update) one PR for human review
         run: |
-          if [ -z "$(git status --porcelain content/images)" ]; then echo "No new images."; exit 0; fi
+          if [ -z "$(git status --porcelain content/images)" ]; then echo "No new images."; echo "No new images found." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           git config user.name "kritzaar-bot"; git config user.email "bot@users.noreply.github.com"
           BR="images/auto"   # one stable branch: re-runs update the same PR instead of piling up duplicates
           git checkout -B "$BR"; git add content/images; git commit -m "Add openly licensed images (needs review)"
           git push --force origin "$BR"
-          printf 'Openly licensed images from Wikimedia Commons.\n\nOnly files whose title, description or categories name the entity AND look like folklore or art are accepted (no memes, cosplay or wildlife), but **look at every image** and check the credit in `content/images/credits.json` before merging. Delete any that are wrong; entities with no good image are left blank on purpose.\n' > /tmp/body.md
+          COUNT=$(git diff --name-only "origin/$DEFAULT_BRANCH" -- content/images | grep -cE '\.(jpg|png)$' || true)
+          {
+            echo "Adds **$COUNT** openly licensed image(s) from Wikimedia Commons."
+            echo
+            echo "**How to review (phone friendly):** open \`content/images/REVIEW.md\` in *Files changed* to see every picture with its credit."
+            echo "To **reject** a picture, delete its file (trash icon). Pictures whose file is deleted are ignored and never fetched again."
+            echo
+            echo "Checks: is it really this entity? Is it a modern photo or artefact (fine, it is labelled as such) rather than a meme, cosplay or an unrelated place? Licences are limited to CC0, public domain, CC BY and CC BY-SA."
+          } > /tmp/body.md
           bash scripts/open-pr.sh "$BR" "Images for review" /tmp/body.md
+          # only merge if the site still validates and builds with the new pictures
+          if npm run validate && npm run build; then
+            if [ "$AUTO_MERGE" != "false" ]; then bash scripts/merge-pr.sh "$BR"; fi
+          else
+            echo "::warning::Validation or build failed with the new images; PR left open for review."
+            echo "Validation/build failed with the new images, so the PR was NOT merged." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/notify-failure.sh "Automation failed: images" "The images workflow failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

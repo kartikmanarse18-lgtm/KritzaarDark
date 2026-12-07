@@ -3,7 +3,7 @@
 
 /** lower-case, strip diacritics, keep letters/digits only (any script), single spaces */
 export const norm = s => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-  .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -79,7 +79,7 @@ export function absUrl(u, base = 'https://www.loc.gov') {
 }
 
 // ---------------- images ----------------
-const IMG_DENY = /\b(cosplay\w*|comic[- ]?con|keep calm|meme|logo|icon|flag|map|stamp|coa|poster|screenshot|album|cover|fan ?art|costume|convention|festival|signage|billboard|cat|dog|bird|insect|dragonfl\w*|beetle|butterfl\w*|species|plant|flower|fish|moth|spider)\b/i;
+export const IMG_DENY = /\b(cosplay\w*|comic[- ]?con|keep calm|meme|logo|icon|flag|map|stamp|coa|poster|screenshot|album|cover|fan ?art|costume|convention|festival|signage|billboard|cat|dog|bird|insect|dragonfl\w*|beetle|butterfl\w*|species|plant|flower|fish|moth|spider)\b/i;
 const IMG_CONTEXT = /\b(folklore|myth\w*|legend\w*|ghost\w*|spirit\w*|demon\w*|deity|deities|god|goddess|monster\w*|supernatural|haunt\w*|statue|statuette|relief|amulet|talisman|plaque|bronze|sculpture|figurine|manuscript|woodcut|engraving|illustration|painting|drawing|artwork|etching|exorcis\w*|ritual|folk ?tale\w*|mask|effigy|grimoire|codex)\b/i;
 
 /**

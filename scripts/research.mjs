@@ -10,6 +10,7 @@ import path from 'node:path';
 import { ROOT, SECTIONS, ERAS, slugify, readJSON, loadContent } from '../src/lib/schema.mjs';
 import { nameVariants, rank, rankContext, pickWikipediaHit, summaryIsAbout, wikidataMatches, cleanAliases, absUrl } from './lib/relevance.mjs';
 import { buildBrief } from './lib/brief.mjs';
+import { profileFor } from './lib/traditions.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => x.startsWith('--') ? [...a, [x.slice(2), arr[i + 1]?.startsWith('--') || arr[i + 1] == null ? 'true' : arr[i + 1]]] : a, []));
 const name = (args.name || '').trim();
@@ -41,6 +42,8 @@ async function http(url, { json = true, text = false, timeout = 25000 } = {}) {
 const safe = async (label, fn, fallback) => { try { const v = await fn(); log(`ok   ${label}`); return v; } catch (e) { log(`skip ${label}: ${e.message}`); return fallback; } };
 
 const searchTerms = [name, ...aliasesIn].filter(Boolean);
+const profile = profileFor(`${tradition} ${name}`);        // culture-specific libraries, languages and text leads
+const nativeTerms = [];                                      // names in the tradition's own scripts, filled after discovery
 const variants = nameVariants(name, aliasesIn);           // normalised spellings used to judge relevance
 let folkloreQ = `(${searchTerms.map(t => `"${t}"`).join(' OR ')}) AND (folklore OR mythology OR legend OR spirit OR demon OR ghost)`;
 const weakBuckets = {};                                    // lower-confidence hits (name not in title), capped
@@ -84,15 +87,24 @@ const wikidata = await safe('wikidata', async () => {
 {
   const latin = /^[\p{Script=Latin}\s'’-]+$/u;
   const extra = cleanAliases([wikipedia && { name: wikipedia.title }, ...wikidata.flatMap(w => [...w.aliases, ...w.labels].filter(a => /^(en|ms|id|nl|fr|de|es|pt)$/.test(a.lang)))].filter(Boolean), name, 6).map(a => a.name).filter(n => latin.test(n));
-  for (const n of extra) { if (!searchTerms.includes(n)) searchTerms.push(n); }
+  const nl = new Set(profile.native_langs);
+  const native = nl.size ? cleanAliases(wikidata.flatMap(w => [...w.aliases, ...w.labels].filter(a => nl.has(a.lang))), name, 4).map(a => a.name).filter(n => !latin.test(n)) : [];
+  nativeTerms.push(...native);
+  for (const n of [...extra, ...native]) { if (!searchTerms.includes(n)) searchTerms.push(n); }
   for (const v of nameVariants(name, searchTerms)) if (!variants.includes(v)) variants.push(v);
-  if (extra.length) { log(`     also searching spellings: ${extra.join(', ')}`); folkloreQ = `(${searchTerms.map(t => `"${t}"`).join(' OR ')}) AND (folklore OR mythology OR legend OR spirit OR demon OR ghost)`; }
+  if (extra.length || native.length) { log(`     also searching spellings: ${[...extra, ...native].join(', ')}`); folkloreQ = `(${searchTerms.map(t => `"${t}"`).join(' OR ')}) AND (folklore OR mythology OR legend OR spirit OR demon OR ghost)`; }
 }
 
-const archiveAll = await safe('internet archive', async () => {
+const archiveMain = await safe('internet archive', async () => {
   const j = await http(`https://archive.org/advancedsearch.php?q=${q(folkloreQ + ' AND mediatype:texts')}&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&sort%5B%5D=date+asc&rows=20&output=json`);
   return (j.response?.docs || []).map(d => ({ id: d.identifier, title: d.title, author: [].concat(d.creator || []).join('; '), date: d.date?.slice(0, 10), language: [].concat(d.language || []).join(', '), url: `https://archive.org/details/${d.identifier}`, repository: 'Internet Archive', suggested_level: '1 or 4 — decide by date and edition', rights: 'Check item page' }));
 }, []);
+const iaColl = profile.ia_collections.length ? await safe('internet archive collections', async () => {
+  const terms = searchTerms.map(t => `"${t}"`).join(' OR ');
+  const j = await http(`https://archive.org/advancedsearch.php?q=${q(`collection:(${profile.ia_collections.join(' OR ')}) AND (${terms})`)}&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&rows=20&output=json`);
+  return (j.response?.docs || []).map(d => ({ id: d.identifier, title: d.title, author: [].concat(d.creator || []).join('; '), date: d.date?.slice(0, 10), language: [].concat(d.language || []).join(', '), url: `https://archive.org/details/${d.identifier}`, repository: 'Internet Archive (' + profile.ia_collections.join(', ') + ')', suggested_level: '1 or 4 — decide by date and edition' }));
+}, []) : [];
+const archiveAll = [...archiveMain, ...iaColl].filter((x, i, a) => a.findIndex(y => y.id === x.id) === i);
 const locAll = await safe('library of congress', async () => {
   const j = await http(`https://www.loc.gov/search/?q=${q(name)}&fo=json&c=15`);
   return (j.results || []).map(r => ({ title: r.title, date: r.date, url: absUrl(r.url || r.id), repository: 'Library of Congress', type: [].concat(r.original_format || r.format || []).join(', '), suggested_level: '3 (curated national collection); items may be Level 1 primary', rights: r.rights_advisory || r.rights || 'Check item page' }));
@@ -106,8 +118,16 @@ const openlibraryAll = await safe('open library', async () => {
   return (j.docs || []).map(d => ({ title: d.title, author: (d.author_name || []).join('; '), date: d.first_publish_year, url: `https://openlibrary.org${d.key}`, repository: 'Open Library', suggested_level: '4', rights: 'Check edition' }));
 }, []);
 const wikisourceAll = await safe('wikisource', async () => {
-  const j = await http(`https://en.wikisource.org/w/api.php?action=query&list=search&srsearch=${q(name)}&srlimit=8&format=json&origin=*`);
-  return (j.query?.search || []).map(r => ({ title: r.title, url: `https://en.wikisource.org/wiki/${q(r.title.replace(/ /g, '_'))}`, repository: 'Wikisource', suggested_level: '1 or 4 — check the underlying work', rights: 'Underlying work is generally public domain; check.' }));
+  const langs = profile.wikisource_langs.length ? profile.wikisource_langs : ['en'];
+  const out = [];
+  for (const lang of langs) {
+    const terms = (lang === 'en' ? searchTerms.filter(t => /^[\p{Script=Latin}\s'’-]+$/u.test(t)) : [...nativeTerms, name]).slice(0, 3);
+    for (const t of terms) {
+      const j = await safe(`wikisource ${lang} "${t}"`, () => http(`https://${lang}.wikisource.org/w/api.php?action=query&list=search&srsearch=${q(t)}&srlimit=8&format=json&origin=*`), null);
+      for (const r of j?.query?.search || []) out.push({ title: r.title, url: `https://${lang}.wikisource.org/wiki/${q(r.title.replace(/ /g, '_'))}`, repository: `Wikisource (${lang})`, suggested_level: '1 or 4 — check the underlying work', rights: 'Underlying work is generally public domain; check.' });
+    }
+  }
+  return out.filter((x, i, a) => a.findIndex(y => y.url === x.url) === i);
 }, []);
 const crossrefAll = await safe('crossref', async () => {
   const j = await http(`https://api.crossref.org/works?query.bibliographic=${q(name + ' folklore')}&rows=30&select=DOI,title,author,issued,container-title,type`);
@@ -198,6 +218,6 @@ _Lower-confidence hits (name not in the title) are kept in the draft JSON under 
 `;
 fs.writeFileSync(path.join(outDir, `${slug}.md`), md);
 const site = loadContent();
-fs.writeFileSync(path.join(outDir, `${slug}.brief.md`), buildBrief(draft, { classifications: site.classifications, sources: site.sources }));
+fs.writeFileSync(path.join(outDir, `${slug}.brief.md`), buildBrief(draft, { classifications: site.classifications, sources: site.sources, profile }));
 log(`wrote ${path.relative(ROOT, path.join(outDir, slug + '.json'))} — ${archive.length + loc.length + gutendex.length + openlibrary.length + wikisource.length + crossref.length} candidates, ${snippets.length} snippets, ${aliasList.length} aliases`);
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `slug=${slug}\n`);

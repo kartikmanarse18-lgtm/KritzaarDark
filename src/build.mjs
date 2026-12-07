@@ -17,6 +17,7 @@ const DIST = path.join(ROOT, 'dist');
 const domain = (process.env.CUSTOM_DOMAIN || cfg.domain || '').trim();
 const repo = process.env.GITHUB_REPOSITORY || cfg.repo;
 let base = (process.env.BASE_PATH ?? '').replace(/\/$/, '');
+import { loadGallery, creditHtml } from './lib/gallery.mjs';
 const ctx = makeCtx({ cfg, base, repo });
 ctx.siteUrl = process.env.SITE_URL || (domain ? `https://${domain}` : '');
 if (process.env.CF_PAGES && !process.env.BASE_PATH) base = '';
@@ -68,7 +69,7 @@ function entityCard(e) {
   const aka = e.names.filter(n => n.kind !== 'primary' && n.script !== 'Jawi' && !/^native/.test(n.kind)).slice(0, 3).map(n => n.name).join(' · ');
   const countries = e.regions.map(r => r.iso).join(' ');
   return `<article class="card ecard" data-class="${e.classifications.join(' ')}" data-country="${countries}" data-period="${e.earliest_period}" data-type="${esc(e.entity_type)}" data-trad="${esc(e.traditions.join('|'))}" data-prim="${e.counts.primary_sources}" data-acad="${e.counts.academic_sources}" data-pass="${e.counts.passages}" data-src="${e.counts.sources}" data-name="${esc((e.name + ' ' + e.names.map(n => n.name).join(' ')).toLowerCase())}">
-<a class="card-art" href="${u(`/entity/${e.slug}/`)}" tabindex="-1" aria-hidden="true">${sigil(e.id, { label: e.name, glyph: nameInitial(e.name) })}</a>
+<a class="card-art" href="${u(`/entity/${e.slug}/`)}" tabindex="-1" aria-hidden="true">${gallery[e.slug]?.[0] ? `<img class="card-photo" src="${gallery[e.slug][0].src}" alt="" loading="lazy" decoding="async">` : sigil(e.id, { label: e.name, glyph: nameInitial(e.name) })}</a>
 <div class="card-body"><p class="mono id">${e.id}</p><h3><a href="${u(`/entity/${e.slug}/`)}">${esc(e.name)}</a></h3>
 ${aka ? `<p class="aka">${esc(aka)}</p>` : ''}
 <p class="meta">${esc(classBy[e.primary_classification].name)} · ${esc(e.region_label)}</p>
@@ -78,7 +79,8 @@ ${aka ? `<p class="aka">${esc(aka)}</p>` : ''}
 
 // ============ LISTEN (narrated tellings) ============
 const credits = fs.existsSync(path.join(ROOT, 'content/images/credits.json')) ? readJSON(path.join(ROOT, 'content/images/credits.json')) : {};
-const tellings = listenPages({ credits, classBy, entities, entityBySlug, cases, stubBy, srcLabel, sourceById, u, page, A, cfg, ROOT, DIST });
+const gallery = loadGallery({ ROOT, DIST, u, credits });
+const tellings = listenPages({ gallery, credits, classBy, entities, entityBySlug, cases, stubBy, srcLabel, sourceById, u, page, A, cfg, ROOT, DIST });
 
 // ============ HOME ============
 {
@@ -147,6 +149,7 @@ function descentList() {
 
 // ============ ENTITY PAGE ============
 function entityPage(e) {
+  const gal = gallery[e.slug] || [];
   const cite = new Map(); let n = 0;
   const num = id => { if (!cite.has(id)) cite.set(id, ++n); return cite.get(id); };
   const chips = ids => (ids || []).filter(i => sourceById[i]).map(i => `<a class="cite" href="#ref-${i}" title="${esc(srcLabel(i))}">${num(i)}</a>`).join('');
@@ -189,20 +192,21 @@ function entityPage(e) {
   const t = e.counts.tags;
   const legend = Object.entries(TAGS).map(([c, tg]) => `<button class="tagf" data-tag="${tg.key}" aria-pressed="false">${tagBadge(tg.key)}<span class="n">${t[tg.key] || 0}</span></button>`).join('');
   const idTable = [['Classification', e.classifications.map(classChip).join(' ')], ['Entity type', esc(e.entity_type)], ['Tradition', esc(e.traditions.join(' / '))], ['Region', esc(e.region_label)], ['Earliest evidence', esc(e.earliest_documented.label)], ['Source records', `${e.counts.sources} (${e.counts.primary_sources} primary · ${e.counts.academic_sources} academic)`], ['Tagged claims', String(e.counts.claims)], ['Names', e.names.map(n => `<span title="${esc(n.kind)}">${esc(n.name)}</span>`).join(' · ')]].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+  const galHtml = gal.length ? `<section class="dsec" id="gallery"><h2><span class="mono">▣</span> Images &amp; artefacts</h2><p class="dinfo">Openly licensed images connected to this subject. Credits are listed under each one. Where the image shows an artefact or a modern depiction rather than a historical record, that is not evidence of the claim.</p><div class="gallery">${gal.map(g => `<figure><a href="${g.src}" target="_blank" rel="noopener"><img src="${g.src}" alt="${esc(g.alt || g.caption || e.name)}" loading="lazy" decoding="async"></a><figcaption><b>${esc(g.caption || g.title)}</b><br>${creditHtml(g, esc)}</figcaption></figure>`).join('')}</div></section>` : '';
   const sens = e.sensitivity?.level === 'living-tradition' ? `<div class="sens"><b>Living tradition.</b> ${esc(e.sensitivity.note)}</div>` : '';
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: `${e.name} — dossier ${e.id}`, description: e.summary, about: e.name, publisher: { '@type': 'Organization', name: 'Kritzaar' } };
   page(`/entity/${e.slug}/`, {
     title: `${e.name} — Dossier ${e.id}`, desc: e.summary, cls: 'entity',
     extraHead: `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
     body: `<section class="dossier-head"><div class="glow"></div><div class="wrap dh-grid">
-<div class="portrait">${sigil(e.id, { label: e.name, glyph: nameInitial(e.name), size: 'hero' })}<p class="stamp">CLASSIFIED FILE · ${e.id}</p></div>
+<div class="portrait">${gal[0] ? `<a href="#gallery"><img class="portrait-photo" src="${gal[0].src}" alt="${esc(gal[0].alt || gal[0].caption || e.name)}" decoding="async"></a>` : sigil(e.id, { label: e.name, glyph: nameInitial(e.name), size: 'hero' })}<p class="stamp">CLASSIFIED FILE · ${e.id}</p></div>
 <div><p class="mono id">ENTITY ID: ${e.id} • ${esc(e.traditions.join(' / ').toUpperCase())}</p><h1>${esc(e.name.toUpperCase())}</h1><blockquote class="tagline">${esc(e.tagline)}</blockquote><p class="lead">${esc(e.summary)}</p>
 <p>${verifBadge(e.verification)} <span class="small muted">${esc(e.verification.note)}</span></p>${sens}
 <table class="idtable"><tbody>${idTable}</tbody></table></div></div></section>
 ${e.story ? `<section class="wrap listen-banner"><div><p class="kicker">Listen first</p><h2>${esc(e.story.title)}</h2><p class="thook">${esc(e.story.hook)}</p></div><div><a class="btn primary big" href="${u(`/entity/${e.slug}/listen/`)}">▶ Listen to the telling</a><p class="small muted">8 narrated episodes · everything below is the evidence behind them.</p></div></section>` : ''}
-<div class="wrap dossier"><aside class="toc" aria-label="Dossier contents"><p class="mono small">DOSSIER CONTENTS</p><ul>${tocGroups}</ul><p class="small"><a href="#leads">Open research leads</a></p></aside>
+<div class="wrap dossier"><aside class="toc" aria-label="Dossier contents"><p class="mono small">DOSSIER CONTENTS</p><ul>${tocGroups}</ul>${gal.length ? `<p class="small"><a href="#gallery">Images (${gal.length})</a></p>` : ''}<p class="small"><a href="#leads">Open research leads</a></p></aside>
 <div class="dbody"><div class="tagbar" role="group" aria-label="Filter claims by tag"><span class="small muted">Show only:</span>${legend}<button class="tagf clear" id="tag-clear" hidden>Clear</button></div>
-${sectionsHtml}${bib}${leadsHtml}</div></div>`
+${galHtml}${sectionsHtml}${bib}${leadsHtml}</div></div>`
   });
 }
 entities.forEach(entityPage);

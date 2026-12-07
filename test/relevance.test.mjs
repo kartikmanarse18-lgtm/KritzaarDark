@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { profileFor } from '../scripts/lib/traditions.mjs';
 import { rankContext, nameVariants, rank, pickWikipediaHit, summaryIsAbout, wikidataMatches, cleanAliases, absUrl, imageIsRelevant, mentions } from '../scripts/lib/relevance.mjs';
 
 const real = JSON.parse(fs.readFileSync(new URL('./fixtures/lamashtu-real-run.json', import.meta.url), 'utf8'));
@@ -68,4 +69,18 @@ test('Homonym: Indonesian "penanggalan" (calendar/dating) papers are not treated
   const mixed = rankContext([...noise, { title: 'The Penanggalan vampire in Malay folklore' }], v, undefined, 0);
   assert.deepEqual(mixed.strong.map(x => x.title), ['The Penanggalan vampire in Malay folklore']);
   assert.equal(mixed.weak.length, 0);
+});
+
+test('Tradition profiles: Indian entities get Indian libraries, languages and the DLI collection', () => {
+  const p = profileFor('Indian Hindu');
+  assert.ok(p.keys.includes('indian') && p.wikisource_langs.includes('hi') && p.ia_collections.includes('digitallibraryindia'));
+  assert.ok(p.libraries.some(l => /GRETIL/.test(l.name)));
+  assert.equal(profileFor('Moldovan').keys.length, 0);
+  assert.ok(profileFor('Malay / Indonesian').keys.includes('malay'));
+});
+
+test('Native scripts survive normalisation (Devanagari is not shredded) and match whole words', () => {
+  const v = nameVariants('Vetala', ['वेताल']);
+  assert.equal(mentions('वेताल पचीसी की कहानियाँ', v), true);
+  assert.equal(mentions('बेताल', v), false);
 });

@@ -13,6 +13,7 @@ import { buildEpisodes } from './lib/episodes.mjs';
 
 // Optional real artwork: drop content/images/<slug>.jpg|webp|png and it is used behind the scene.
 export function photoOf(e, env) {
+  const g = env.gallery?.[e.slug]?.[0]; if (g) return g.src;
   for (const ext of ['jpg', 'jpeg', 'webp', 'png']) {
     const f = path.join(env.ROOT, 'content/images', `${e.slug}.${ext}`);
     if (fs.existsSync(f)) { fs.mkdirSync(path.join(env.DIST, 'images'), { recursive: true }); fs.copyFileSync(f, path.join(env.DIST, 'images', `${e.slug}.${ext}`)); return env.u(`/images/${e.slug}.${ext}`); }

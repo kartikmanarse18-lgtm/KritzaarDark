@@ -4,7 +4,7 @@ import { SECTIONS, ERAS, TAGS, LEVELS, SOURCE_TYPES } from '../../src/lib/schema
 
 const row = (...c) => `| ${c.map(x => String(x ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ')).join(' | ')} |`;
 
-export function buildBrief(draft, { classifications = [], sources = [] } = {}) {
+export function buildBrief(draft, { classifications = [], sources = [], profile = null } = {}) {
   const r = draft.research || {}, c = r.candidates || {};
   const cls = classifications.find(x => x.slug === draft.primary_classification);
   const cand = Object.values(c).flat().filter(x => x && x.url);
@@ -46,6 +46,12 @@ ${(r.candidates_weak && Object.values(r.candidates_weak).flat().length) ? `Lower
 **Already in the archive (reuse these ids instead of duplicating):**
 ${sources.map(s => `\`${s.id}\``).join(' ')}
 
+${profile?.libraries?.length ? `### Tradition-specific leads (${profile.keys.join(', ')})
+Libraries and collections to search by hand. These are leads, not citations; open the text and cite what it says.
+${profile.libraries.map(l => `- [${l.name}](${l.url}): ${l.note}`).join('\n')}
+${profile.text_leads.length ? `\nTexts to check:\n${profile.text_leads.map(t => `- ${t}`).join('\n')}` : ''}
+${profile.cautions.length ? `\n> **Care:** ${profile.cautions.join(' ')}` : ''}
+` : ''}
 ## 3. The 25 sections to fill
 ${[row('#', 'key', 'cover'), row('---', '---', '---'), ...SECTIONS.map(s => row(s.n, '`' + s.key + '`', s.info))].join('\n')}
 

@@ -7,16 +7,24 @@ on:
     - cron: '5 0 * * *'
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  issues: write
 
 jobs:
   trigger:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - name: Trigger Cloudflare Pages build
         env:
           HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
         run: |
           if [ -z "$HOOK" ]; then echo "::notice::CF_DEPLOY_HOOK secret not set; skipping. See docs/SETUP.md."; exit 0; fi
           curl -fsS -X POST "$HOOK" >/dev/null && echo "Deploy hook triggered."
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/notify-failure.sh "Automation failed: daily rebuild" "The deploy hook call failed (is CF_DEPLOY_HOOK still valid?): ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   validate:
@@ -28,3 +29,9 @@ jobs:
         run: npm run build && node scripts/check-links.mjs
       - name: Quality report
         run: node scripts/quality.mjs
+      - name: Alert if main is broken
+        if: failure() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/notify-failure.sh "Automation failed: main does not validate" "The last upload to main failed validation: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Cloudflare may still have deployed it; fix the files listed in the failed step."

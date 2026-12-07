@@ -15,7 +15,7 @@
   "tradition": "Malay",
   "classification": "ghosts-human-spirits",
   "iso": "458",
-  "status": "in-review",
+  "status": "queued",
   "priority": 2,
   "indian_focus": false
  },
@@ -25,7 +25,7 @@
   "tradition": "Malay",
   "classification": "undead-death",
   "iso": "458",
-  "status": "in-review",
+  "status": "queued",
   "priority": 3,
   "indian_focus": false
  },
@@ -35,7 +35,7 @@
   "tradition": "Scottish Gaelic",
   "classification": "ghosts-human-spirits",
   "iso": "826",
-  "status": "in-review",
+  "status": "queued",
   "priority": 4,
   "indian_focus": false
  },

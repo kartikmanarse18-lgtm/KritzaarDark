@@ -1,7 +1,7 @@
 // Content validator. Fails the build on rule violations from the plan (sourcing, tags, 25 sections, no invented dates).
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadContent, TAGS, TAG_BY_KEY, SECTION_KEYS, ERA_KEYS, ERA_STATUS, LEVELS, RELIABILITY, SOURCE_TYPES, REL_TYPES, CONTENT, readJSON } from '../src/lib/schema.mjs';
+import { loadContent, TAGS, TAG_BY_KEY, SECTION_KEYS, ERA_KEYS, ERA_STATUS, LEVELS, RELIABILITY, SOURCE_TYPES, REL_TYPES, CONTENT, ROOT, readJSON } from '../src/lib/schema.mjs';
 
 const errors = [], warnings = [];
 const err = (w, m) => errors.push(`${w}: ${m}`);
@@ -126,6 +126,21 @@ for (const d of drafts) {
   if (entityBySlug[d.slug]) warn(w, 'a published entity with this slug already exists');
 }
 
+// ---- image galleries: every published picture must carry attribution and a recognised open licence ----
+{
+  const gdir = path.join(ROOT, 'content/images'), gf = path.join(gdir, 'gallery.json');
+  if (fs.existsSync(gf)) {
+    const gal = JSON.parse(fs.readFileSync(gf, 'utf8')), slugs = new Set(entities.map(e => e.slug));
+    for (const [slug, items] of Object.entries(gal)) {
+      if (!slugs.has(slug)) warn(`gallery ${slug}`, 'no entity with this slug');
+      for (const g of items) {
+        if (!fs.existsSync(path.join(gdir, g.file))) continue;                       // deleted = rejected, ignored
+        if (!g.author || !g.license || !g.source) err(`gallery ${slug}/${g.file}`, 'needs author, license and source (attribution is a licence condition)');
+        if (g.license && !/^(cc0|public domain|pd|cc[- ]by)/i.test(g.license) || /(nc|nd)\b/i.test(g.license || '')) err(`gallery ${slug}/${g.file}`, `licence "${g.license}" is not an allowed open licence`);
+      }
+    }
+  }
+}
 const lenient = process.argv.includes('--drafts-only');
 console.log(`Checked ${entities.length} entities, ${cases.length} cases, ${sources.length} sources, ${drafts.length} drafts.`);
 warnings.forEach(x => console.log('  warn  ' + x));

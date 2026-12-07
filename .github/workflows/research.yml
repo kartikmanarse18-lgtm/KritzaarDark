@@ -91,6 +91,7 @@ jobs:
           SLUG: ${{ steps.in.outputs.slug }}
           ISSUE: ${{ github.event.issue.number }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          AUTO_MERGE: ${{ vars.AUTO_MERGE_DRAFTS || 'true' }}
         run: |
           set -e
           git config user.name "kritzaar-research-bot"
@@ -107,3 +108,11 @@ jobs:
           bash scripts/open-pr.sh "$BR" "Research draft: $NAME" "$BODY" research-draft
           # PRs made with the default token do not trigger other workflows, so run the checks explicitly.
           gh workflow run validate.yml --ref "$BR" || echo "::notice::Could not dispatch validate (needs actions: write)."
+          # Drafts are never published (the build ignores content/drafts), and validate already passed above, so merging is safe.
+          if [ "$AUTO_MERGE" != "false" ]; then bash scripts/merge-pr.sh "$BR"; fi
+      - name: Alert on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/notify-failure.sh "Automation failed: research" "The research workflow failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

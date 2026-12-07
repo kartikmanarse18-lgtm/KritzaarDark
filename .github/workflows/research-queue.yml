@@ -1,11 +1,11 @@
 name: Weekly research queue
 
-# Every Monday, picks the next entity from content/queue.json and opens a research-draft PR for it.
-# Pauses automatically while 3 or more research drafts are still waiting for human review.
+# Twice a week, picks the next entity from content/queue.json, researches it, validates and merges the draft automatically.
+# Pauses while DRAFT_CAP (repo variable, default 6) drafts are waiting to be written up as dossiers.
 
 on:
   schedule:
-    - cron: '30 3 * * 1'
+    - cron: '30 3 * * 1,4'
   workflow_dispatch:
 
 permissions:
@@ -29,14 +29,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Count open research drafts
+      - name: Count drafts waiting to be written up
         id: cap
         env:
-          GH_TOKEN: ${{ github.token }}
+          CAP: ${{ vars.DRAFT_CAP || '6' }}
         run: |
-          N=$(gh pr list --label research-draft --state open --json number --jq 'length')
-          echo "Open drafts: $N"
-          if [ "$N" -ge 3 ]; then echo "paused=true" >> "$GITHUB_OUTPUT"; else echo "paused=false" >> "$GITHUB_OUTPUT"; fi
+          N=$(ls content/drafts/*.json 2>/dev/null | wc -l)
+          echo "Unwritten drafts: $N (cap $CAP)"
+          if [ "$N" -ge "$CAP" ]; then echo "paused=true" >> "$GITHUB_OUTPUT"; echo "Paused: $N drafts are waiting to be written up (cap $CAP)." >> "$GITHUB_STEP_SUMMARY"; else echo "paused=false" >> "$GITHUB_OUTPUT"; fi
       - name: Pick next entity (skipping any whose research branch already exists)
         id: next
         if: steps.cap.outputs.paused == 'false'

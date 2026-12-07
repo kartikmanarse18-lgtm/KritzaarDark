@@ -1,0 +1,99 @@
+{
+  "_note": "Per-tradition research profiles. Everything here is a LEAD to open and verify, never a citation by itself. Add a profile (or extend one) by editing this file; keywords match the entity's tradition text.",
+  "profiles": [
+    {
+      "key": "indian",
+      "keywords": ["indian", "hindu", "buddhist", "jain", "sanskrit", "tamil", "bengali", "south asian", "nepal", "sri lanka"],
+      "wikisource_langs": ["hi", "sa", "bn", "ta", "en"],
+      "native_langs": ["hi", "sa", "bn", "ta", "te", "ml", "mr", "gu", "pa", "kn", "ne", "si"],
+      "ia_collections": ["digitallibraryindia"],
+      "libraries": [
+        { "name": "GRETIL: Göttingen Register of Electronic Texts in Indian Languages", "url": "https://gretil.sub.uni-goettingen.de/", "note": "Sanskrit and other Indic texts in the original; no search API, search by hand." },
+        { "name": "Digital Library of India (Internet Archive collection)", "url": "https://archive.org/details/digitallibraryindia", "note": "Scanned Indian books, many pre-1960 and in Indian languages. Searched automatically." },
+        { "name": "Sanskrit Documents", "url": "https://sanskritdocuments.org/", "note": "Devanagari texts; check each text's edition and rights." },
+        { "name": "Sacred Texts: Hinduism and Buddhism", "url": "https://sacred-texts.com/hin/index.htm", "note": "Public-domain translations (Whitney's Atharva-Veda, Burton, Griffith). Modern translations are NOT free to copy." },
+        { "name": "Wisdom Library", "url": "https://www.wisdomlib.org/", "note": "Purana and epic translations; modern translations are usually copyrighted, use as leads only." },
+        { "name": "Shodhganga (Indian theses)", "url": "https://shodhganga.inflibnet.ac.in/", "note": "Open-access doctoral theses on folklore and religion." },
+        { "name": "Open Folklore", "url": "https://openfolklore.org/", "note": "Open-access folklore scholarship." },
+        { "name": "Met Museum Open Access (CC0 images)", "url": "https://www.metmuseum.org/art/collection/search?isPublicDomain=true", "note": "Indian sculpture and miniature paintings for galleries." },
+        { "name": "Wellcome Collection", "url": "https://wellcomecollection.org/collections", "note": "Indian manuscripts and prints, many public-domain or CC BY." }
+      ],
+      "text_leads": [
+        "Atharvaveda: hymns against pishachas, rakshasas and other malign beings. Verify hymn numbers in a public-domain translation (Whitney 1905).",
+        "Garuda Purana (Preta Khanda): afterlife, pretas and funeral rites. Check the edition.",
+        "Mahabharata and Ramayana: rakshasas, pishachas and bhutas.",
+        "Kathasaritsagara (Somadeva) and the Vetala Panchavimshati: vetala tales. Burton's 1870 'Vikram and the Vampire' is public domain (Gutenberg, Internet Archive).",
+        "Regional folklore collections: for example Temple and Steel, Crooke's 'Popular Religion and Folklore of Northern India' (1896)."
+      ],
+      "caution": "Many of these beings are part of living religious practice. Prefer community and scholarly sources over sensational ones, and record how living practitioners understand them."
+    },
+    {
+      "key": "malay",
+      "keywords": ["malay", "indonesian", "javanese", "bruneian", "singapor", "thai"],
+      "wikisource_langs": ["ms", "id", "en"],
+      "native_langs": ["ms", "id", "jv", "su", "th"],
+      "ia_collections": [],
+      "libraries": [
+        { "name": "Malay Concordance Project (ANU)", "url": "https://mcp.anu.edu.au/", "note": "Searchable classical Malay texts." },
+        { "name": "Khastara, Perpustakaan Nasional Indonesia", "url": "https://khastara.perpusnas.go.id/", "note": "Indonesian manuscripts and rare books." },
+        { "name": "Internet Archive: Skeat, Malay Magic (1900)", "url": "https://archive.org/search?query=skeat+malay+magic", "note": "Colonial-era ethnography; useful for the langsuir, pontianak and penanggalan traditions, but biased." },
+        { "name": "Open Folklore", "url": "https://openfolklore.org/", "note": "Open-access folklore scholarship." }
+      ],
+      "text_leads": ["Skeat's 'Malay Magic' (1900) and Winstedt's 'Shaman, Saiva and Sufi' (1925) record spirit beliefs. Treat them as colonial-era records with their own bias."],
+      "caution": "Many beliefs are held today. Record local Malay-language and community sources alongside colonial ones."
+    },
+    {
+      "key": "japanese",
+      "keywords": ["japan"],
+      "wikisource_langs": ["ja", "en"],
+      "native_langs": ["ja"],
+      "ia_collections": [],
+      "libraries": [
+        { "name": "Aozora Bunko", "url": "https://www.aozora.gr.jp/", "note": "Public-domain Japanese literature." },
+        { "name": "NDL Digital Collections", "url": "https://dl.ndl.go.jp/", "note": "National Diet Library scans." },
+        { "name": "Lafcadio Hearn, Kwaidan (1904)", "url": "https://www.gutenberg.org/ebooks/search/?query=kwaidan", "note": "Public-domain retellings; literary, not field records." }
+      ],
+      "text_leads": ["Konjaku Monogatari, Kojiki and Nihon Shoki for early yokai and kami; Yanagita Kunio's 'Tono Monogatari' (1910) for folk belief. Check translation rights."],
+      "caution": ""
+    },
+    {
+      "key": "celtic",
+      "keywords": ["irish", "gaelic", "celtic", "scottish", "welsh"],
+      "wikisource_langs": ["ga", "en"],
+      "native_langs": ["ga", "gd", "cy"],
+      "ia_collections": [],
+      "libraries": [
+        { "name": "CELT: Corpus of Electronic Texts (UCC)", "url": "https://celt.ucc.ie/", "note": "Irish texts, many with translations." },
+        { "name": "Dúchas: National Folklore Collection", "url": "https://www.duchas.ie/", "note": "Schools' Collection and field recordings; check reuse terms." }
+      ],
+      "text_leads": ["Lady Wilde (1887) and Croker (1825) are in the archive already; compare them with the Dúchas field records."],
+      "caution": ""
+    },
+    {
+      "key": "jewish",
+      "keywords": ["jewish", "hebrew", "kabbal", "ashkenazi", "sephardi"],
+      "wikisource_langs": ["he", "en"],
+      "native_langs": ["he", "yi"],
+      "ia_collections": [],
+      "libraries": [
+        { "name": "Sefaria", "url": "https://www.sefaria.org/", "note": "Talmud, Zohar and rabbinic texts, searchable; check each translation's licence." },
+        { "name": "Jewish Encyclopedia (1906)", "url": "https://www.jewishencyclopedia.com/", "note": "Public domain; dated scholarship." }
+      ],
+      "text_leads": ["Check Talmudic and kabbalistic sources for the original terms before relying on later folklore collections."],
+      "caution": "Living religious tradition: record rabbinic and community understanding, not only folklorists."
+    },
+    {
+      "key": "americas",
+      "keywords": ["mexic", "latin", "nahua", "aztec", "algonquian", "cree", "ojibwe", "first nations", "indigenous", "native american"],
+      "wikisource_langs": ["es", "en"],
+      "native_langs": ["es", "nah"],
+      "ia_collections": [],
+      "libraries": [
+        { "name": "Library of Congress digital collections", "url": "https://www.loc.gov/collections/", "note": "Includes the Florentine Codex and ethnographic records." },
+        { "name": "Internet Archive: Jesuit Relations", "url": "https://archive.org/search?query=jesuit+relations", "note": "Colonial-era; biased." }
+      ],
+      "text_leads": ["For Indigenous traditions put community and Indigenous-authored sources first; colonial-era records show what outsiders recorded."],
+      "caution": "Many of these are living traditions. Seek community-authored sources before sensational ones."
+    }
+  ]
+}
