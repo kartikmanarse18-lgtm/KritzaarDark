@@ -1,0 +1,37 @@
+{
+ "banshee": {
+  "title": "File:Banshee.jpg",
+  "author": "W.H. Brooke",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Banshee.jpg"
+ },
+ "la-llorona": {
+  "title": "File:LA LLORONA DESFILE TRADICIONAL DE MUERTOS ORIZABA VERACRUZ MÉXICO.jpg",
+  "author": "CarlosGalvanMex",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:LA_LLORONA_DESFILE_TRADICIONAL_DE_MUERTOS_ORIZABA_VERACRUZ_M%C3%89XICO.jpg"
+ },
+ "pazuzu": {
+  "title": "File:Pazuzu heads BM.jpg",
+  "author": "Zunkir",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pazuzu_heads_BM.jpg"
+ },
+ "pontianak": {
+  "title": "File:Betang Pontianak.jpg",
+  "author": "Antonsurya12",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Betang_Pontianak.jpg"
+ },
+ "wendigo": {
+  "title": "File:Wendigo image.png",
+  "author": "Bubblesorg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Wendigo_image.png"
+ }
+}
