@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers static-assets deploy. "name" must match the project name in the dashboard.
+  "name": "kritzaardark",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
