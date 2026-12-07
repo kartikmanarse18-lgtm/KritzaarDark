@@ -94,3 +94,16 @@ export function imageIsRelevant({ title = '', description = '', categories = '' 
   if (!nameHit) return false;
   return IMG_CONTEXT.test(bag);
 }
+
+// ---------- homonyms ----------
+// Some entity names are also ordinary words ("penanggalan" = "dating/calendar" in Indonesian). For scholarly
+// indexes, a title that merely contains the name is not enough: prefer titles that also carry folklore context.
+export const FOLK_CTX = /\b(folklore|folk|myth\w*|legend\w*|ghost\w*|spirit\w*|demon\w*|vampir\w*|monster\w*|supernatural|witch\w*|haunt\w*|revenant|undead|beliefs?|superstition\w*|occult|magic|hantu|mitos|legenda|cerita rakyat|roh|jin|setan|folkloric|exorcis\w*|apparition\w*|banshee|goddess|deity)\b/i;
+export function rankContext(items, variants, titleOf = x => x.title, weakCap = 5) {
+  const named = (items || []).filter(it => mentions(titleOf(it), variants));
+  const withCtx = named.filter(it => FOLK_CTX.test(titleOf(it)));
+  // if any title carries folklore context, the name-only ones are probably homonyms: demote them
+  const strong = withCtx.length ? withCtx : named.slice(0, 3);
+  const weak = (withCtx.length ? named.filter(it => !withCtx.includes(it)) : named.slice(3)).slice(0, weakCap);
+  return { strong, weak, droppedWeak: Math.max(0, named.length - strong.length - weak.length) };
+}
