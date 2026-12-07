@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, SECTIONS, ERAS, slugify, readJSON, loadContent } from '../src/lib/schema.mjs';
-import { nameVariants, rank, pickWikipediaHit, summaryIsAbout, wikidataMatches, cleanAliases, absUrl } from './lib/relevance.mjs';
+import { nameVariants, rank, rankContext, pickWikipediaHit, summaryIsAbout, wikidataMatches, cleanAliases, absUrl } from './lib/relevance.mjs';
 import { buildBrief } from './lib/brief.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => x.startsWith('--') ? [...a, [x.slice(2), arr[i + 1]?.startsWith('--') || arr[i + 1] == null ? 'true' : arr[i + 1]]] : a, []));
@@ -44,7 +44,7 @@ const searchTerms = [name, ...aliasesIn].filter(Boolean);
 const variants = nameVariants(name, aliasesIn);           // normalised spellings used to judge relevance
 let folkloreQ = `(${searchTerms.map(t => `"${t}"`).join(' OR ')}) AND (folklore OR mythology OR legend OR spirit OR demon OR ghost)`;
 const weakBuckets = {};                                    // lower-confidence hits (name not in title), capped
-const keep = (label, list, cap) => { const r = rank(list, variants, x => x.title, cap); weakBuckets[label] = r.weak; if (r.weak.length || r.droppedWeak) log(`     ${label}: ${r.strong.length} on-topic, ${r.weak.length} lower-confidence kept, ${r.droppedWeak} dropped`); return r.strong; };
+const keep = (label, list, cap, ctx = false) => { const r = (ctx ? rankContext : rank)(list, variants, x => x.title, cap); weakBuckets[label] = r.weak; if (r.weak.length || r.droppedWeak) log(`     ${label}: ${r.strong.length} on-topic, ${r.weak.length} lower-confidence kept, ${r.droppedWeak} dropped`); return r.strong; };
 
 // ---------- 1. Entity discovery: aliases, regional variants, multilingual names ----------
 async function wikiSummary(title) {
@@ -110,15 +110,15 @@ const wikisourceAll = await safe('wikisource', async () => {
   return (j.query?.search || []).map(r => ({ title: r.title, url: `https://en.wikisource.org/wiki/${q(r.title.replace(/ /g, '_'))}`, repository: 'Wikisource', suggested_level: '1 or 4 — check the underlying work', rights: 'Underlying work is generally public domain; check.' }));
 }, []);
 const crossrefAll = await safe('crossref', async () => {
-  const j = await http(`https://api.crossref.org/works?query.bibliographic=${q(name)}&rows=25&select=DOI,title,author,issued,container-title,type`);
+  const j = await http(`https://api.crossref.org/works?query.bibliographic=${q(name + ' folklore')}&rows=30&select=DOI,title,author,issued,container-title,type`);
   return (j.message?.items || []).map(w => ({ title: [].concat(w.title || [])[0], author: (w.author || []).map(a => `${a.given || ''} ${a.family || ''}`.trim()).join('; '), date: w.issued?.['date-parts']?.[0]?.[0], journal: [].concat(w['container-title'] || [])[0], url: `https://doi.org/${w.DOI}`, doi: w.DOI, repository: 'Crossref (publisher record)', suggested_level: '2 (academic) if peer-reviewed', rights: 'Publisher rights; link and cite only' }));
 }, []);
 
 const archive = keep('internet_archive', archiveAll, 5);
 const loc = keep('library_of_congress', locAll, 3);
-const openlibrary = keep('open_library', openlibraryAll, 0);
+const openlibrary = keep('open_library', openlibraryAll, 0, true);
 const wikisource = keep('wikisource', wikisourceAll, 3);
-const crossref = keep('crossref', crossrefAll, 0);           // generic "folklore" papers matched on the topic words, not the name
+const crossref = keep('crossref', crossrefAll, 0, true);           // generic "folklore" papers matched on the topic words, not the name
 
 // ---------- 3. Source extraction: public-domain passages (context snippets for human review) ----------
 const snippets = [];
