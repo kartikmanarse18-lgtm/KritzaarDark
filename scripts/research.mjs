@@ -42,7 +42,7 @@ const safe = async (label, fn, fallback) => { try { const v = await fn(); log(`o
 
 const searchTerms = [name, ...aliasesIn].filter(Boolean);
 const variants = nameVariants(name, aliasesIn);           // normalised spellings used to judge relevance
-const folkloreQ = `(${searchTerms.map(t => `"${t}"`).join(' OR ')}) AND (folklore OR mythology OR legend OR spirit OR demon OR ghost)`;
+let folkloreQ = `(${searchTerms.map(t => `"${t}"`).join(' OR ')}) AND (folklore OR mythology OR legend OR spirit OR demon OR ghost)`;
 const weakBuckets = {};                                    // lower-confidence hits (name not in title), capped
 const keep = (label, list, cap) => { const r = rank(list, variants, x => x.title, cap); weakBuckets[label] = r.weak; if (r.weak.length || r.droppedWeak) log(`     ${label}: ${r.strong.length} on-topic, ${r.weak.length} lower-confidence kept, ${r.droppedWeak} dropped`); return r.strong; };
 
@@ -79,6 +79,16 @@ const wikidata = await safe('wikidata', async () => {
 }, []);
 
 // ---------- 2. Multi-source research ----------
+// Sources spell names differently ("Langsuir" / "Langsuyar"). Once the right article is known, search with its
+// title and the Latin-script alternative spellings Wikidata lists, not just the spelling that was requested.
+{
+  const latin = /^[\p{Script=Latin}\s'’-]+$/u;
+  const extra = cleanAliases([wikipedia && { name: wikipedia.title }, ...wikidata.flatMap(w => [...w.aliases, ...w.labels].filter(a => /^(en|ms|id|nl|fr|de|es|pt)$/.test(a.lang)))].filter(Boolean), name, 6).map(a => a.name).filter(n => latin.test(n));
+  for (const n of extra) { if (!searchTerms.includes(n)) searchTerms.push(n); }
+  for (const v of nameVariants(name, searchTerms)) if (!variants.includes(v)) variants.push(v);
+  if (extra.length) { log(`     also searching spellings: ${extra.join(', ')}`); folkloreQ = `(${searchTerms.map(t => `"${t}"`).join(' OR ')}) AND (folklore OR mythology OR legend OR spirit OR demon OR ghost)`; }
+}
+
 const archiveAll = await safe('internet archive', async () => {
   const j = await http(`https://archive.org/advancedsearch.php?q=${q(folkloreQ + ' AND mediatype:texts')}&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=date&fl%5B%5D=language&sort%5B%5D=date+asc&rows=20&output=json`);
   return (j.response?.docs || []).map(d => ({ id: d.identifier, title: d.title, author: [].concat(d.creator || []).join('; '), date: d.date?.slice(0, 10), language: [].concat(d.language || []).join(', '), url: `https://archive.org/details/${d.identifier}`, repository: 'Internet Archive', suggested_level: '1 or 4 — decide by date and edition', rights: 'Check item page' }));
