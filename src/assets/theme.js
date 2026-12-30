@@ -1,0 +1,55 @@
+// Kritzaar horror layer: verse strip, changing entity, idle dread. Appended to app.js at build time.
+(() => {
+  if (/\/entity\/[^/]+\/listen|\/admin/.test(location.pathname)) return; // keep these pages undisturbed
+  const d = document, root = d.documentElement, base = d.body.dataset.base || '';
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let calm = false;
+  try { calm = localStorage.getItem('kz:calm') === '1'; } catch {}
+  root.classList.add('kz-on');
+  root.classList.toggle('calm', calm);
+
+  const verses = 'ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात्॥ ❖ ॐ असतो मा सद्गमय। तमसो मा ज्योतिर्गमय। मृत्योर्मा अमृतं गमय॥ ❖ भूत पिसाच निकट नहिं आवै। महाबीर जब नाम सुनावै॥ ❖ ॐ भूर्भुवः स्वः। तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि। धियो यो नः प्रचोदयात्॥ ❖ ';
+  d.body.insertAdjacentHTML('beforeend', `<div class="kz-ring" lang="sa" aria-hidden="true"><span>${verses.repeat(4)}</span></div>`);
+
+  const tools = d.querySelector('.hdr-tools');
+  if (tools) {
+    const b = d.createElement('button');
+    b.className = 'icon-btn';
+    b.textContent = '✦';
+    const paint = () => { b.title = calm ? 'Horror effects: off' : 'Horror effects: on'; b.setAttribute('aria-label', b.title); b.style.opacity = calm ? .45 : 1; };
+    b.onclick = () => { calm = !calm; try { localStorage.setItem('kz:calm', calm ? '1' : '0'); } catch {} root.classList.toggle('calm', calm); paint(); };
+    paint();
+    tools.append(b);
+  }
+
+  fetch(base + '/data/watch.json').then(r => r.ok ? r.json() : []).then(list => {
+    if (!list.length) return;
+    root.classList.add('kz-rail');
+    d.body.insertAdjacentHTML('beforeend', '<a class="kz-watch"><small>Now watching</small><span class="f"><img alt=""></span><b></b><em></em></a>');
+    const box = d.querySelector('.kz-watch'), img = box.querySelector('img');
+    let n = Math.random() * list.length | 0;
+    const next = () => {
+      const x = list[n++ % list.length];
+      img.src = x.img; box.href = x.url; box.setAttribute('aria-label', 'Open ' + x.name);
+      box.querySelector('b').textContent = x.name; box.querySelector('em').textContent = x.credit;
+    };
+    next();
+    setInterval(() => {
+      if (calm || d.hidden || box.matches(':hover,:focus-visible')) return;
+      box.classList.add('fade');
+      setTimeout(() => { next(); box.classList.remove('fade'); }, 600);
+    }, 6000);
+  }).catch(() => {});
+
+  if (location.pathname !== base + '/') return; // the creeping dark is for the home page only
+  d.body.insertAdjacentHTML('beforeend', '<div class="kz-dread"></div><div class="kz-whisper" aria-hidden="true"></div>');
+  const lines = ['Are you still there?', 'Something is reading with you.', 'You stopped moving. It did not.'];
+  let last = Date.now(), i = 0;
+  for (const ev of ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'])
+    addEventListener(ev, () => { last = Date.now(); root.classList.remove('stalked'); }, { passive: true });
+  setInterval(() => {
+    if (calm || still || d.hidden || Date.now() - last < 30000 || root.classList.contains('stalked')) return;
+    d.querySelector('.kz-whisper').textContent = lines[i++ % lines.length];
+    root.classList.add('stalked');
+  }, 1000);
+})();

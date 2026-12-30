@@ -42,10 +42,11 @@ const srcLabel = id => { const s = sourceById[id]; return s ? `${s.author.split(
 // ============ assets ============
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'assets/fonts'), { recursive: true });
-fs.copyFileSync(path.join(ROOT, 'src/assets/app.js'), path.join(DIST, 'assets/app.js'));
+const asset = f => fs.readFileSync(path.join(ROOT, 'src/assets', f), 'utf8');
+fs.writeFileSync(path.join(DIST, 'assets/app.js'), asset('app.js') + '\n;' + asset('theme.js'));
 fs.copyFileSync(path.join(ROOT, 'src/assets/listen.js'), path.join(DIST, 'assets/listen.js'));
 for (const f of ['favicon.svg', 'og.png']) fs.copyFileSync(path.join(ROOT, 'src/assets', f), path.join(DIST, 'assets', f));
-const FONTS = [['cinzel', 'Cinzel', [500, 700]], ['cormorant-garamond', 'Cormorant Garamond', [400, 500, 600], true], ['inter', 'Inter', [400, 500, 600]], ['libre-baskerville', 'Libre Baskerville', [400], true], ['ibm-plex-mono', 'IBM Plex Mono', [400, 500]]];
+const FONTS = [['grenze-gotisch', 'Grenze Gotisch', [700]], ['cinzel', 'Cinzel', [500, 700]], ['cormorant-garamond', 'Cormorant Garamond', [400, 500, 600], true], ['inter', 'Inter', [400, 500, 600]], ['libre-baskerville', 'Libre Baskerville', [400], true], ['ibm-plex-mono', 'IBM Plex Mono', [400, 500]]];
 let fontCss = '', fontsFound = 0;
 for (const [pkg, family, weights, italic] of FONTS) for (const style of italic ? ['normal', 'italic'] : ['normal']) for (const w of weights) {
   const file = `${pkg}-latin-${w}-${style}.woff2`, src = path.join(ROOT, 'node_modules/@fontsource', pkg, 'files', file);
@@ -53,7 +54,7 @@ for (const [pkg, family, weights, italic] of FONTS) for (const style of italic ?
   fs.copyFileSync(src, path.join(DIST, 'assets/fonts', file)); fontsFound++;
   fontCss += `@font-face{font-family:'${family}';font-style:${style};font-weight:${w};font-display:swap;src:url(fonts/${file}) format('woff2')}\n`;
 }
-fs.writeFileSync(path.join(DIST, 'assets/style.css'), fontCss + fs.readFileSync(path.join(ROOT, 'src/assets/style.css'), 'utf8'));
+fs.writeFileSync(path.join(DIST, 'assets/style.css'), fontCss + asset('style.css') + asset('theme.css'));
 // Content-hash cache-busting: browsers/CDN can never serve a stale stylesheet or script against new HTML.
 globalThis.__ASSET_V = Object.fromEntries(['style.css', 'app.js', 'listen.js'].map(f => [f, crypto.createHash('sha1').update(fs.readFileSync(path.join(DIST, 'assets', f))).digest('hex').slice(0, 10)]));
 if (!fontsFound) console.warn('! No @fontsource fonts found (run npm ci). Falling back to system serif/sans.');
@@ -80,6 +81,9 @@ ${aka ? `<p class="aka">${esc(aka)}</p>` : ''}
 // ============ LISTEN (narrated tellings) ============
 const credits = fs.existsSync(path.join(ROOT, 'content/images/credits.json')) ? readJSON(path.join(ROOT, 'content/images/credits.json')) : {};
 const gallery = loadGallery({ ROOT, DIST, u, credits });
+// Entities with a picture, for the "Now watching" panel (theme.js).
+fs.mkdirSync(path.join(DIST, 'data'), { recursive: true });
+fs.writeFileSync(path.join(DIST, 'data/watch.json'), JSON.stringify(entities.filter(e => gallery[e.slug]?.[0]).map(e => { const g = gallery[e.slug][0]; return { name: e.name, url: u(`/entity/${e.slug}/`), img: g.src, credit: [g.author, g.license].filter(Boolean).join(' · ') }; })));
 const tellings = listenPages({ gallery, credits, classBy, entities, entityBySlug, cases, stubBy, srcLabel, sourceById, u, page, A, cfg, ROOT, DIST });
 
 // ============ HOME ============
