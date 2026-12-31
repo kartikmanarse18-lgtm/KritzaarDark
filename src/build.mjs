@@ -79,12 +79,17 @@ const THREAD = [
   ['aka-manto', 'He asks you to choose. The first voice gives you no choice at all.']
 ];
 const findEntity = slug => entities.find(x => x.slug === slug);
+// A hooded figure in fog, for entities with no photograph yet.
+function artSvg(e) {
+  const h = [...e.slug].reduce((a, c) => a + c.charCodeAt(0), 0), x = 160 + h % 41;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450"><defs><radialGradient id="g" cx="${30 + h % 40}%" cy="28%" r="80%"><stop offset="0" stop-color="${h % 2 ? '#6a0f1c' : '#163f5e'}"/><stop offset="1" stop-color="#050306"/></radialGradient><filter id="b"><feGaussianBlur stdDeviation="14"/></filter></defs><rect width="360" height="450" fill="url(#g)"/><circle cx="${x}" cy="150" r="96" fill="#e8d9c8" opacity=".16" filter="url(#b)"/><path d="M${x} 110c-42 0-58 40-58 78 0 22 6 34-4 54-20 42-44 120-52 208h228c-8-88-32-166-52-208-10-20-4-32-4-54 0-38-16-78-58-78z" fill="#040205"/><circle cx="${x - 13}" cy="172" r="3.5" fill="#ff2a2a"/><circle cx="${x + 13}" cy="172" r="3.5" fill="#ff2a2a"/><ellipse cx="180" cy="430" rx="230" ry="46" fill="#9fb6d0" opacity=".16" filter="url(#b)"/></svg>`;
+}
 function taleHtml(e, gal) {
   const s = e.story;
   if (!s) return '';
   const at = THREAD.findIndex(t => t[0] === e.slug);
   const next = at >= 0 ? findEntity(THREAD[(at + 1) % THREAD.length][0]) : null;
-  const photo = gal[0];
+  const photo = picture(e);
   let last = null;
   const paras = s.paragraphs.map(([text, part]) => {
     const beat = last !== null && part !== last ? '<p class="beat" aria-hidden="true">✦</p>' : '';
@@ -120,9 +125,13 @@ ${aka ? `<p class="aka">${esc(aka)}</p>` : ''}
 // ============ LISTEN (narrated tellings) ============
 const credits = fs.existsSync(path.join(ROOT, 'content/images/credits.json')) ? readJSON(path.join(ROOT, 'content/images/credits.json')) : {};
 const gallery = loadGallery({ ROOT, DIST, u, credits });
-// Entities with a picture, for the "Now watching" panel (theme.js).
+// Entities with no photograph get artwork, so no space is left empty.
+fs.mkdirSync(path.join(DIST, 'assets/art'), { recursive: true });
+for (const e of entities.filter(e => !gallery[e.slug]?.[0])) fs.writeFileSync(path.join(DIST, 'assets/art', `${e.slug}.svg`), artSvg(e));
+const picture = e => gallery[e.slug]?.[0] || { src: u(`/assets/art/${e.slug}.svg`), alt: `Artwork for ${e.name}`, author: 'Artwork, not a photograph' };
+// Pictures for the "Now watching" panel (theme.js).
 fs.mkdirSync(path.join(DIST, 'data'), { recursive: true });
-fs.writeFileSync(path.join(DIST, 'data/watch.json'), JSON.stringify(entities.filter(e => gallery[e.slug]?.[0]).map(e => { const g = gallery[e.slug][0]; return { name: e.name, url: u(`/entity/${e.slug}/`), img: g.src, credit: [g.author, g.license].filter(Boolean).join(' · ') }; })));
+fs.writeFileSync(path.join(DIST, 'data/watch.json'), JSON.stringify(entities.map(e => { const g = picture(e); return { name: e.name, url: u(`/entity/${e.slug}/`), img: g.src, credit: [g.author, g.license].filter(Boolean).join(' · ') }; })));
 const tellings = listenPages({ gallery, credits, classBy, entities, entityBySlug, cases, stubBy, srcLabel, sourceById, u, page, A, cfg, ROOT, DIST });
 
 // ============ HOME ============

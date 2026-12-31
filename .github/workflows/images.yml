@@ -1,6 +1,6 @@
 name: Fetch open-licence images
-# Collects up to MAX openly licensed pictures per entity (Wikidata lead image, the entity's Wikipedia article,
-# its Commons category, strict search). Opens ONE pull request on a stable branch for human review.
+# Collects openly licensed pictures every day and publishes them without asking.
+# A deleted picture is never fetched again.
 on:
   workflow_dispatch:
     inputs:
@@ -12,7 +12,10 @@ on:
         required: false
         default: "8"
   schedule:
-    - cron: '30 4 * * 3'    # weekly top-up for newly added entities
+    - cron: '30 4 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/images.yml']
 permissions:
   contents: write
   pull-requests: write
@@ -37,30 +40,15 @@ jobs:
       - run: npm ci
       - name: Fetch images
         run: node scripts/fetch-images.mjs "$SLUG" | tee /tmp/fetch.log
-      - name: Open (or update) one PR for human review
+      - name: Publish new pictures straight to the site
         run: |
-          if [ -z "$(git status --porcelain content/images)" ]; then echo "No new images."; echo "No new images found." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          if [ -z "$(git status --porcelain content/images)" ]; then echo "No new images."; exit 0; fi
+          npm run validate && npm run build
           git config user.name "kritzaar-bot"; git config user.email "bot@users.noreply.github.com"
-          BR="images/auto"   # one stable branch: re-runs update the same PR instead of piling up duplicates
-          git checkout -B "$BR"; git add content/images; git commit -m "Add openly licensed images (needs review)"
-          git push --force origin "$BR"
-          COUNT=$(git diff --name-only "origin/$DEFAULT_BRANCH" -- content/images | grep -cE '\.(jpg|png)$' || true)
-          {
-            echo "Adds **$COUNT** openly licensed image(s) from Wikimedia Commons."
-            echo
-            echo "**How to review (phone friendly):** open \`content/images/REVIEW.md\` in *Files changed* to see every picture with its credit."
-            echo "To **reject** a picture, delete its file (trash icon). Pictures whose file is deleted are ignored and never fetched again."
-            echo
-            echo "Checks: is it really this entity? Is it a modern photo or artefact (fine, it is labelled as such) rather than a meme, cosplay or an unrelated place? Licences are limited to CC0, public domain, CC BY and CC BY-SA."
-          } > /tmp/body.md
-          bash scripts/open-pr.sh "$BR" "Images for review" /tmp/body.md
-          # only merge if the site still validates and builds with the new pictures
-          if npm run validate && npm run build; then
-            if [ "$AUTO_MERGE" != "false" ]; then bash scripts/merge-pr.sh "$BR"; fi
-          else
-            echo "::warning::Validation or build failed with the new images; PR left open for review."
-            echo "Validation/build failed with the new images, so the PR was NOT merged." >> "$GITHUB_STEP_SUMMARY"
-          fi
+          git add content/images
+          git commit -m "Add openly licensed images"
+          git pull --rebase origin "$DEFAULT_BRANCH"
+          git push origin HEAD:"$DEFAULT_BRANCH"
       - name: Alert on failure
         if: failure()
         env:
