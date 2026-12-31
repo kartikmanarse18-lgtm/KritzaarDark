@@ -22,6 +22,22 @@
     tools.append(b);
   }
 
+  // one episode, two languages: the buttons switch both the words and the voice
+  d.querySelectorAll('.lang-bar').forEach(bar => {
+    const audio = bar.querySelector('audio');
+    const show = l => {
+      bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+      bar.closest('article').querySelectorAll('.ep').forEach(x => { x.hidden = x.dataset.l !== l; });
+      const src = audio.dataset[l];
+      audio.hidden = !src; bar.querySelector('.none').hidden = !!src;
+      if (!src) audio.pause(); else if (audio.getAttribute('src') !== src) audio.src = src;
+      try { localStorage.setItem('kz:lang', l); } catch {}
+    };
+    bar.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) show(b.dataset.l); });
+    let saved = 'en';
+    try { saved = localStorage.getItem('kz:lang') || 'en'; } catch {}
+    show(saved);
+  });
   // open the case file when a link points inside it
   const openTarget = () => {
     const t = location.hash.length > 1 && d.getElementById(location.hash.slice(1)), box = t && t.closest('details.casefile');

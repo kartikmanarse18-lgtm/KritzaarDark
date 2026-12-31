@@ -95,28 +95,39 @@ function scene(e, k) {
   return p ? `<figure class="scene"><img src="${p.src}" alt="${esc(p.alt || p.caption || e.name)}" loading="lazy"><figcaption>${esc([p.author, p.license].filter(Boolean).join(' · '))}</figcaption></figure>`
     : `<figure class="scene" aria-hidden="true"><svg viewBox="0 0 700 300">${SCENES[(k - 1) % SCENES.length]}</svg></figure>`;
 }
-function hindiBlock(id) {
-  const file = path.join(ROOT, 'content/hindi', `${id}.json`);
-  if (!fs.existsSync(file)) return '';
-  const h = JSON.parse(fs.readFileSync(file, 'utf8')), audio = fs.existsSync(path.join(ROOT, 'content/audio/hindi', `${id}.mp3`));
-  return `<section class="hindi" lang="hi"><h2>दादी की ज़ुबानी</h2>${audio ? `<audio controls preload="none" src="${u(`/audio/hindi/${id}.mp3`)}"></audio>` : ''}<details><summary>हिन्दी में पढ़िए</summary><h3>${esc(h.title)}</h3><p>${esc(h.hook)}</p>${h.paragraphs.map(x => `<p class="t">${esc(x)}</p>`).join('')}</details></section>`;
+// One episode per entity: one player, English or Hindi, the words and the voice together.
+function episodeOf(e) {
+  const load = f => fs.existsSync(path.join(ROOT, 'content', f)) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f), 'utf8')) : null;
+  const ep = load(`episodes/${e.slug}.json`);
+  if (ep) return ep;
+  const h = load(`hindi/${e.slug}.json`);
+  return { title: e.story.title, en: e.story.paragraphs.map(p => p[0]), hi: h ? [h.hook, ...h.paragraphs] : [] };
 }
-function taleHtml(e, gal) {
+function audioOf(e, lang) {
+  const found = [`${e.slug}/episode-${lang}.mp3`, lang === 'en' ? `${e.slug}/ep1.mp3` : `hindi/${e.slug}.mp3`].find(f => fs.existsSync(path.join(ROOT, 'content/audio', f)));
+  return found ? u(`/audio/${found}`) : '';
+}
+function player(en, hi) {
+  return `<div class="lang-bar"><button type="button" data-l="en" class="on">English</button><button type="button" data-l="hi">हिन्दी</button><audio controls preload="none" data-en="${en}" data-hi="${hi}"${en ? ` src="${en}"` : ' hidden'}></audio><span class="none"${en ? ' hidden' : ''}>Audio is still being recorded.</span></div>`;
+}
+function words(lang, paras, e) {
+  let shot = 0;
+  const list = paras.length ? paras : ['हिन्दी कहानी रिकॉर्ड हो रही है।'];
+  return `<div class="ep" data-l="${lang}" lang="${lang}"${lang === 'hi' ? ' hidden' : ''}>${list.map((x, i) => `${e && i && i % 5 === 0 ? scene(e, ++shot) : ''}<p class="t">${esc(x)}</p>`).join('')}</div>`;
+}
+function taleHtml(e) {
   const s = e.story;
   if (!s) return '';
   const at = THREAD.findIndex(t => t[0] === e.slug);
   const next = at >= 0 ? findEntity(THREAD[(at + 1) % THREAD.length][0]) : null;
-  const photo = picture(e);
-  let shot = 0;
-  const paras = s.paragraphs.map(([text, part], i) => {
-    const beat = i && i % 6 === 0 ? scene(e, ++shot) : '';
-    return `${beat}<p class="t p${part}">${esc(text)}</p>`;
-  }).join('');
-  return `<article class="tale"><header class="tale-open">${photo ? `<figure><img src="${photo.src}" alt="${esc(photo.alt || photo.caption || e.name)}"><figcaption>${esc([photo.author, photo.license].filter(Boolean).join(' · '))}</figcaption></figure>` : ''}<p class="kicker">${esc(e.name)} · ${esc(e.traditions.join(' / '))}</p><h1>${esc(s.title)}</h1><p class="hook">${esc(s.hook)}</p><p class="muted">${esc(s.subtitle)}</p><p><a class="btn" href="${u(`/entity/${e.slug}/listen/`)}">▶ Listen instead</a></p>${e.audio?.episodes?.[1]?.granny ? `<p class="muted">Or hear the old woman tell it</p><audio controls preload="none" src="${u(`/audio/${e.slug}/ep1.mp3`)}"></audio>` : ''}</header>
-${e.sensitivity?.level === 'living-tradition' ? `<div class="sens"><b>Living tradition.</b> ${esc(e.sensitivity.note)}</div>` : ''}<p class="small muted">${esc(s.intro_note)}</p>${paras}
-${hindiBlock(e.slug)}<section class="rules"><h2>The rules</h2><ol>${s.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
+  const photo = picture(e), ep = episodeOf(e);
+  return `<article class="tale"><header class="tale-open"><figure><img src="${photo.src}" alt="${esc(photo.alt || photo.caption || e.name)}"><figcaption>${esc([photo.author, photo.license].filter(Boolean).join(' · '))}</figcaption></figure><p class="kicker">${esc(e.name)} · ${esc(e.traditions.join(' / '))}</p><h1>${esc(ep.title || s.title)}</h1><p class="hook">${esc(s.hook)}</p></header>
+${player(audioOf(e, 'en'), audioOf(e, 'hi'))}
+${e.sensitivity?.level === 'living-tradition' ? `<div class="sens"><b>Living tradition.</b> ${esc(e.sensitivity.note)}</div>` : ''}<p class="small muted">A dramatised telling. The people in these stories are invented; the facts and sources are in the case file below.</p>${words('en', ep.en, e)}${words('hi', ep.hi, e)}
+<section class="rules"><h2>The rules</h2><ol>${s.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
 ${next ? `<aside class="next" data-seen="${e.slug}"><p>${esc(THREAD[at][1])}</p><a class="btn primary big" href="${u(`/entity/${next.slug}/`)}">Next story: ${esc(next.name)}</a></aside>` : ''}</article>`;
 }
+
 const allTales = loadTales(ROOT);
 // a tale goes live only once it has audio, so words and voice arrive together
 const tales = allTales.filter(t => fs.existsSync(path.join(ROOT, 'content/audio/tales', `${t.slug}.mp3`)));
@@ -147,6 +158,7 @@ const gallery = loadGallery({ ROOT, DIST, u, credits });
 fs.mkdirSync(path.join(DIST, 'assets/art'), { recursive: true });
 for (const e of entities.filter(e => !gallery[e.slug]?.[0])) fs.writeFileSync(path.join(DIST, 'assets/art', `${e.slug}.svg`), artSvg(e));
 const picture = e => gallery[e.slug]?.[0] || { src: u(`/assets/art/${e.slug}.svg`), alt: `Artwork for ${e.name}`, author: 'Artwork, not a photograph' };
+for (const e of entities) { const d = path.join(ROOT, 'content/audio', e.slug); if (fs.existsSync(d)) fs.cpSync(d, path.join(DIST, 'audio', e.slug), { recursive: true }); }
 if (fs.existsSync(path.join(ROOT, 'content/audio/hindi'))) fs.cpSync(path.join(ROOT, 'content/audio/hindi'), path.join(DIST, 'audio/hindi'), { recursive: true });
 // Pictures for the "Now watching" panel (theme.js).
 fs.mkdirSync(path.join(DIST, 'data'), { recursive: true });
@@ -281,16 +293,21 @@ ${galHtml}${sectionsHtml}${bib}${leadsHtml}</div></div>${e.story ? '</details>' 
   });
 }
 for (const t of tales) {
-  const mp3 = path.join(ROOT, 'content/audio/tales', `${t.slug}.mp3`), has = fs.existsSync(mp3);
-  if (has) { fs.mkdirSync(path.join(DIST, 'audio/tales'), { recursive: true }); fs.copyFileSync(mp3, path.join(DIST, 'audio/tales', `${t.slug}.mp3`)); }
-  page(`/tales/${t.slug}/`, { title: t.title, desc: t.hook || t.title, cls: 'tale-page', body: `<article class="tale"><header class="tale-open"><h1>${esc(t.title)}</h1><p class="hook">${esc(t.hook)}</p>${has ? `<audio controls preload="none" src="${u(`/audio/tales/${t.slug}.mp3`)}"></audio>` : ''}</header>${t.paras.map(x => `<p class="t">${esc(x)}</p>`).join('')}${hindiBlock(`tale-${t.slug}`)}</article>` });
+  const copy = f => {
+    const from = path.join(ROOT, 'content/audio', f), to = path.join(DIST, 'audio', f);
+    if (!fs.existsSync(from)) return '';
+    fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to);
+    return u(`/audio/${f}`);
+  };
+  const hf = path.join(ROOT, 'content/hindi', `tale-${t.slug}.json`), h = fs.existsSync(hf) ? JSON.parse(fs.readFileSync(hf, 'utf8')) : null;
+  page(`/tales/${t.slug}/`, { title: t.title, desc: t.hook || t.title, cls: 'tale-page', body: `<article class="tale"><header class="tale-open"><h1>${esc(t.title)}</h1><p class="hook">${esc(t.hook)}</p></header>${player(copy(`tales/${t.slug}.mp3`), copy(`hindi/tale-${t.slug}.mp3`))}${words('en', t.paras)}${words('hi', h ? h.paragraphs : [])}</article>` });
 }
 // Unlinked status page: voice progress, held tales and storage. Lock it with Cloudflare Access.
 const has = (...p) => fs.existsSync(path.join(ROOT, 'content/audio', ...p));
 const dirSize = p => !fs.existsSync(p) ? 0 : fs.statSync(p).isFile() ? fs.statSync(p).size : fs.readdirSync(p).filter(n => !['node_modules', 'dist', '.git'].includes(n)).reduce((a, n) => a + dirSize(path.join(p, n)), 0);
 const mb = p => (dirSize(path.join(ROOT, p)) / 1048576).toFixed(1) + ' MB';
 const rows = [
-  ...entities.filter(e => e.story).map(e => ({ name: e.story.title, en: e.audio?.episodes?.[1]?.granny ? 'Grandmother' : e.audio?.episodes?.[1] ? 'Old voice' : 'Pending', hi: has('hindi', `${e.slug}.mp3`) ? 'Grandmother' : 'Pending' })),
+  ...entities.filter(e => e.story).map(e => ({ name: e.story.title, en: has(e.slug, 'episode-en.mp3') ? 'Grandmother' : e.audio ? 'Old audio' : 'Pending', hi: has(e.slug, 'episode-hi.mp3') ? 'Grandmother' : 'Pending' })),
   ...allTales.map(t => ({ name: t.title, en: has('tales', `${t.slug}.mp3.granny`) ? 'Grandmother' : has('tales', `${t.slug}.mp3`) ? 'Old voice' : 'Held, no audio yet', hi: has('hindi', `tale-${t.slug}.mp3`) ? 'Grandmother' : 'Pending' }))
 ];
 const done = k => rows.filter(r => r[k] === 'Grandmother').length;
@@ -538,3 +555,10 @@ fs.writeFileSync(path.join(DIST, '_headers'), `/*
 `);
 if (domain) fs.writeFileSync(path.join(DIST, 'CNAME'), domain + '\n');
 console.log(`Built ${urls.length + 4} pages → dist/ ${domain ? `(domain: ${domain})` : '(no custom domain set)'}`);
+
+// The old multi-episode listening pages now lead to the single episode on the story page.
+for (const e of entities.filter(e => e.story)) {
+  const to = u(`/entity/${e.slug}/`);
+  fs.mkdirSync(path.join(DIST, 'entity', e.slug, 'listen'), { recursive: true });
+  fs.writeFileSync(path.join(DIST, 'entity', e.slug, 'listen', 'index.html'), `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${to}"><meta name="robots" content="noindex"><link rel="canonical" href="${to}"><a href="${to}">Go to the story</a>`);
+}

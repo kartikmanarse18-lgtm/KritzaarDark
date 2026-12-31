@@ -5,7 +5,7 @@ on:
     - cron: '40 8 * * *'
   push:
     branches: [main]
-    paths: ['content/stories/**', 'content/tales/**', 'scripts/voice.mjs', 'scripts/granny.mjs', '.github/workflows/voice.yml']
+    paths: ['content/stories/**', 'content/tales/**', 'scripts/granny.mjs', '.github/workflows/voice.yml']
 permissions:
   contents: write
 concurrency:
@@ -15,24 +15,24 @@ jobs:
   voice:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    env:
-      ONNXRUNTIME_NODE_INSTALL_CUDA: skip
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - env:
+      - name: Record only what is missing
+        env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
         run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           npm ci --no-audit --no-fund
-          npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
           node scripts/granny.mjs
-          node scripts/voice.mjs
       - name: Save the new audio
         if: always()
         run: |
           git config user.name "kritzaar-bot"
           git config user.email "bot@users.noreply.github.com"
-          for d in content/audio content/hindi; do [ -d "$d" ] && git add "$d" || true; done
+          for d in content/audio content/hindi content/episodes; do [ -d "$d" ] && git add -A "$d" || true; done
           git diff --cached --quiet || (git commit -m "Add narration" && git pull --rebase && git push)

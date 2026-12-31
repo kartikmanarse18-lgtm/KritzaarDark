@@ -29,7 +29,7 @@ export function tellingCard(e, env) {
   const { u } = env, st = e.story, eps = e.eps;
   const mins = eps.reduce((a, x) => a + x.minutes, 0);
   return `<article class="tcard" data-slug="${e.slug}"><a class="tcard-art" href="${u(`/entity/${e.slug}/listen/`)}" tabindex="-1" aria-hidden="true">${artOf(e)}<span class="tcard-eye">${eyeMark()}</span></a>
-<div class="tcard-body"><p class="mono id">${esc(e.traditions.join(' / ').toUpperCase())} · ${e.eps[0].minutes} min telling · ${eps.length} episodes · ~${mins} min in all</p>
+<div class="tcard-body"><p class="mono id">${esc(e.traditions.join(' / ').toUpperCase())} · one episode in English and Hindi</p>
 <h3><a href="${u(`/entity/${e.slug}/listen/`)}">${esc(st.title)}</a></h3><p class="tname">${esc(e.name)}</p><p class="thook">${esc(st.hook)}</p>
 <p><a class="btn primary" href="${u(`/entity/${e.slug}/listen/`)}">▶ Listen</a> <a class="btn" href="${u(`/entity/${e.slug}/`)}">Open the file</a></p></div></article>`;
 }
