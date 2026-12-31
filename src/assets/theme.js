@@ -1,6 +1,6 @@
 // Kritzaar horror layer: verse strip, changing entity, idle dread. Appended to app.js at build time.
 (() => {
-  if (/\/entity\/[^/]+\/listen|\/admin/.test(location.pathname)) return; // keep these pages undisturbed
+  if (/\/entity\/[^/]+\/listen|\/admin|\/secretspace/.test(location.pathname)) return; // keep these pages undisturbed
   const d = document, root = d.documentElement, base = d.body.dataset.base || '';
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let calm = false;

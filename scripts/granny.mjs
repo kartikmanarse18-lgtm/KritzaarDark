@@ -8,7 +8,8 @@ import { buildEpisodes } from '../src/lib/episodes.mjs';
 import { loadTales } from '../src/lib/tales.mjs';
 
 const KEY = process.env.GEMINI_API_KEY, FAKE = process.env.FAKE;
-if (!KEY) { console.log('No GEMINI_API_KEY secret: skipping the grandmother voice.'); process.exit(0); }
+const report = note => { fs.mkdirSync('content/audio', { recursive: true }); fs.writeFileSync('content/audio/status.json', JSON.stringify({ note }) + '\n'); };
+if (!KEY) { report('Waiting for the GEMINI_API_KEY secret.'); process.exit(0); }
 const MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']; // each has its own free daily quota
 const TEXT_MODEL = 'gemini-3.8-flash';
 const STYLE = 'telling a frightening story to children late at night: hushed, slow, full of dread and feeling, sometimes almost a whisper';
@@ -101,4 +102,8 @@ try {
       console.log(`told ${j.id} in Hindi`);
     }
   }
-} catch (e) { console.warn('Stopped for today (limit or error); the next run continues.', e.message); }
+  report('All stories are up to date.');
+} catch (e) {
+  report(e.status === 429 ? 'Daily free limit reached. It continues on the next run.' : `Paused by an error (${e.status || 'see the Actions log'}).`);
+  console.warn(e.message);
+}

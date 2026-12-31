@@ -117,7 +117,9 @@ ${e.sensitivity?.level === 'living-tradition' ? `<div class="sens"><b>Living tra
 ${hindiBlock(e.slug)}<section class="rules"><h2>The rules</h2><ol>${s.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
 ${next ? `<aside class="next" data-seen="${e.slug}"><p>${esc(THREAD[at][1])}</p><a class="btn primary big" href="${u(`/entity/${next.slug}/`)}">Next story: ${esc(next.name)}</a></aside>` : ''}</article>`;
 }
-const tales = loadTales(ROOT);
+const allTales = loadTales(ROOT);
+// a tale goes live only once it has audio, so words and voice arrive together
+const tales = allTales.filter(t => fs.existsSync(path.join(ROOT, 'content/audio/tales', `${t.slug}.mp3`)));
 function talesHtml() {
   return tales.length ? `<section class="wrap block"><h2 class="sec">New tales</h2><ul class="newtales">${tales.map(t => `<li><a href="${u(`/tales/${t.slug}/`)}"><b>${esc(t.title)}</b><span>${esc(t.hook)}</span></a></li>`).join('')}</ul></section>` : '';
 }
@@ -283,6 +285,23 @@ for (const t of tales) {
   if (has) { fs.mkdirSync(path.join(DIST, 'audio/tales'), { recursive: true }); fs.copyFileSync(mp3, path.join(DIST, 'audio/tales', `${t.slug}.mp3`)); }
   page(`/tales/${t.slug}/`, { title: t.title, desc: t.hook || t.title, cls: 'tale-page', body: `<article class="tale"><header class="tale-open"><h1>${esc(t.title)}</h1><p class="hook">${esc(t.hook)}</p>${has ? `<audio controls preload="none" src="${u(`/audio/tales/${t.slug}.mp3`)}"></audio>` : ''}</header>${t.paras.map(x => `<p class="t">${esc(x)}</p>`).join('')}${hindiBlock(`tale-${t.slug}`)}</article>` });
 }
+// Unlinked status page: voice progress, held tales and storage. Lock it with Cloudflare Access.
+const has = (...p) => fs.existsSync(path.join(ROOT, 'content/audio', ...p));
+const dirSize = p => !fs.existsSync(p) ? 0 : fs.statSync(p).isFile() ? fs.statSync(p).size : fs.readdirSync(p).filter(n => !['node_modules', 'dist', '.git'].includes(n)).reduce((a, n) => a + dirSize(path.join(p, n)), 0);
+const mb = p => (dirSize(path.join(ROOT, p)) / 1048576).toFixed(1) + ' MB';
+const rows = [
+  ...entities.filter(e => e.story).map(e => ({ name: e.story.title, en: e.audio?.episodes?.[1]?.granny ? 'Grandmother' : e.audio?.episodes?.[1] ? 'Old voice' : 'Pending', hi: has('hindi', `${e.slug}.mp3`) ? 'Grandmother' : 'Pending' })),
+  ...allTales.map(t => ({ name: t.title, en: has('tales', `${t.slug}.mp3.granny`) ? 'Grandmother' : has('tales', `${t.slug}.mp3`) ? 'Old voice' : 'Held, no audio yet', hi: has('hindi', `tale-${t.slug}.mp3`) ? 'Grandmother' : 'Pending' }))
+];
+const done = k => rows.filter(r => r[k] === 'Grandmother').length;
+const cell = v => `<td class="${v === 'Grandmother' ? 'ok' : 'wait'}">${v}</td>`;
+const note = has('status.json') ? JSON.parse(fs.readFileSync(path.join(ROOT, 'content/audio/status.json'), 'utf8')).note : 'The narration job has not reported yet.';
+page('/secretspace/', { title: 'Secret space', desc: 'Private status.', noindex: true, body: `<section class="wrap block secret"><h1>Secret space</h1><p>Grandmother voice: ${done('en')} of ${rows.length} stories in English, ${done('hi')} of ${rows.length} in Hindi. Tales waiting for audio: ${allTales.length - tales.length}.</p><p class="muted">${esc(note)}</p><table><tr><th>Story</th><th>English</th><th>Hindi</th></tr>${rows.map(r => `<tr><td>${esc(r.name)}</td>${cell(r.en)}${cell(r.hi)}</tr>`).join('')}</table><h2 class="sec">Storage</h2><p>Project files: ${mb('.')} (audio ${mb('content/audio')}, pictures ${mb('content/images')}).</p><p id="gh">Checking GitHub…</p><p id="run"></p></section>
+<script>
+const api = 'https://api.github.com/repos/' + ${JSON.stringify(cfg.repo)}, put = (id, t) => document.getElementById(id).textContent = t;
+fetch(api).then(r => r.json()).then(d => { const g = d.size / 1048576; put('gh', d.size >= 0 ? 'GitHub repository with history: ' + g.toFixed(2) + ' GB used, ' + (10 - g).toFixed(2) + ' GB left of the 10 GB recommended maximum.' : 'GitHub size unavailable (private repository or rate limit).'); }).catch(() => put('gh', 'Could not reach GitHub.'));
+fetch(api + '/actions/workflows/voice.yml/runs?per_page=1').then(r => r.json()).then(d => { const x = d.workflow_runs && d.workflow_runs[0]; if (x) put('run', 'Last narration run: ' + new Date(x.created_at).toLocaleString() + ' (' + (x.conclusion || x.status) + ').'); }).catch(() => {});
+</script>` });
 entities.forEach(entityPage);
 
 // ============ CLASSIFICATIONS ============

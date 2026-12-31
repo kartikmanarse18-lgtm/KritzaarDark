@@ -2,7 +2,7 @@ name: Natural narration
 on:
   workflow_dispatch: {}
   schedule:
-    - cron: '23 2 * * *'
+    - cron: '40 8 * * *'
   push:
     branches: [main]
     paths: ['content/stories/**', 'content/tales/**', 'scripts/voice.mjs', 'scripts/granny.mjs', '.github/workflows/voice.yml']
