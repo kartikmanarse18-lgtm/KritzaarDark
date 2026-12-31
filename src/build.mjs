@@ -84,21 +84,37 @@ function artSvg(e) {
   const h = [...e.slug].reduce((a, c) => a + c.charCodeAt(0), 0), x = 160 + h % 41;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450"><defs><radialGradient id="g" cx="${30 + h % 40}%" cy="28%" r="80%"><stop offset="0" stop-color="${h % 2 ? '#6a0f1c' : '#163f5e'}"/><stop offset="1" stop-color="#050306"/></radialGradient><filter id="b"><feGaussianBlur stdDeviation="14"/></filter></defs><rect width="360" height="450" fill="url(#g)"/><circle cx="${x}" cy="150" r="96" fill="#e8d9c8" opacity=".16" filter="url(#b)"/><path d="M${x} 110c-42 0-58 40-58 78 0 22 6 34-4 54-20 42-44 120-52 208h228c-8-88-32-166-52-208-10-20-4-32-4-54 0-38-16-78-58-78z" fill="#040205"/><circle cx="${x - 13}" cy="172" r="3.5" fill="#ff2a2a"/><circle cx="${x + 13}" cy="172" r="3.5" fill="#ff2a2a"/><ellipse cx="180" cy="430" rx="230" ry="46" fill="#9fb6d0" opacity=".16" filter="url(#b)"/></svg>`;
 }
+// Illustrations between the parts of a story: more photos when there are any, drawn scenes otherwise.
+const SCENES = [
+  '<circle cx="540" cy="70" r="38" fill="#e8d9c8" opacity=".8"/><path d="M0 220 120 180 240 210 330 150h40l100 65 130-40 100 35v90H410l-55-145h-10L290 300H0z" fill="#040205"/><path d="M342 170c0-24 16-24 16 0l7 42h-30z" fill="#000"/>',
+  '<rect x="250" y="40" width="200" height="220" fill="#9fb6d0" opacity=".22"/><path d="M250 150h200M350 40v220M250 40h200v220H250z" stroke="#040205" stroke-width="12" fill="none"/><g stroke="#e8d9c8" stroke-width="7" stroke-linecap="round" opacity=".6"><path d="M382 205l-10-25M393 196l-3-32M405 196l4-32M415 205l12-22"/><ellipse cx="398" cy="215" rx="13" ry="16" fill="#e8d9c8"/></g>',
+  '<ellipse cx="350" cy="190" rx="120" ry="34" fill="#040205" stroke="#6a3038" stroke-width="10"/><path d="M235 195v105h230V195c-30 45-200 45-230 0z" fill="#12070b"/><circle cx="332" cy="186" r="4" fill="#ff2a2a"/><circle cx="368" cy="186" r="4" fill="#ff2a2a"/>'
+];
+function scene(e, k) {
+  const p = (gallery[e.slug] || [])[k];
+  return p ? `<figure class="scene"><img src="${p.src}" alt="${esc(p.alt || p.caption || e.name)}" loading="lazy"><figcaption>${esc([p.author, p.license].filter(Boolean).join(' · '))}</figcaption></figure>`
+    : `<figure class="scene" aria-hidden="true"><svg viewBox="0 0 700 300">${SCENES[(k - 1) % SCENES.length]}</svg></figure>`;
+}
+function hindiBlock(id) {
+  const file = path.join(ROOT, 'content/hindi', `${id}.json`);
+  if (!fs.existsSync(file)) return '';
+  const h = JSON.parse(fs.readFileSync(file, 'utf8')), audio = fs.existsSync(path.join(ROOT, 'content/audio/hindi', `${id}.mp3`));
+  return `<section class="hindi" lang="hi"><h2>दादी की ज़ुबानी</h2>${audio ? `<audio controls preload="none" src="${u(`/audio/hindi/${id}.mp3`)}"></audio>` : ''}<details><summary>हिन्दी में पढ़िए</summary><h3>${esc(h.title)}</h3><p>${esc(h.hook)}</p>${h.paragraphs.map(x => `<p class="t">${esc(x)}</p>`).join('')}</details></section>`;
+}
 function taleHtml(e, gal) {
   const s = e.story;
   if (!s) return '';
   const at = THREAD.findIndex(t => t[0] === e.slug);
   const next = at >= 0 ? findEntity(THREAD[(at + 1) % THREAD.length][0]) : null;
   const photo = picture(e);
-  let last = null;
-  const paras = s.paragraphs.map(([text, part]) => {
-    const beat = last !== null && part !== last ? '<p class="beat" aria-hidden="true">✦</p>' : '';
-    last = part;
+  let shot = 0;
+  const paras = s.paragraphs.map(([text, part], i) => {
+    const beat = i && i % 6 === 0 ? scene(e, ++shot) : '';
     return `${beat}<p class="t p${part}">${esc(text)}</p>`;
   }).join('');
-  return `<article class="tale"><header class="tale-open">${photo ? `<figure><img src="${photo.src}" alt="${esc(photo.alt || photo.caption || e.name)}"><figcaption>${esc([photo.author, photo.license].filter(Boolean).join(' · '))}</figcaption></figure>` : ''}<p class="kicker">${esc(e.name)} · ${esc(e.traditions.join(' / '))}</p><h1>${esc(s.title)}</h1><p class="hook">${esc(s.hook)}</p><p class="muted">${esc(s.subtitle)}</p><p><a class="btn" href="${u(`/entity/${e.slug}/listen/`)}">▶ Listen instead</a></p></header>
+  return `<article class="tale"><header class="tale-open">${photo ? `<figure><img src="${photo.src}" alt="${esc(photo.alt || photo.caption || e.name)}"><figcaption>${esc([photo.author, photo.license].filter(Boolean).join(' · '))}</figcaption></figure>` : ''}<p class="kicker">${esc(e.name)} · ${esc(e.traditions.join(' / '))}</p><h1>${esc(s.title)}</h1><p class="hook">${esc(s.hook)}</p><p class="muted">${esc(s.subtitle)}</p><p><a class="btn" href="${u(`/entity/${e.slug}/listen/`)}">▶ Listen instead</a></p>${e.audio?.episodes?.[1]?.granny ? `<p class="muted">Or hear the old woman tell it</p><audio controls preload="none" src="${u(`/audio/${e.slug}/ep1.mp3`)}"></audio>` : ''}</header>
 ${e.sensitivity?.level === 'living-tradition' ? `<div class="sens"><b>Living tradition.</b> ${esc(e.sensitivity.note)}</div>` : ''}<p class="small muted">${esc(s.intro_note)}</p>${paras}
-<section class="rules"><h2>The rules</h2><ol>${s.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
+${hindiBlock(e.slug)}<section class="rules"><h2>The rules</h2><ol>${s.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
 ${next ? `<aside class="next" data-seen="${e.slug}"><p>${esc(THREAD[at][1])}</p><a class="btn primary big" href="${u(`/entity/${next.slug}/`)}">Next story: ${esc(next.name)}</a></aside>` : ''}</article>`;
 }
 const tales = loadTales(ROOT);
@@ -129,6 +145,7 @@ const gallery = loadGallery({ ROOT, DIST, u, credits });
 fs.mkdirSync(path.join(DIST, 'assets/art'), { recursive: true });
 for (const e of entities.filter(e => !gallery[e.slug]?.[0])) fs.writeFileSync(path.join(DIST, 'assets/art', `${e.slug}.svg`), artSvg(e));
 const picture = e => gallery[e.slug]?.[0] || { src: u(`/assets/art/${e.slug}.svg`), alt: `Artwork for ${e.name}`, author: 'Artwork, not a photograph' };
+if (fs.existsSync(path.join(ROOT, 'content/audio/hindi'))) fs.cpSync(path.join(ROOT, 'content/audio/hindi'), path.join(DIST, 'audio/hindi'), { recursive: true });
 // Pictures for the "Now watching" panel (theme.js).
 fs.mkdirSync(path.join(DIST, 'data'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'data/watch.json'), JSON.stringify(entities.map(e => { const g = picture(e); return { name: e.name, url: u(`/entity/${e.slug}/`), img: g.src, credit: [g.author, g.license].filter(Boolean).join(' · ') }; })));
@@ -264,7 +281,7 @@ ${galHtml}${sectionsHtml}${bib}${leadsHtml}</div></div>${e.story ? '</details>' 
 for (const t of tales) {
   const mp3 = path.join(ROOT, 'content/audio/tales', `${t.slug}.mp3`), has = fs.existsSync(mp3);
   if (has) { fs.mkdirSync(path.join(DIST, 'audio/tales'), { recursive: true }); fs.copyFileSync(mp3, path.join(DIST, 'audio/tales', `${t.slug}.mp3`)); }
-  page(`/tales/${t.slug}/`, { title: t.title, desc: t.hook || t.title, cls: 'tale-page', body: `<article class="tale"><header class="tale-open"><h1>${esc(t.title)}</h1><p class="hook">${esc(t.hook)}</p>${has ? `<audio controls preload="none" src="${u(`/audio/tales/${t.slug}.mp3`)}"></audio>` : ''}</header>${t.paras.map(x => `<p class="t">${esc(x)}</p>`).join('')}</article>` });
+  page(`/tales/${t.slug}/`, { title: t.title, desc: t.hook || t.title, cls: 'tale-page', body: `<article class="tale"><header class="tale-open"><h1>${esc(t.title)}</h1><p class="hook">${esc(t.hook)}</p>${has ? `<audio controls preload="none" src="${u(`/audio/tales/${t.slug}.mp3`)}"></audio>` : ''}</header>${t.paras.map(x => `<p class="t">${esc(x)}</p>`).join('')}${hindiBlock(`tale-${t.slug}`)}</article>` });
 }
 entities.forEach(entityPage);
 

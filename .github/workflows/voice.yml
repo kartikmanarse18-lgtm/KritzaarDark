@@ -5,7 +5,7 @@ on:
     - cron: '23 2 * * *'
   push:
     branches: [main]
-    paths: ['content/stories/**', 'content/tales/**', 'scripts/voice.mjs', '.github/workflows/voice.yml']
+    paths: ['content/stories/**', 'content/tales/**', 'scripts/voice.mjs', 'scripts/granny.mjs', '.github/workflows/voice.yml']
 permissions:
   contents: write
 concurrency:
@@ -21,14 +21,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: |
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           npm ci --no-audit --no-fund
           npm install --no-save --no-audit --no-fund kokoro-js@1.2.1
+          node scripts/granny.mjs
           node scripts/voice.mjs
       - name: Save the new audio
+        if: always()
         run: |
           git config user.name "kritzaar-bot"
           git config user.email "bot@users.noreply.github.com"
-          [ -d content/audio ] && git add content/audio
+          for d in content/audio content/hindi; do [ -d "$d" ] && git add "$d" || true; done
           git diff --cached --quiet || (git commit -m "Add narration" && git pull --rebase && git push)

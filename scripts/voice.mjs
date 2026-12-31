@@ -46,7 +46,7 @@ for (const t of loadTales(ROOT)) {
   const beats = [t.title, t.hook, ...t.paras].filter(Boolean).map(say => ({ say, d: 2 }));
   const mp3 = path.join(AUDIO, 'tales', `${t.slug}.mp3`), mark = `${mp3}.sha`, hash = hashOf(beats);
   if (fs.existsSync(mark) && fs.readFileSync(mark, 'utf8') === hash) continue;
-  if (outOfTime()) break;
+  if (fs.existsSync(`${mp3}.granny`) || outOfTime()) continue;
   await record(beats, mp3);
   fs.writeFileSync(mark, hash);
   console.log(`voiced tale ${t.slug}`);
@@ -62,6 +62,7 @@ for (const { e, ep } of jobs) {
   const cfg = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { narrator: 'Synthetic voice (Kokoro)', episodes: {} };
   const name = `ep${ep.n}.mp3`, mp3 = path.join(AUDIO, e.slug, name), hash = hashOf(ep.beats), old = cfg.episodes[ep.n];
   if (old && fs.existsSync(mp3) && (!old.hash || old.hash === hash)) continue; // a human recording (no hash) is never replaced
+  if (old?.granny) continue;
   if (outOfTime()) break;
   cfg.episodes[ep.n] = { file: name, hash, beats: await record(ep.beats, mp3) };
   fs.writeFileSync(file, JSON.stringify(cfg, null, 1) + '\n');
