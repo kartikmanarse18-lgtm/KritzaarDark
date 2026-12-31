@@ -22,6 +22,18 @@
     tools.append(b);
   }
 
+  // open the case file when a link points inside it
+  const openTarget = () => {
+    const t = location.hash.length > 1 && d.getElementById(location.hash.slice(1)), box = t && t.closest('details.casefile');
+    if (box && !box.open) { box.open = true; t.scrollIntoView(); }
+  };
+  addEventListener('hashchange', openTarget);
+  openTarget();
+  // remember which stories were read to the end
+  const end = d.querySelector('[data-seen]');
+  if (end) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { try { localStorage.setItem('kz:seen:' + end.dataset.seen, '1'); } catch {} o.disconnect(); } }).observe(end);
+  d.querySelectorAll('.thread a[data-slug]').forEach(a => { try { if (localStorage.getItem('kz:seen:' + a.dataset.slug)) a.classList.add('seen'); } catch {} });
+
   fetch(base + '/data/watch.json').then(r => r.ok ? r.json() : []).then(list => {
     if (!list.length) return;
     root.classList.add('kz-rail');

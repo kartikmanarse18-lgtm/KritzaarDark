@@ -66,6 +66,40 @@ const recent = [...entities].sort((a, b) => (b.added || '').localeCompare(a.adde
 const pendingPassages = e => e.passages.filter(p => !p.original).length;
 
 // ============ entity card ============
+// Reading order of the stories, each with the line that hands the reader to the next one.
+const THREAD = [
+  ['banshee', 'You heard her before you saw anything. The next one weeps too.'],
+  ['la-llorona', 'La Llorona cries for her children. The next woman never got to hold hers.'],
+  ['pontianak', 'Stay in Southeast Asia, after dark. The next one leaves her body behind.'],
+  ['krasue', 'One spirit leaves its body. The next goes looking for one.'],
+  ['dybbuk', 'A dybbuk is driven out by ritual. The next was invited in, as protection.'],
+  ['pazuzu', 'Pazuzu rides the wind. Something else walks in winter, and it is always hungry.'],
+  ['wendigo', 'The wendigo takes and takes. The next one only asks a question.'],
+  ['aka-manto', 'He asks you to choose. The first voice gives you no choice at all.']
+];
+const findEntity = slug => entities.find(x => x.slug === slug);
+function taleHtml(e, gal) {
+  const s = e.story;
+  if (!s) return '';
+  const at = THREAD.findIndex(t => t[0] === e.slug);
+  const next = at >= 0 ? findEntity(THREAD[(at + 1) % THREAD.length][0]) : null;
+  const photo = gal[0];
+  let last = null;
+  const paras = s.paragraphs.map(([text, part]) => {
+    const beat = last !== null && part !== last ? '<p class="beat" aria-hidden="true">✦</p>' : '';
+    last = part;
+    return `${beat}<p class="t p${part}">${esc(text)}</p>`;
+  }).join('');
+  return `<article class="tale"><header class="tale-open">${photo ? `<figure><img src="${photo.src}" alt="${esc(photo.alt || photo.caption || e.name)}"><figcaption>${esc([photo.author, photo.license].filter(Boolean).join(' · '))}</figcaption></figure>` : ''}<p class="kicker">${esc(e.name)} · ${esc(e.traditions.join(' / '))}</p><h1>${esc(s.title)}</h1><p class="hook">${esc(s.hook)}</p><p class="muted">${esc(s.subtitle)}</p><p><a class="btn" href="${u(`/entity/${e.slug}/listen/`)}">▶ Listen instead</a></p></header>
+${e.sensitivity?.level === 'living-tradition' ? `<div class="sens"><b>Living tradition.</b> ${esc(e.sensitivity.note)}</div>` : ''}<p class="small muted">${esc(s.intro_note)}</p>${paras}
+<section class="rules"><h2>The rules</h2><ol>${s.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
+${next ? `<aside class="next" data-seen="${e.slug}"><p>${esc(THREAD[at][1])}</p><a class="btn primary big" href="${u(`/entity/${next.slug}/`)}">Next story: ${esc(next.name)}</a></aside>` : ''}</article>`;
+}
+function threadHtml() {
+  const stops = THREAD.filter(t => findEntity(t[0]));
+  return `<section class="wrap block thread"><h2 class="sec">One night, ${stops.length} stories</h2><p class="muted">Begin anywhere. Each story leads you to the next.</p><ol>${stops.map(([slug, bridge]) => { const e = findEntity(slug); return `<li><a data-slug="${slug}" href="${u(`/entity/${slug}/`)}"><b>${esc(e.story?.title || e.name)}</b><span>${esc(e.name)}</span></a><p>${esc(bridge)}</p></li>`; }).join('')}</ol></section>`;
+}
+
 function entityCard(e) {
   const aka = e.names.filter(n => n.kind !== 'primary' && n.script !== 'Jawi' && !/^native/.test(n.kind)).slice(0, 3).map(n => n.name).join(' · ');
   const countries = e.regions.map(r => r.iso).join(' ');
@@ -100,6 +134,7 @@ const tellings = listenPages({ gallery, credits, classBy, entities, entityBySlug
 <p class="cta"><a class="btn primary big" href="${u(`/entity/${tonight.slug}/listen/`)}" id="tonight-btn">▶ Begin tonight’s telling</a> ${A('/listen/', 'All tellings', 'class="btn"')}</p>
 <p class="small muted">Headphones recommended · contains disturbing themes · narrated horror, then the evidence behind it</p><p id="continue-slot"></p>
 <p class="taglines" id="taglines" data-lines='${esc(JSON.stringify(cfg.taglines))}'>${esc(cfg.taglines[0])}</p></div></section>
+${threadHtml()}
 <section class="wrap block tonight"><p class="kicker">Tonight’s telling · ${esc(tonight.name)}</p><div class="tonight-in"><div class="tn-art">${sceneSvg(tonight.id, tonightScene)}</div><div><h2>${esc(tonight.story.title)}</h2><p class="thook big">${esc(tonight.story.hook)}</p><ol class="mini-rules">${tonight.story.rules.slice(0, 3).map(r => `<li>${esc(r)}</li>`).join('')}</ol><p>${A(`/entity/${tonight.slug}/listen/`, '▶ Listen — ' + tonight.eps[0].minutes + ' min', 'class="btn primary"')} ${A(`/entity/${tonight.slug}/`, 'Open the file', 'class="btn"')}</p></div></div></section>
 <section class="wrap block"><div class="sec-head"><h2 class="sec">The listening room</h2>${A('/listen/', 'All tellings →', 'class="more"')}</div><div class="tgrid">${tellings.map(e => tellingCard(e, { u })).join('')}</div></section>
 <section class="wrap block three"><div><h3>1 · Listen</h3><p>Every entity begins as a story written to be heard. No page of text. Press play.</p></div><div><h3>2 · Witness the evidence</h3><p>Seven more episodes bring the documents, witnesses and variations in as you listen.</p></div><div><h3>3 · Discover the truth</h3><p>Each telling ends by separating what is documented, what is folklore, and what the archive invented.</p></div></section>
@@ -202,15 +237,14 @@ function entityPage(e) {
   page(`/entity/${e.slug}/`, {
     title: `${e.name} — Dossier ${e.id}`, desc: e.summary, cls: 'entity',
     extraHead: `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
-    body: `<section class="dossier-head"><div class="glow"></div><div class="wrap dh-grid">
+    body: `${taleHtml(e, gal)}${e.story ? '<details class="casefile"><summary>Was any of it real? Open the case file</summary>' : ''}<section class="dossier-head"><div class="glow"></div><div class="wrap dh-grid">
 <div class="portrait">${gal[0] ? `<a href="#gallery"><img class="portrait-photo" src="${gal[0].src}" alt="${esc(gal[0].alt || gal[0].caption || e.name)}" decoding="async"></a>` : sigil(e.id, { label: e.name, glyph: nameInitial(e.name), size: 'hero' })}<p class="stamp">CLASSIFIED FILE · ${e.id}</p></div>
-<div><p class="mono id">ENTITY ID: ${e.id} • ${esc(e.traditions.join(' / ').toUpperCase())}</p><h1>${esc(e.name.toUpperCase())}</h1><blockquote class="tagline">${esc(e.tagline)}</blockquote><p class="lead">${esc(e.summary)}</p>
+<div><p class="mono id">ENTITY ID: ${e.id} • ${esc(e.traditions.join(' / ').toUpperCase())}</p><h${e.story ? 2 : 1}>${esc(e.name.toUpperCase())}</h${e.story ? 2 : 1}><blockquote class="tagline">${esc(e.tagline)}</blockquote><p class="lead">${esc(e.summary)}</p>
 <p>${verifBadge(e.verification)} <span class="small muted">${esc(e.verification.note)}</span></p>${sens}
 <table class="idtable"><tbody>${idTable}</tbody></table></div></div></section>
-${e.story ? `<section class="wrap listen-banner"><div><p class="kicker">Listen first</p><h2>${esc(e.story.title)}</h2><p class="thook">${esc(e.story.hook)}</p></div><div><a class="btn primary big" href="${u(`/entity/${e.slug}/listen/`)}">▶ Listen to the telling</a><p class="small muted">8 narrated episodes · everything below is the evidence behind them.</p></div></section>` : ''}
 <div class="wrap dossier"><aside class="toc" aria-label="Dossier contents"><p class="mono small">DOSSIER CONTENTS</p><ul>${tocGroups}</ul>${gal.length ? `<p class="small"><a href="#gallery">Images (${gal.length})</a></p>` : ''}<p class="small"><a href="#leads">Open research leads</a></p></aside>
 <div class="dbody"><div class="tagbar" role="group" aria-label="Filter claims by tag"><span class="small muted">Show only:</span>${legend}<button class="tagf clear" id="tag-clear" hidden>Clear</button></div>
-${galHtml}${sectionsHtml}${bib}${leadsHtml}</div></div>`
+${galHtml}${sectionsHtml}${bib}${leadsHtml}</div></div>${e.story ? '</details>' : ''}`
   });
 }
 entities.forEach(entityPage);

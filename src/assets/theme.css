@@ -32,3 +32,26 @@ h1{font-family:'Grenze Gotisch',var(--f-head);font-weight:700;letter-spacing:.01
 .calm .kz-ring span{animation:none}.calm .kz-dread,.calm .kz-whisper{display:none}
 @media(prefers-reduced-motion:reduce){.kz-ring span{animation:none}.kz-dread,.kz-whisper{display:none}}
 @media(min-width:1261px) and (max-width:1380px){.kz-on .nav a{letter-spacing:.03em;padding:6px 4px}.kz-on .brand{letter-spacing:.06em}}
+/* story first, evidence second */
+.tale{max-width:700px;margin:0 auto;padding:0 20px 40px}
+.tale-open{min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.tale-open figure{margin:0}.tale-open img{display:block;width:min(300px,66vw);aspect-ratio:4/5;object-fit:cover;border-radius:150px 150px 14px 14px;border:1px solid #c8823a;box-shadow:0 0 60px #d3172c66}
+.tale-open figcaption{font-size:11px;color:var(--muted);margin-top:6px}
+.tale h1{font-size:clamp(44px,9vw,84px);line-height:1.05;margin:0}
+.tale .hook{font:italic clamp(22px,4vw,32px)/1.4 var(--f-serif);color:#f0b8bd;margin:0}
+.tale .t{font:21px/1.85 var(--f-serif);margin:0 0 1.3em}.tale .p4,.tale .p5{color:#ffd9d3}
+.tale .beat{text-align:center;color:#d3172c;margin:2.4em 0}
+.tale .rules{margin:56px 0;padding:24px 26px;border:1px solid #8a0716;border-radius:14px;background:linear-gradient(160deg,#2a0710,#0d070b 60%,#07111d)}.tale .rules li{font:18px/1.7 var(--f-serif);margin:8px 0 8px 18px}
+.tale .next{text-align:center;padding:40px 0;border-top:1px solid #421823}.tale .next p{font:italic 24px/1.5 var(--f-serif);color:#f0b8bd;margin-bottom:20px}
+.casefile{border-top:1px solid #421823}.casefile>summary{cursor:pointer;text-align:center;padding:30px 20px;font:700 25px 'Grenze Gotisch',serif;background:linear-gradient(90deg,transparent,#2a0912,transparent)}
+.casefile .dh-grid h2{font-size:2.4rem}
+.thread ol{list-style:none;margin:24px 0 0;padding:0;max-width:760px}
+.thread li{position:relative;padding-left:30px;border-left:1px solid #8a0716}.thread li::before{content:'';position:absolute;left:-7px;top:22px;width:9px;height:9px;border-radius:50%;background:#050306;border:2px solid #d3172c}
+.thread li:has(a.seen)::before{background:#d3172c}
+.thread li a{display:flex;flex-direction:column;padding:14px 18px;border:1px solid #421823;border-radius:12px;text-decoration:none;background:linear-gradient(135deg,#240a12,#0d080d 60%,#07101b)}.thread li a:hover{border-color:#d3172c;box-shadow:0 0 26px #d3172c44}
+.thread li b{font:700 26px 'Grenze Gotisch',serif;color:var(--bone)}.thread li span{font-size:14px;color:var(--muted)}.thread li p{margin:0;padding:14px 4px 18px;font:italic 17px/1.5 var(--f-serif);color:#d9a0a6}
+.thread a.seen::after{content:'✓ Read';font-size:12px;color:#8fd0e8}
+@supports (animation-timeline:view()){.tale .t,.thread li{animation:kz-in both;animation-timeline:view();animation-range:entry 0% entry 90%}}
+@keyframes kz-in{from{opacity:.12;translate:0 24px}}
+.calm .tale .t,.calm .thread li{animation:none}
+@media(prefers-reduced-motion:reduce){.tale .t,.thread li{animation:none}}
