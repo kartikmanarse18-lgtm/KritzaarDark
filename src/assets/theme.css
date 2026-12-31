@@ -55,3 +55,4 @@ h1{font-family:'Grenze Gotisch',var(--f-head);font-weight:700;letter-spacing:.01
 @keyframes kz-in{from{opacity:.12;translate:0 24px}}
 .calm .tale .t,.calm .thread li{animation:none}
 @media(prefers-reduced-motion:reduce){.tale .t,.thread li{animation:none}}
+.newtales{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px;max-width:760px}.newtales a{display:flex;flex-direction:column;padding:14px 18px;border:1px solid #421823;border-radius:12px;background:linear-gradient(135deg,#240a12,#07101b);text-decoration:none}.newtales b{font:700 26px 'Grenze Gotisch',serif;color:var(--bone)}.tale audio{width:100%;max-width:460px}

@@ -1,4 +1,5 @@
 // Static site generator for The Forbidden Archive. No runtime dependencies; map/fonts are build-time only.
+import { loadTales } from './lib/tales.mjs';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
@@ -95,6 +96,10 @@ ${e.sensitivity?.level === 'living-tradition' ? `<div class="sens"><b>Living tra
 <section class="rules"><h2>The rules</h2><ol>${s.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
 ${next ? `<aside class="next" data-seen="${e.slug}"><p>${esc(THREAD[at][1])}</p><a class="btn primary big" href="${u(`/entity/${next.slug}/`)}">Next story: ${esc(next.name)}</a></aside>` : ''}</article>`;
 }
+const tales = loadTales(ROOT);
+function talesHtml() {
+  return tales.length ? `<section class="wrap block"><h2 class="sec">New tales</h2><ul class="newtales">${tales.map(t => `<li><a href="${u(`/tales/${t.slug}/`)}"><b>${esc(t.title)}</b><span>${esc(t.hook)}</span></a></li>`).join('')}</ul></section>` : '';
+}
 function threadHtml() {
   const stops = THREAD.filter(t => findEntity(t[0]));
   return `<section class="wrap block thread"><h2 class="sec">One night, ${stops.length} stories</h2><p class="muted">Begin anywhere. Each story leads you to the next.</p><ol>${stops.map(([slug, bridge]) => { const e = findEntity(slug); return `<li><a data-slug="${slug}" href="${u(`/entity/${slug}/`)}"><b>${esc(e.story?.title || e.name)}</b><span>${esc(e.name)}</span></a><p>${esc(bridge)}</p></li>`; }).join('')}</ol></section>`;
@@ -134,7 +139,7 @@ const tellings = listenPages({ gallery, credits, classBy, entities, entityBySlug
 <p class="cta"><a class="btn primary big" href="${u(`/entity/${tonight.slug}/listen/`)}" id="tonight-btn">▶ Begin tonight’s telling</a> ${A('/listen/', 'All tellings', 'class="btn"')}</p>
 <p class="small muted">Headphones recommended · contains disturbing themes · narrated horror, then the evidence behind it</p><p id="continue-slot"></p>
 <p class="taglines" id="taglines" data-lines='${esc(JSON.stringify(cfg.taglines))}'>${esc(cfg.taglines[0])}</p></div></section>
-${threadHtml()}
+${talesHtml()}${threadHtml()}
 <section class="wrap block tonight"><p class="kicker">Tonight’s telling · ${esc(tonight.name)}</p><div class="tonight-in"><div class="tn-art">${sceneSvg(tonight.id, tonightScene)}</div><div><h2>${esc(tonight.story.title)}</h2><p class="thook big">${esc(tonight.story.hook)}</p><ol class="mini-rules">${tonight.story.rules.slice(0, 3).map(r => `<li>${esc(r)}</li>`).join('')}</ol><p>${A(`/entity/${tonight.slug}/listen/`, '▶ Listen — ' + tonight.eps[0].minutes + ' min', 'class="btn primary"')} ${A(`/entity/${tonight.slug}/`, 'Open the file', 'class="btn"')}</p></div></div></section>
 <section class="wrap block"><div class="sec-head"><h2 class="sec">The listening room</h2>${A('/listen/', 'All tellings →', 'class="more"')}</div><div class="tgrid">${tellings.map(e => tellingCard(e, { u })).join('')}</div></section>
 <section class="wrap block three"><div><h3>1 · Listen</h3><p>Every entity begins as a story written to be heard. No page of text. Press play.</p></div><div><h3>2 · Witness the evidence</h3><p>Seven more episodes bring the documents, witnesses and variations in as you listen.</p></div><div><h3>3 · Discover the truth</h3><p>Each telling ends by separating what is documented, what is folklore, and what the archive invented.</p></div></section>
@@ -246,6 +251,11 @@ function entityPage(e) {
 <div class="dbody"><div class="tagbar" role="group" aria-label="Filter claims by tag"><span class="small muted">Show only:</span>${legend}<button class="tagf clear" id="tag-clear" hidden>Clear</button></div>
 ${galHtml}${sectionsHtml}${bib}${leadsHtml}</div></div>${e.story ? '</details>' : ''}`
   });
+}
+for (const t of tales) {
+  const mp3 = path.join(ROOT, 'content/audio/tales', `${t.slug}.mp3`), has = fs.existsSync(mp3);
+  if (has) { fs.mkdirSync(path.join(DIST, 'audio/tales'), { recursive: true }); fs.copyFileSync(mp3, path.join(DIST, 'audio/tales', `${t.slug}.mp3`)); }
+  page(`/tales/${t.slug}/`, { title: t.title, desc: t.hook || t.title, cls: 'tale-page', body: `<article class="tale"><header class="tale-open"><h1>${esc(t.title)}</h1><p class="hook">${esc(t.hook)}</p>${has ? `<audio controls preload="none" src="${u(`/audio/tales/${t.slug}.mp3`)}"></audio>` : ''}</header>${t.paras.map(x => `<p class="t">${esc(x)}</p>`).join('')}</article>` });
 }
 entities.forEach(entityPage);
 
