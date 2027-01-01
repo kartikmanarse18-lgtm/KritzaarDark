@@ -22,18 +22,45 @@
     tools.append(b);
   }
 
-  // one episode, two languages: the buttons switch both the words and the voice
+  // one episode, two languages: play, stop, speed, and words and pictures that follow the voice
   d.querySelectorAll('.lang-bar').forEach(bar => {
-    const audio = bar.querySelector('audio');
+    const audio = bar.querySelector('audio'), art = bar.closest('article'), speeds = [1, 1.25, 1.5, 0.75];
+    audio.removeAttribute('controls');
+    bar.insertAdjacentHTML('beforeend', '<button type="button" data-a="play">▶ Play</button><button type="button" data-a="stop">■ Stop</button><button type="button" data-a="speed">1×</button><input type="range" min="0" max="1" step="0.001" value="0" aria-label="Seek">');
+    const play = bar.querySelector('[data-a=play]'), seek = bar.querySelector('input');
+    let s = 0, marks = [], total = 0, at = null;
+    const collect = () => { total = 0; marks = [...art.querySelectorAll('.kz-ep:not([hidden]) > *')].map(el => ({ el, end: (total += el.tagName === 'P' ? el.textContent.length + 30 : 1) })); at = null; };
+    const follow = () => {
+      const pos = audio.currentTime / audio.duration * total, now = marks.find(m => m.end > pos && m.el.tagName === 'P');
+      if (!now || now === at) return;
+      at = now;
+      marks.forEach(m => { m.el.classList.toggle('read', m.end < now.end); m.el.classList.toggle('now', m === now); });
+      now.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    const rest = () => { art.classList.remove('following'); at = null; };
     const show = l => {
-      bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
-      bar.closest('article').querySelectorAll('.kz-ep').forEach(x => { x.hidden = x.dataset.l !== l; });
+      audio.pause(); rest(); seek.value = 0;
+      bar.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+      art.querySelectorAll('.kz-ep').forEach(x => { x.hidden = x.dataset.l !== l; });
       const src = audio.dataset[l];
-      audio.hidden = !src; bar.querySelector('.none').hidden = !!src;
-      if (!src) audio.pause(); else if (audio.getAttribute('src') !== src) audio.src = src;
+      bar.querySelector('.none').hidden = !!src;
+      bar.querySelectorAll('[data-a], input').forEach(x => { x.hidden = !src; });
+      if (src) { audio.src = src; audio.playbackRate = speeds[s]; } else audio.removeAttribute('src');
       try { localStorage.setItem('kz:lang', l); } catch {}
     };
-    bar.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) show(b.dataset.l); });
+    bar.addEventListener('click', ev => {
+      const b = ev.target.closest('button');
+      if (!b) return;
+      if (b.dataset.l) show(b.dataset.l);
+      else if (b.dataset.a === 'play') { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); }
+      else if (b.dataset.a === 'stop') { audio.pause(); audio.currentTime = 0; seek.value = 0; rest(); }
+      else { s = (s + 1) % speeds.length; audio.playbackRate = audio.defaultPlaybackRate = speeds[s]; b.textContent = speeds[s] + '×'; }
+    });
+    audio.onplay = () => { play.textContent = '❚❚ Pause'; art.classList.add('following'); collect(); };
+    audio.onpause = () => { play.textContent = '▶ Play'; };
+    audio.onended = rest;
+    audio.ontimeupdate = () => { if (!audio.duration) return; seek.value = audio.currentTime / audio.duration; if (art.classList.contains('following')) follow(); };
+    seek.oninput = () => { if (audio.duration) audio.currentTime = seek.value * audio.duration; };
     let saved = 'en';
     try { saved = localStorage.getItem('kz:lang') || 'en'; } catch {}
     show(saved);

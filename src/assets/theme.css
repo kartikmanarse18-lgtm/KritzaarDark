@@ -59,3 +59,12 @@ h1{font-family:'Grenze Gotisch',var(--f-head);font-weight:700;letter-spacing:.01
 .kz-scene{margin:2.6em 0;border:1px solid #421823;border-radius:14px;overflow:hidden;background:linear-gradient(#14304d,#2a0912 60%,#050306)}.kz-scene img{display:block;width:100%;max-height:60vh;object-fit:cover;filter:saturate(.65) brightness(.8)}.kz-scene svg{display:block;width:100%}.kz-scene figcaption{padding:4px 10px;font-size:11px;color:var(--muted)}.tale .hindi{margin:40px 0;padding:22px;border:1px solid #8a0716;border-radius:14px}.hindi summary{cursor:pointer;margin:12px 0}
 .secret table{width:100%;max-width:760px;border-collapse:collapse;margin:20px 0}.secret th,.secret td{padding:8px 10px;border-bottom:1px solid #421823;text-align:left}.secret .ok{color:#8fd0e8}.secret .wait{color:#ff9aa2}
 .lang-bar{position:sticky;top:64px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 24px;padding:10px;border:1px solid #8a0716;border-radius:14px;background:#120509f7}.lang-bar button{min-height:40px;padding:6px 18px;border:1px solid #421823;border-radius:20px;background:transparent;color:var(--bone);cursor:pointer}.lang-bar button.on{background:linear-gradient(135deg,#d3172c,#5a0411);border-color:#ff5a6a}.lang-bar audio{flex:1;min-width:220px}.lang-bar [hidden],.tale .kz-ep[hidden]{display:none}
+
+.lang-bar button[data-a]{min-height:40px;padding:6px 14px}.lang-bar input{flex:1 1 100%;accent-color:#d3172c}
+.following .t{animation:none;opacity:.3;transition:opacity .6s}.following .t.read{opacity:.65}.following .t.now{opacity:1;color:#fff;text-shadow:0 0 18px #d3172c99}
+.following .kz-scene{opacity:.15;transition:opacity 1s}.following .kz-scene.read{opacity:1}
+/* whole pictures, never cropped */
+.tale-open img{width:auto;height:auto;aspect-ratio:auto;max-width:100%;max-height:70vh;border-radius:14px}
+.kz-scene img{width:auto;height:auto;max-width:100%;max-height:75vh;margin:auto;object-fit:contain}
+.portrait img,.card-art img,.feat-art img{object-fit:contain}
+@media(min-width:1280px){.kz-watch .f{height:auto;border-radius:14px}.kz-watch .f img{height:auto;max-height:50vh;object-fit:contain}}

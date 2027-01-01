@@ -62,14 +62,28 @@ async function voiceOf(w, fresh) {
   } catch (e) { console.warn('Voice design failed, using Gacrux:', e.message); return 'Gacrux'; }
 }
 
+// the delivery follows the words, paragraph by paragraph
+const MOODS = [
+  [/!|scream|knock|suddenly|\bran\b|अचानक|चीख|दस्तक|भाग/i, 'startled and urgent, voice rising and quickening, then a sharp stop'],
+  [/whisper|silence|quiet|dark|breath|फुसफुस|चुप|सन्नाटा|अंधेर|साँस/i, 'a hushed trembling whisper, very slow'],
+  [/died|dead|cry|wept|grief|alone|मर|रोने|रोती|अकेल/i, 'soft and sorrowful, voice breaking'],
+  [/["“?]/, 'acting out each character in a clearly different voice, lively, then hushed']
+];
+const moodOf = (s, i, n) => i === 0 ? 'drawing the children close, low and mysterious' : i === n - 1 ? 'a slow chilling whisper with long dramatic pauses' : MOODS.find(m => m[0].test(s))?.[1] || 'warm storytelling that slowly grows uneasy';
+
 async function tell(w, lines, mp3) {
   w.voice ||= await voiceOf(w);
-  const chunks = lines.filter(Boolean).reduce((a, s) => { if (a.length && (a.at(-1) + s).length < 4500) a[a.length - 1] += ` <long pause> ${s}`; else a.push(s); return a; }, []);
+  const chunks = lines.filter(Boolean).reduce((a, text, i, all) => {
+    const part = { text: `${text} <long pause>`, speech_metadata: { style: `${STYLE}; ${moodOf(text, i, all.length)}` } };
+    const last = a.at(-1);
+    if (last && last.size + text.length < 4500) { last.parts.push(part); last.size += text.length; } else a.push({ parts: [part], size: text.length });
+    return a;
+  }, []);
   const pcm = [];
-  for (const text of chunks) {
+  for (const chunk of chunks) {
     for (;;) {
       try {
-        const r = await call(w, `models/${MODELS[w.model]}:generateContent`, { contents: [{ role: 'user', parts: [{ text, speech_metadata: { style: STYLE } }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { voice: w.voice } } } });
+        const r = await call(w, `models/${MODELS[w.model]}:generateContent`, { contents: [{ role: 'user', parts: chunk.parts }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { voice: w.voice } } } });
         const wav = Buffer.from(r.candidates[0].content.parts[0].inlineData.data, 'base64');
         pcm.push(wav.subarray(wav.indexOf('data') + 8));
         break;
@@ -110,7 +124,7 @@ const stubBy = Object.fromEntries(stubs.map(s => [s.slug, s]));
 
 async function entity(w, e) {
   const en = path.join(AUDIO, e.slug, 'episode-en.mp3'), hi = path.join(AUDIO, e.slug, 'episode-hi.mp3');
-  if (fs.existsSync(en) && fs.existsSync(hi)) return tidy(e.slug);
+  if (fs.existsSync(en) && fs.existsSync(hi) && !stale(`${e.slug}/en`) && !stale(`${e.slug}/hi`)) return tidy(e.slug);
   const file = path.join(EPISODES, `${e.slug}.json`);
   if (!fs.existsSync(file)) {
     const source = [e.sensitivity?.note, ...buildEpisodes(e, { sections: e.sections, cases, entityBySlug, stubBy, srcLabel: x => x }).flatMap(p => p.beats.map(b => b.say))].filter(Boolean).join('\n').slice(0, 30000);
@@ -119,8 +133,12 @@ async function entity(w, e) {
     write(file, out);
   }
   const ep = read(file);
-  if (!fs.existsSync(en)) await tell(w, ep.en, en);
-  if (!fs.existsSync(hi)) await tell(w, ep.hi, hi);
+  for (const [lang, mp3] of [['en', en], ['hi', hi]]) {
+    const key = `${e.slug}/${lang}`;
+    if (fs.existsSync(mp3) && !stale(key)) continue;
+    await tell(w, ep[lang], mp3);
+    if (stale(key)) write(REDO, read(REDO).filter(x => x !== key));
+  }
   tidy(e.slug);
   console.log(`episode ready: ${e.slug}`);
 }
@@ -135,6 +153,10 @@ async function tale(w, t) {
   await tell(w, [h.title, h.hook, ...h.paragraphs], hiMp3);
 }
 
+// asked-for re-recordings are listed here until done, so the old audio keeps playing meanwhile
+const REDO = path.join(AUDIO, 'redo.json');
+const stale = key => fs.existsSync(REDO) && read(REDO).includes(key);
+if (process.env.REDO) write(REDO, entities.filter(e => e.story && ['all', e.slug].includes(process.env.REDO)).flatMap(e => [`${e.slug}/en`, `${e.slug}/hi`]));
 const jobs = [...loadTales(ROOT).map(t => w => tale(w, t)), ...entities.filter(e => e.story).map(e => w => entity(w, e))];
 // each finished piece is saved at once, so it reaches the site without waiting for the rest
 function save() {

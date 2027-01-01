@@ -1,6 +1,10 @@
 name: Natural narration
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: 'Re-record: an entity slug, or all (blank = only missing)'
+        required: false
   schedule:
     - cron: '40 2,8,14,20 * * *'
   push:
@@ -21,6 +25,7 @@ jobs:
         with: { node-version: 22 }
       - name: Record only what is missing
         env:
+          REDO: ${{ inputs.redo }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
