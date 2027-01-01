@@ -1,3 +1,9 @@
 {
- "note": "Paused by an error (503)."
+ "note": "4 key(s) found. All episodes are up to date.",
+ "keys": {
+  "GEMINI_API_KEY": "working",
+  "GEMINI_API_KEY_2": "working",
+  "GEMINI_API_KEY_3": "working",
+  "GEMINI_API_KEY_4": "working"
+ }
 }
