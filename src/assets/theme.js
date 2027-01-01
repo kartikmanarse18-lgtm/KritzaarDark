@@ -27,7 +27,7 @@
     const audio = bar.querySelector('audio');
     const show = l => {
       bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
-      bar.closest('article').querySelectorAll('.ep').forEach(x => { x.hidden = x.dataset.l !== l; });
+      bar.closest('article').querySelectorAll('.kz-ep').forEach(x => { x.hidden = x.dataset.l !== l; });
       const src = audio.dataset[l];
       audio.hidden = !src; bar.querySelector('.none').hidden = !!src;
       if (!src) audio.pause(); else if (audio.getAttribute('src') !== src) audio.src = src;

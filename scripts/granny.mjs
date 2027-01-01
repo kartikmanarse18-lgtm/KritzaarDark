@@ -8,35 +8,53 @@ import { loadTales } from '../src/lib/tales.mjs';
 
 const FAKE = process.env.FAKE;
 // extra keys add capacity only when each belongs to a different Google project: limits are per project
-const KEYS = ['', '_2', '_3', '_4'].map(n => process.env[`GEMINI_API_KEY${n}`]).filter(Boolean);
-const MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'], TEXT_MODEL = 'gemini-3.8-flash';
+const KEYS = ['', '_2', '_3', '_4'].map((s, i) => ({ n: i + 1, name: `GEMINI_API_KEY${s}`, key: (process.env[`GEMINI_API_KEY${s}`] || '').trim() })).filter(k => k.key);
+const MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'], TEXT_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-flash-latest'];
 const PERSONA = 'A very old Indian grandmother, about 85, with a thin, cracked, breathy voice and a slight tremor, an expressive and eerie storyteller.';
 const STYLE = 'telling a frightening story to children late at night: hushed, slow, full of dread and feeling, sometimes almost a whisper';
 const AUDIO = path.join(ROOT, 'content/audio'), EPISODES = path.join(ROOT, 'content/episodes'), HINDI = path.join(ROOT, 'content/hindi');
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const write = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, typeof v === 'string' ? v : JSON.stringify(v, null, 1) + '\n'); };
-const report = note => write(path.join(AUDIO, 'status.json'), { note });
+const health = Object.fromEntries(KEYS.map(k => [k.name, 'nothing to do yet']));
+const report = note => write(path.join(AUDIO, 'status.json'), { note: `${KEYS.length} key(s) found. ${note}`, keys: health });
+const sleep = s => new Promise(r => setTimeout(r, process.env.FAST ? 0 : s * 1000));
+const END = Date.now() + (+process.env.MINUTES || 320) * 60000; // GitHub ends a job at 6 hours
 if (!KEYS.length) { report('Waiting for the GEMINI_API_KEY secret.'); process.exit(0); }
 
 const fake = url => url === 'voices' ? { id: 'voice_test' } : { candidates: [{ content: { parts: [url.includes('tts')
   ? { inlineData: { data: Buffer.concat([Buffer.from('data0000'), Buffer.alloc(4800)]).toString('base64') } }
   : { text: '{"title":"T","hook":"h","hi_title":"शीर्षक","en":["One.","Two."],"hi":["एक।"],"paragraphs":["कहानी"]}' }] } }] };
+// busy servers and per-minute limits pass, so wait and retry; a daily limit or a rejected key does not
 async function call(w, url, body) {
   if (FAKE) return fake(url);
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/${url}`, { method: 'POST', headers: { 'x-goog-api-key': w.key, 'content-type': 'application/json' }, body: JSON.stringify(body) });
-  if (!r.ok) throw Object.assign(new Error(`${r.status} ${(await r.text()).slice(0, 300)}`), { status: r.status });
-  return r.json();
+  for (let t = 1; ; t++) {
+    if (Date.now() > END) throw Object.assign(new Error('time for this run is up'), { status: 408 });
+    let status, text;
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/${url}`, { method: 'POST', signal: AbortSignal.timeout(600000), headers: { 'x-goog-api-key': w.key, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      if (r.ok) return await r.json();
+      status = r.status; text = await r.text();
+    } catch (e) { status = 503; text = e.message; }
+    const busy = status >= 500 || (status === 429 && !/PerDay|limit: 0\b/i.test(text));
+    if (busy && t < 5) { await sleep(Math.min(20 * 2 ** (t - 1), 180)); continue; }
+    const why = /"message":\s*"([^"]+)/.exec(text)?.[1] || text;
+    throw Object.assign(new Error(`${status} ${why.slice(0, 200)}`), { status, busy });
+  }
 }
 const ask = async (w, prompt) => {
-  const r = await call(w, `models/${TEXT_MODEL}:generateContent`, { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } });
-  return JSON.parse(r.candidates[0].content.parts.filter(p => p.text && !p.thought).map(p => p.text).join(''));
+  for (let i = 0, failed = 0; ; i++) {
+    try {
+      const r = await call(w, `models/${TEXT_MODELS[i % TEXT_MODELS.length]}:generateContent`, { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } });
+      return JSON.parse(r.candidates[0].content.parts.filter(p => p.text && !p.thought).map(p => p.text).join(''));
+    } catch (e) { if (!e.busy && ++failed >= TEXT_MODELS.length) throw e; } // a busy server never counts as a failure
+  }
 };
 
 // a designed voice belongs to one project, so each key keeps its own grandmother
-async function voiceOf(w) {
+async function voiceOf(w, fresh) {
   const file = path.join(AUDIO, 'granny-voices.json'), first = path.join(AUDIO, 'granny-voice.json');
-  if (w.n === 1 && fs.existsSync(first)) return read(first).id;
-  if (fs.existsSync(file) && read(file)[w.n]) return read(file)[w.n];
+  if (!fresh && fs.existsSync(file) && read(file)[w.n]) return read(file)[w.n];
+  if (!fresh && w.n === 1 && fs.existsSync(first)) return read(first).id;
   try {
     const v = await call(w, 'voices', { store: true, voice: { model: MODELS[0], type: 'prompted', display_name: 'Dadi', gender: 'female', language_code: 'hi-IN', prompted: { input: PERSONA } } });
     write(file, { ...(fs.existsSync(file) ? read(file) : {}), [w.n]: v.id });
@@ -55,14 +73,26 @@ async function tell(w, lines, mp3) {
         const wav = Buffer.from(r.candidates[0].content.parts[0].inlineData.data, 'base64');
         pcm.push(wav.subarray(wav.indexOf('data') + 8));
         break;
-      } catch (e) { if (e.status !== 429 || w.model + 1 >= MODELS.length) throw e; w.model++; }
+      } catch (e) {
+        // a voice designed with an older key is unknown to a new one: design it again once
+        if ([400, 403, 404].includes(e.status) && !w.redone) { w.redone = true; w.voice = await voiceOf(w, true); continue; }
+        if (e.busy) { const other = (w.model + 1) % MODELS.length; if (!w.spent.has(MODELS[other])) w.model = other; continue; }
+        if (e.status === 429) { // today's limit for this model is used up
+          w.spent.add(MODELS[w.model]);
+          const left = MODELS.findIndex(m => !w.spent.has(m));
+          if (left >= 0) { w.model = left; continue; }
+        }
+        throw e;
+      }
     }
-    if (!FAKE) await new Promise(r => setTimeout(r, 31000));
+    if (!FAKE) await sleep(31);
   }
   fs.mkdirSync(path.dirname(mp3), { recursive: true });
   const part = `${mp3}.part.mp3`; // a half-written file must never look finished
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', 'pipe:0', '-af', 'aecho=0.8:0.85:70:0.18', '-b:a', '64k', part], { input: Buffer.concat(pcm) });
-  fs.renameSync(part, mp3);
+  try {
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', 'pipe:0', '-af', 'aecho=0.8:0.85:70:0.18', '-b:a', '64k', part], { input: Buffer.concat(pcm) });
+    fs.renameSync(part, mp3);
+  } finally { fs.rmSync(part, { force: true }); }
 }
 
 // after the new episode has both voices, the older duplicate audio goes (human recordings, which have no hash, stay)
@@ -106,17 +136,30 @@ async function tale(w, t) {
 }
 
 const jobs = [...loadTales(ROOT).map(t => w => tale(w, t)), ...entities.filter(e => e.story).map(e => w => entity(w, e))];
+// each finished piece is saved at once, so it reaches the site without waiting for the rest
+function save() {
+  if (!process.env.GITHUB_ACTIONS) return;
+  const git = (...a) => execFileSync('git', a, { cwd: ROOT, stdio: 'inherit' });
+  try {
+    git('add', '-A', ...['content/audio', 'content/hindi', 'content/episodes'].filter(d => fs.existsSync(path.join(ROOT, d))));
+    git('commit', '-qm', 'Add narration');
+    git('pull', '-q', '--rebase', '--autostash');
+    git('push', '-q');
+  } catch (e) { console.warn('Will save later:', e.message); }
+}
 let trouble = '';
-await Promise.all(KEYS.map(async (key, i) => { // one worker per key, all at the same time
-  const w = { key, n: i + 1, model: 0 };
-  while (jobs.length) {
+await Promise.all(KEYS.map(async k => { // one worker per key, all at the same time
+  const w = { ...k, model: 0, spent: new Set() };
+  while (jobs.length && Date.now() < END) {
     const job = jobs.shift();
-    try { await job(w); }
+    try { await job(w); health[w.name] = 'working'; save(); }
     catch (e) {
-      console.warn(`key ${w.n}: ${e.message}`);
-      trouble = e.status === 429 ? 'Daily limit reached. It continues on the next run.' : `Paused by an error (${e.status || 'see the Actions log'}).`;
+      console.warn(`${w.name}: ${e.message}`);
+      health[w.name] = `stopped: ${e.message.replace(/\d{6,}/g, '…').slice(0, 160)}`;
+      trouble = 'Some work is waiting for the next run.';
       if (e.status) { jobs.unshift(job); return; } // this key stops; the others carry on
     }
   }
 }));
+console.log(health);
 report(trouble || 'All episodes are up to date.');

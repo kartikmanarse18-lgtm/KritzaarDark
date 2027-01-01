@@ -92,8 +92,8 @@ const SCENES = [
 ];
 function scene(e, k) {
   const p = (gallery[e.slug] || [])[k];
-  return p ? `<figure class="scene"><img src="${p.src}" alt="${esc(p.alt || p.caption || e.name)}" loading="lazy"><figcaption>${esc([p.author, p.license].filter(Boolean).join(' · '))}</figcaption></figure>`
-    : `<figure class="scene" aria-hidden="true"><svg viewBox="0 0 700 300">${SCENES[(k - 1) % SCENES.length]}</svg></figure>`;
+  return p ? `<figure class="kz-scene"><img src="${p.src}" alt="${esc(p.alt || p.caption || e.name)}" loading="lazy"><figcaption>${esc([p.author, p.license].filter(Boolean).join(' · '))}</figcaption></figure>`
+    : `<figure class="kz-scene" aria-hidden="true"><svg viewBox="0 0 700 300">${SCENES[(k - 1) % SCENES.length]}</svg></figure>`;
 }
 // One episode per entity: one player, English or Hindi, the words and the voice together.
 function episodeOf(e) {
@@ -113,7 +113,7 @@ function player(en, hi) {
 function words(lang, paras, e) {
   let shot = 0;
   const list = paras.length ? paras : ['हिन्दी कहानी रिकॉर्ड हो रही है।'];
-  return `<div class="ep" data-l="${lang}" lang="${lang}"${lang === 'hi' ? ' hidden' : ''}>${list.map((x, i) => `${e && i && i % 5 === 0 ? scene(e, ++shot) : ''}<p class="t">${esc(x)}</p>`).join('')}</div>`;
+  return `<div class="kz-ep" data-l="${lang}" lang="${lang}"${lang === 'hi' ? ' hidden' : ''}>${list.map((x, i) => `${e && i && i % 5 === 0 ? scene(e, ++shot) : ''}<p class="t">${esc(x)}</p>`).join('')}</div>`;
 }
 function taleHtml(e) {
   const s = e.story;
@@ -121,10 +121,10 @@ function taleHtml(e) {
   const at = THREAD.findIndex(t => t[0] === e.slug);
   const next = at >= 0 ? findEntity(THREAD[(at + 1) % THREAD.length][0]) : null;
   const photo = picture(e), ep = episodeOf(e);
-  return `<article class="tale"><header class="tale-open"><figure><img src="${photo.src}" alt="${esc(photo.alt || photo.caption || e.name)}"><figcaption>${esc([photo.author, photo.license].filter(Boolean).join(' · '))}</figcaption></figure><p class="kicker">${esc(e.name)} · ${esc(e.traditions.join(' / '))}</p><h1>${esc(ep.title || s.title)}</h1><p class="hook">${esc(s.hook)}</p></header>
+  return `<article class="tale"><header class="tale-open"><figure><img src="${photo.src}" alt="${esc(photo.alt || photo.caption || e.name)}"><figcaption>${esc([photo.author, photo.license].filter(Boolean).join(' · '))}</figcaption></figure><p class="kicker">${esc(e.name)} · ${esc(e.traditions.join(' / '))}</p><h1>${esc(ep.title || s.title)}</h1><p class="kz-hook">${esc(s.hook)}</p></header>
 ${player(audioOf(e, 'en'), audioOf(e, 'hi'))}
 ${e.sensitivity?.level === 'living-tradition' ? `<div class="sens"><b>Living tradition.</b> ${esc(e.sensitivity.note)}</div>` : ''}<p class="small muted">A dramatised telling. The people in these stories are invented; the facts and sources are in the case file below.</p>${words('en', ep.en, e)}${words('hi', ep.hi, e)}
-<section class="rules"><h2>The rules</h2><ol>${s.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
+<section class="kz-rules"><h2>The rules</h2><ol>${s.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
 ${next ? `<aside class="next" data-seen="${e.slug}"><p>${esc(THREAD[at][1])}</p><a class="btn primary big" href="${u(`/entity/${next.slug}/`)}">Next story: ${esc(next.name)}</a></aside>` : ''}</article>`;
 }
 
@@ -300,7 +300,7 @@ for (const t of tales) {
     return u(`/audio/${f}`);
   };
   const hf = path.join(ROOT, 'content/hindi', `tale-${t.slug}.json`), h = fs.existsSync(hf) ? JSON.parse(fs.readFileSync(hf, 'utf8')) : null;
-  page(`/tales/${t.slug}/`, { title: t.title, desc: t.hook || t.title, cls: 'tale-page', body: `<article class="tale"><header class="tale-open"><h1>${esc(t.title)}</h1><p class="hook">${esc(t.hook)}</p></header>${player(copy(`tales/${t.slug}.mp3`), copy(`hindi/tale-${t.slug}.mp3`))}${words('en', t.paras)}${words('hi', h ? h.paragraphs : [])}</article>` });
+  page(`/tales/${t.slug}/`, { title: t.title, desc: t.hook || t.title, cls: 'tale-page', body: `<article class="tale"><header class="tale-open"><h1>${esc(t.title)}</h1><p class="kz-hook">${esc(t.hook)}</p></header>${player(copy(`tales/${t.slug}.mp3`), copy(`hindi/tale-${t.slug}.mp3`))}${words('en', t.paras)}${words('hi', h ? h.paragraphs : [])}</article>` });
 }
 // Unlinked status page: voice progress, held tales and storage. Lock it with Cloudflare Access.
 const has = (...p) => fs.existsSync(path.join(ROOT, 'content/audio', ...p));
@@ -312,8 +312,8 @@ const rows = [
 ];
 const done = k => rows.filter(r => r[k] === 'Grandmother').length;
 const cell = v => `<td class="${v === 'Grandmother' ? 'ok' : 'wait'}">${v}</td>`;
-const note = has('status.json') ? JSON.parse(fs.readFileSync(path.join(ROOT, 'content/audio/status.json'), 'utf8')).note : 'The narration job has not reported yet.';
-page('/secretspace/', { title: 'Secret space', desc: 'Private status.', noindex: true, body: `<section class="wrap block secret"><h1>Secret space</h1><p>Grandmother voice: ${done('en')} of ${rows.length} stories in English, ${done('hi')} of ${rows.length} in Hindi. Tales waiting for audio: ${allTales.length - tales.length}.</p><p class="muted">${esc(note)}</p><table><tr><th>Story</th><th>English</th><th>Hindi</th></tr>${rows.map(r => `<tr><td>${esc(r.name)}</td>${cell(r.en)}${cell(r.hi)}</tr>`).join('')}</table><h2 class="sec">Storage</h2><p>Project files: ${mb('.')} (audio ${mb('content/audio')}, pictures ${mb('content/images')}).</p><p id="gh">Checking GitHub…</p><p id="run"></p></section>
+const voiceReport = has('status.json') ? JSON.parse(fs.readFileSync(path.join(ROOT, 'content/audio/status.json'), 'utf8')) : { note: 'The narration job has not reported yet.' };
+page('/secretspace/', { title: 'Secret space', desc: 'Private status.', noindex: true, body: `<section class="wrap block secret"><h1>Secret space</h1><p>Grandmother voice: ${done('en')} of ${rows.length} stories in English, ${done('hi')} of ${rows.length} in Hindi. Tales waiting for audio: ${allTales.length - tales.length}.</p><p class="muted">${esc(voiceReport.note)}</p>${Object.entries(voiceReport.keys || {}).map(([k, v]) => `<p class="small">${esc(k)}: ${esc(v)}</p>`).join('')}<table><tr><th>Story</th><th>English</th><th>Hindi</th></tr>${rows.map(r => `<tr><td>${esc(r.name)}</td>${cell(r.en)}${cell(r.hi)}</tr>`).join('')}</table><h2 class="sec">Storage</h2><p>Project files: ${mb('.')} (audio ${mb('content/audio')}, pictures ${mb('content/images')}).</p><p id="gh">Checking GitHub…</p><p id="run"></p></section>
 <script>
 const api = 'https://api.github.com/repos/' + ${JSON.stringify(cfg.repo)}, put = (id, t) => document.getElementById(id).textContent = t;
 fetch(api).then(r => r.json()).then(d => { const g = d.size / 1048576; put('gh', d.size >= 0 ? 'GitHub repository with history: ' + g.toFixed(2) + ' GB used, ' + (10 - g).toFixed(2) + ' GB left of the 10 GB recommended maximum.' : 'GitHub size unavailable (private repository or rate limit).'); }).catch(() => put('gh', 'Could not reach GitHub.'));
