@@ -43,6 +43,8 @@ const srcLabel = id => { const s = sourceById[id]; return s ? `${s.author.split(
 // ============ assets ============
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'assets/fonts'), { recursive: true });
+const settings = fs.existsSync(path.join(ROOT, 'content/settings.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'content/settings.json'), 'utf8')) : {};
+for (const f of ['studio.js', 'bg.mp4']) fs.copyFileSync(path.join(ROOT, 'src/assets', f), path.join(DIST, 'assets', f));
 const asset = f => fs.readFileSync(path.join(ROOT, 'src/assets', f), 'utf8');
 fs.writeFileSync(path.join(DIST, 'assets/app.js'), asset('app.js') + '\n;' + asset('theme.js'));
 fs.copyFileSync(path.join(ROOT, 'src/assets/listen.js'), path.join(DIST, 'assets/listen.js'));
@@ -55,7 +57,7 @@ for (const [pkg, family, weights, italic] of FONTS) for (const style of italic ?
   fs.copyFileSync(src, path.join(DIST, 'assets/fonts', file)); fontsFound++;
   fontCss += `@font-face{font-family:'${family}';font-style:${style};font-weight:${w};font-display:swap;src:url(fonts/${file}) format('woff2')}\n`;
 }
-fs.writeFileSync(path.join(DIST, 'assets/style.css'), fontCss + asset('style.css') + asset('theme.css'));
+fs.writeFileSync(path.join(DIST, 'assets/style.css'), fontCss + asset('style.css') + asset('theme.css') + (settings.columns ? `@media(min-width:900px){:has(>.card){grid-template-columns:repeat(${Number(settings.columns)},minmax(0,1fr))!important}}` : ''));
 // Content-hash cache-busting: browsers/CDN can never serve a stale stylesheet or script against new HTML.
 globalThis.__ASSET_V = Object.fromEntries(['style.css', 'app.js', 'listen.js'].map(f => [f, crypto.createHash('sha1').update(fs.readFileSync(path.join(DIST, 'assets', f))).digest('hex').slice(0, 10)]));
 if (!fontsFound) console.warn('! No @fontsource fonts found (run npm ci). Falling back to system serif/sans.');
@@ -115,14 +117,21 @@ function words(lang, paras, e) {
   const list = paras.length ? paras : ['हिन्दी कहानी रिकॉर्ड हो रही है।'];
   return `<div class="kz-ep" data-l="${lang}" lang="${lang}"${lang === 'hi' ? ' hidden' : ''}>${list.map((x, i) => `${e && i && i % 5 === 0 ? scene(e, ++shot) : ''}<p class="t">${esc(x)}</p>`).join('')}</div>`;
 }
+function podcasts(e) {
+  const q = s => encodeURIComponent(s), lang = settings.regional || 'Marathi', yt = 'https://www.youtube.com/results?search_query=', sp = 'https://open.spotify.com/search/';
+  const list = settings.podcasts?.[e.slug]?.length ? settings.podcasts[e.slug] : [
+    { title: 'English podcasts', url: `${sp}${q(`${e.name} horror`)}/podcasts` }, { title: 'Hindi podcasts', url: `${sp}${q(`${e.name} hindi horror`)}/podcasts` },
+    { title: 'Hindi on YouTube', url: `${yt}${q(`${e.name} hindi horror story podcast`)}` }, { title: `${lang} on YouTube`, url: `${yt}${q(`${e.name} ${lang} horror story podcast`)}` }];
+  return `<nav class="kz-pods" aria-label="Podcasts"><b>Hear more:</b>${list.map(p => `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>`).join('')}</nav>`;
+}
 function taleHtml(e) {
   const s = e.story;
   if (!s) return '';
   const at = THREAD.findIndex(t => t[0] === e.slug);
   const next = at >= 0 ? findEntity(THREAD[(at + 1) % THREAD.length][0]) : null;
   const photo = picture(e), ep = episodeOf(e);
-  return `<article class="tale"><header class="tale-open"><figure><img src="${photo.src}" alt="${esc(photo.alt || photo.caption || e.name)}"><figcaption>${esc([photo.author, photo.license].filter(Boolean).join(' · '))}</figcaption></figure><p class="kicker">${esc(e.name)} · ${esc(e.traditions.join(' / '))}</p><h1>${esc(ep.title || s.title)}</h1><p class="kz-hook">${esc(s.hook)}</p></header>
-${player(audioOf(e, 'en'), audioOf(e, 'hi'))}
+  return `<article class="tale"><header class="tale-open"><figure><img src="${photo.src}" alt="${esc(photo.alt || photo.caption || e.name)}"><figcaption>${esc([photo.author, photo.license].filter(Boolean).join(' · '))}</figcaption></figure>${settings.ratings?.[e.slug] ? `<p class="kz-rate" title="Horror rating">${'☠'.repeat(settings.ratings[e.slug])}</p>` : ''}<p class="kicker">${esc(e.name)} · ${esc(e.traditions.join(' / '))}</p><h1>${esc(ep.title || s.title)}</h1><p class="kz-hook">${esc(s.hook)}</p></header>
+${player(audioOf(e, 'en'), audioOf(e, 'hi'))}${podcasts(e)}
 ${e.sensitivity?.level === 'living-tradition' ? `<div class="sens"><b>Living tradition.</b> ${esc(e.sensitivity.note)}</div>` : ''}<p class="small muted">A dramatised telling. The people in these stories are invented; the facts and sources are in the case file below.</p>${words('en', ep.en, e)}${words('hi', ep.hi, e)}
 <section class="kz-rules"><h2>The rules</h2><ol>${s.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
 ${next ? `<aside class="next" data-seen="${e.slug}"><p>${esc(THREAD[at][1])}</p><a class="btn primary big" href="${u(`/entity/${next.slug}/`)}">Next story: ${esc(next.name)}</a></aside>` : ''}</article>`;
@@ -154,6 +163,11 @@ ${aka ? `<p class="aka">${esc(aka)}</p>` : ''}
 // ============ LISTEN (narrated tellings) ============
 const credits = fs.existsSync(path.join(ROOT, 'content/images/credits.json')) ? readJSON(path.join(ROOT, 'content/images/credits.json')) : {};
 const gallery = loadGallery({ ROOT, DIST, u, credits });
+// pictures chosen in the studio come first
+for (const [slug, i] of Object.entries(settings.images || {})) if (fs.existsSync(path.join(ROOT, 'content/custom', i.file))) gallery[slug] = [{ ...(gallery[slug]?.[0] || {}), src: u(`/assets/custom/${i.file}`), alt: i.credit, caption: i.credit, author: i.credit, license: '', licenseUrl: i.source, source: i.source }, ...(gallery[slug] || [])];
+if (fs.existsSync(path.join(ROOT, 'content/custom'))) fs.cpSync(path.join(ROOT, 'content/custom'), path.join(DIST, 'assets/custom'), { recursive: true });
+const rank = e => { const i = (settings.order || []).indexOf(e.slug); return i < 0 ? 99 : i; };
+if (settings.order) entities.sort((a, b) => rank(a) - rank(b));
 // Entities with no photograph get artwork, so no space is left empty.
 fs.mkdirSync(path.join(DIST, 'assets/art'), { recursive: true });
 for (const e of entities.filter(e => !gallery[e.slug]?.[0])) fs.writeFileSync(path.join(DIST, 'assets/art', `${e.slug}.svg`), artSvg(e));
@@ -162,7 +176,7 @@ for (const e of entities) { const d = path.join(ROOT, 'content/audio', e.slug); 
 if (fs.existsSync(path.join(ROOT, 'content/audio/hindi'))) fs.cpSync(path.join(ROOT, 'content/audio/hindi'), path.join(DIST, 'audio/hindi'), { recursive: true });
 // Pictures for the "Now watching" panel (theme.js).
 fs.mkdirSync(path.join(DIST, 'data'), { recursive: true });
-fs.writeFileSync(path.join(DIST, 'data/watch.json'), JSON.stringify(entities.map(e => { const g = picture(e); return { name: e.name, url: u(`/entity/${e.slug}/`), img: g.src, credit: [g.author, g.license].filter(Boolean).join(' · ') }; })));
+fs.writeFileSync(path.join(DIST, 'data/watch.json'), JSON.stringify(entities.map(e => { const g = picture(e); return { name: e.name, url: u(`/entity/${e.slug}/`), img: g.src, credit: [g.author, g.license].filter(Boolean).join(' · '), rating: settings.ratings?.[e.slug] || 0 }; })));
 const tellings = listenPages({ gallery, credits, classBy, entities, entityBySlug, cases, stubBy, srcLabel, sourceById, u, page, A, cfg, ROOT, DIST });
 
 // ============ HOME ============
@@ -313,7 +327,8 @@ const rows = [
 const done = k => rows.filter(r => r[k] === 'Grandmother').length;
 const cell = v => `<td class="${v === 'Grandmother' ? 'ok' : 'wait'}">${v}</td>`;
 const voiceReport = has('status.json') ? JSON.parse(fs.readFileSync(path.join(ROOT, 'content/audio/status.json'), 'utf8')) : { note: 'The narration job has not reported yet.' };
-page('/secretspace/', { title: 'Secret space', desc: 'Private status.', noindex: true, body: `<section class="wrap block secret"><h1>Secret space</h1><p>Grandmother voice: ${done('en')} of ${rows.length} stories in English, ${done('hi')} of ${rows.length} in Hindi. Tales waiting for audio: ${allTales.length - tales.length}.</p><p class="muted">${esc(voiceReport.note)}</p>${Object.entries(voiceReport.keys || {}).map(([k, v]) => `<p class="small">${esc(k)}: ${esc(v)}</p>`).join('')}<table><tr><th>Story</th><th>English</th><th>Hindi</th></tr>${rows.map(r => `<tr><td>${esc(r.name)}</td>${cell(r.en)}${cell(r.hi)}</tr>`).join('')}</table><h2 class="sec">Storage</h2><p>Project files: ${mb('.')} (audio ${mb('content/audio')}, pictures ${mb('content/images')}).</p><p id="gh">Checking GitHub…</p><p id="run"></p></section>
+page('/secretspace/', { title: 'Secret space', desc: 'Private status.', noindex: true, body: `<section class="wrap block secret"><h1>Secret space</h1><p>Grandmother voice: ${done('en')} of ${rows.length} stories in English, ${done('hi')} of ${rows.length} in Hindi. Tales waiting for audio: ${allTales.length - tales.length}.</p><p class="muted">${esc(voiceReport.note)}</p>${Object.entries(voiceReport.keys || {}).map(([k, v]) => `<p class="small">${esc(k)}: ${esc(v)}</p>`).join('')}<table><tr><th>Story</th><th>English</th><th>Hindi</th></tr>${rows.map(r => `<tr><td>${esc(r.name)}</td>${cell(r.en)}${cell(r.hi)}</tr>`).join('')}</table><h2 class="sec">Storage</h2><p>Project files: ${mb('.')} (audio ${mb('content/audio')}, pictures ${mb('content/images')}).</p><p id="gh">Checking GitHub…</p><p id="run"></p><div id="studio" data-repo="${esc(cfg.repo)}"></div></section>
+<script src="${u('/assets/studio.js')}" defer></script>
 <script>
 const api = 'https://api.github.com/repos/' + ${JSON.stringify(cfg.repo)}, put = (id, t) => document.getElementById(id).textContent = t;
 fetch(api).then(r => r.json()).then(d => { const g = d.size / 1048576; put('gh', d.size >= 0 ? 'GitHub repository with history: ' + g.toFixed(2) + ' GB used, ' + (10 - g).toFixed(2) + ' GB left of the 10 GB recommended maximum.' : 'GitHub size unavailable (private repository or rate limit).'); }).catch(() => put('gh', 'Could not reach GitHub.'));

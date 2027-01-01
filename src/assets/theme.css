@@ -68,3 +68,8 @@ h1{font-family:'Grenze Gotisch',var(--f-head);font-weight:700;letter-spacing:.01
 .kz-scene img{width:auto;height:auto;max-width:100%;max-height:75vh;margin:auto;object-fit:contain}
 .portrait img,.card-art img,.feat-art img{object-fit:contain}
 @media(min-width:1280px){.kz-watch .f{height:auto;border-radius:14px}.kz-watch .f img{height:auto;max-height:50vh;object-fit:contain}}
+
+.hero{position:relative;isolation:isolate}.hero.cinema .scene{display:none}.kz-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;z-index:-1;pointer-events:none}.calm .kz-bg{display:none}
+.kz-rate{color:#ff6b6b;letter-spacing:2px}.card{position:relative}.card .kz-rate{position:absolute;top:8px;left:8px;z-index:2;padding:2px 8px;border-radius:12px;background:#000c}
+.kz-pods{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 28px}.kz-pods a{padding:8px 14px;border:1px solid #421823;border-radius:20px}
+#studio input,#studio textarea,#studio select,#studio button{margin:4px;padding:8px;border:1px solid #421823;border-radius:8px;background:#120509;color:var(--bone);font:inherit}#studio textarea{width:100%}#studio li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0;padding:10px;border:1px solid #421823;border-radius:10px}#studio li img{width:56px;height:56px;object-fit:contain}#pick button{width:170px;vertical-align:top}#pick img{width:100%}#pick span{font-size:11px}#studio progress{width:100%}

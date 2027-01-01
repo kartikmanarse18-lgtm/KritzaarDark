@@ -65,6 +65,12 @@
     try { saved = localStorage.getItem('kz:lang') || 'en'; } catch {}
     show(saved);
   });
+  // the moving background on the home page
+  const hero = location.pathname === base + '/' && d.querySelector('.hero');
+  if (hero && !still) {
+    hero.insertAdjacentHTML('afterbegin', `<video class="kz-bg" src="${base}/assets/bg.mp4" loop playsinline aria-hidden="true"></video>`);
+    const v = hero.querySelector('.kz-bg'); v.muted = true; v.play().catch(() => {});
+  }
   // open the case file when a link points inside it
   const openTarget = () => {
     const t = location.hash.length > 1 && d.getElementById(location.hash.slice(1)), box = t && t.closest('details.casefile');
@@ -79,6 +85,7 @@
 
   fetch(base + '/data/watch.json').then(r => r.ok ? r.json() : []).then(list => {
     if (!list.length) return;
+    list.forEach(x => x.rating && d.querySelectorAll(`a[href="${x.url}"]`).forEach(a => { const c = a.closest('.card'); if (c && !c.querySelector('.kz-rate')) c.insertAdjacentHTML('afterbegin', `<span class="kz-rate" title="Horror rating">${'☠'.repeat(x.rating)}</span>`); }));
     root.classList.add('kz-rail');
     d.body.insertAdjacentHTML('beforeend', '<a class="kz-watch"><small>Now watching</small><span class="f"><img alt=""></span><b></b><em></em></a>');
     const box = d.querySelector('.kz-watch'), img = box.querySelector('img');
