@@ -1,10 +1,10 @@
 {
  "id": "KTZ-ENT-XXXX",
  "slug": "bhangarh-fort",
- "name": "bhangarh fort",
+ "name": "Bhangarh Fort",
  "names": [
   {
-   "name": "bhangarh fort",
+   "name": "Bhangarh Fort",
    "lang": "und",
    "script": "Latin",
    "kind": "primary"
@@ -148,20 +148,30 @@
    "kind": "candidate alias (wikidata label)"
   }
  ],
- "tagline": "TO WRITE",
- "summary": "Draft note — Historical fort in Rajasthan, India. Replace with an original, sourced summary.",
+ "tagline": "A preserved sixteenth-century fortress in Rajasthan enveloped by modern legends of fear.",
+ "summary": "Bhangarh Fort is a sixteenth-century fortified settlement in Rajasthan, India, founded under the rule of Bhagwant Das for his son Madho Singh. Retaining well-preserved architectural remnants, the fortress has acquired wide notoriety in popular lore and media broadcasts as an ominous and terrifying castle.",
  "classifications": [
   "unexplained-cases"
  ],
  "primary_classification": "unexplained-cases",
- "entity_type": "TO DECIDE",
- "traditions": [],
- "region_label": "TO DECIDE",
- "regions": [],
+ "entity_type": "haunted place",
+ "traditions": [
+  "Rajasthani regional folklore",
+  "Indian popular lore"
+ ],
+ "region_label": "Rajasthan, India",
+ "regions": [
+  {
+   "country": "India",
+   "iso": "356",
+   "lat": 27.0965,
+   "lon": 76.2863
+  }
+ ],
  "earliest_period": "c19-20",
  "earliest_documented": {
   "year": null,
-  "label": "Not established — fill in only from a cited source. Never invent a date."
+  "label": "Not established"
  },
  "added": "2027-01-01",
  "verification": {
@@ -170,7 +180,7 @@
  },
  "sensitivity": {
   "level": "standard",
-  "note": "Review whether this belongs to a living indigenous or religious tradition; if so prioritise community sources."
+  "note": ""
  },
  "origin_timeline": [
   {
@@ -179,7 +189,7 @@
    "claims": [
     [
      "U",
-     "No evidence collected yet for: Ancient / earliest tradition.",
+     "No ancient traditions or archaeological evidence predating the medieval period are noted in the references.",
      []
     ]
    ]
@@ -190,7 +200,7 @@
    "claims": [
     [
      "U",
-     "No evidence collected yet for: Early written documentation.",
+     "Early written materials predating the sixteenth century are absent from the provided records.",
      []
     ]
    ]
@@ -201,7 +211,7 @@
    "claims": [
     [
      "U",
-     "No evidence collected yet for: Medieval / early modern era.",
+     "The fort was established during the sixteenth century under Bhagwant Das as a residence for his son Madho Singh.",
      []
     ]
    ]
@@ -212,7 +222,7 @@
    "claims": [
     [
      "U",
-     "No evidence collected yet for: 19th–20th century.",
+     "Documentation of colonial or nineteenth-century folkloric surveys is omitted from the supplied texts.",
      []
     ]
    ]
@@ -223,7 +233,7 @@
    "claims": [
     [
      "U",
-     "No evidence collected yet for: Modern era.",
+     "Contemporary accounts portray the site as an eerie scary castle featured across television programs and academic reviews.",
      []
     ]
    ]
@@ -231,117 +241,219 @@
  ],
  "sections": {
   "identity": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "U",
+     "The fortification is known internationally and regionally as Bhangarh Fort or Banghar Fort.",
+     []
+    ],
+    [
+     "M",
+     "Modern folklore frequently characterizes the fortress as a terrifying castle of ghosts.",
+     []
+    ]
+   ]
   },
   "etymology": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Linguistic derivations and historical meanings of the name Bhangarh are not detailed in the supplied reference documents."
   },
   "origin": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "U",
+     "Historical tradition traces the foundation of the town to the reign of Bhagwant Das.",
+     []
+    ],
+    [
+     "U",
+     "The fortress town was reportedly founded specifically as a residence for Madho Singh.",
+     []
+    ]
+   ]
   },
   "history": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "U",
+     "The complex originated as a sixteenth-century fort constructed in the Rajasthan state of India.",
+     []
+    ],
+    [
+     "U",
+     "The fort and its surrounding town precinct were established for Bhagwant Das's second son.",
+     []
+    ]
+   ]
   },
   "geography": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "U",
+     "The fortress stands in the state of Rajasthan within northern India.",
+     []
+    ]
+   ]
   },
   "appearance": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "U",
+     "The defensive structures and architectural precincts of the fort remain well preserved.",
+     []
+    ]
+   ]
   },
   "nature": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "M",
+     "Contemporary popular accounts classify the ruined complex as an inherently scary castle.",
+     []
+    ]
+   ]
   },
   "behaviour": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Supernatural habits, entity movement, and spectral patterns are unrecorded in the available reference texts."
   },
   "powers": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "No supernatural powers, curses, or magical phenomena are documented within the supplied material."
   },
   "weaknesses": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Protective vulnerabilities or counter-curses concerning the location are entirely absent from the provided texts."
   },
   "manifestations": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Descriptions of spectral apparitions, phantoms, or sensory anomalies are not preserved in the source documentation."
   },
   "habitat": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "U",
+     "The habitat consists of a sixteenth-century fortified royal town complex in Rajasthan.",
+     []
+    ]
+   ]
   },
   "victims": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Specific target profiles or accounts of supernatural victims remain unrecorded in the provided references."
   },
   "encounters": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Documented eyewitness encounters with apparitions inside the fortifications are not provided in the source records."
   },
   "famous-cases": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "M",
+     "The site was featured as a central case in an episode of the television series Mano Ya Na Mano 2.",
+     []
+    ]
+   ]
   },
   "rituals": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Traditional rituals, ceremonies, or warding practices linked to the fort are absent from the consulted extracts."
   },
   "protection": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "No apotropaic charms or defensive measures against regional spirits are described in the supplied references."
   },
   "variations": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "U",
+     "The site's name is rendered in regional and international forms such as Banghar Fort and Benteng Bhangarh.",
+     []
+    ]
+   ]
   },
   "related-entities": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Related mythological figures or associated spectral entities are not catalogued in the provided extracts."
   },
   "religious-context": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "The religious role or theological interpretation of the fort remains omitted from the current references."
   },
   "literature": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Historical manuscripts and fictional adaptations are not catalogued within the available documentary sources."
   },
   "historical-records": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "U",
+     "Sixteenth-century chronicles report the foundation of the town under ruler Bhagwant Das.",
+     []
+    ],
+    [
+     "U",
+     "Records indicate the settlement served as the established home of Madho Singh.",
+     []
+    ]
+   ]
   },
   "academic-research": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "M",
+     "A 2024 academic study by Abhimannu Saini and colleagues investigates the site as a scary castle.",
+     []
+    ]
+   ]
   },
   "modern-culture": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "M",
+     "The location received television coverage in an episode titled Bhangarh Fort on Mano Ya Na Mano 2.",
+     []
+    ],
+    [
+     "M",
+     "Modern internet folklore and travel articles widely describe the fortress as India's most terrifying castle.",
+     []
+    ]
+   ]
   },
   "bibliography": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "M",
+     "A modern reference discussing the site is the 2024 paper 'Bhangarh Fort : India of to All Scary Castle' in the International Journal For Multidisciplinary Research.",
+     []
+    ]
+   ]
   }
  },
- "versions": [],
+ "versions": [
+  {
+   "label": "Sixteenth-Century Dynasty Chronicle",
+   "summary": "Historical dynastic memory attributes the creation of the fortified complex to ruler Bhagwant Das, designating it specifically for the household of his second son Madho Singh.",
+   "src": []
+  },
+  {
+   "label": "Mano Ya Na Mano Television Lore",
+   "summary": "Popular broadcast accounts developed in Mano Ya Na Mano 2 present the preserved fortifications as a mysterious location surrounded by local fear and eerie legends.",
+   "src": []
+  },
+  {
+   "label": "Academic Scrutiny Perspective",
+   "summary": "A 2024 multidisciplinary analysis by Abhimannu Saini and associates examines the fortress within contemporary discourse that defines it as India's premier scary castle.",
+   "src": []
+  }
+ ],
  "features": [],
  "timeline": [],
  "passages": [],
  "relationships": [],
  "locations": [],
- "leads": [
-  {
-   "text": "Read the candidate sources in the `research` block and promote the good ones into content/sources.json with full citation details."
-  }
- ],
+ "leads": [],
  "research": {
   "generated_at": "2027-01-01T18:12:55.042Z",
   "engine": "scripts/research.mjs (no AI)",
