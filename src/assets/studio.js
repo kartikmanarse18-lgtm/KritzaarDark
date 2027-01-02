@@ -8,7 +8,7 @@
     const r = await fetch(`https://api.github.com/repos/${repo}${url}`, { cache: 'no-store', ...opts, headers: { Authorization: `Bearer ${token}` } });
     if (r.status === 404 && !opts.method) return null;
     if (!r.ok) throw new Error(`GitHub ${r.status}: ${(await r.json()).message}`);
-    return r.json();
+    return r.status === 204 ? null : r.json();
   };
   const b64 = bytes => { let s = ''; for (const b of bytes) s += String.fromCharCode(b); return btoa(s); };
   const text = s => b64(new TextEncoder().encode(s));
@@ -20,6 +20,35 @@
   const options = (list, now) => list.map(n => `<option${n == now ? ' selected' : ''}>${n}</option>`).join('');
 
   box.innerHTML = `<h2>Studio</h2><input id="tok" type="password" placeholder="GitHub token" value="${h(token)}"><button id="go">Connect</button><p id="msg" role="status"></p><div id="panel"></div>`;
+
+  const json = async p => { const f = await gh(`/contents/${p}`); return f && JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g, '')), c => c.charCodeAt(0)))); };
+  const run = (workflow, inputs) => gh(`/actions/workflows/${workflow}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs }) });
+  async function loadDrafts() {
+    const files = (await gh('/contents/content/drafts') || []).filter(f => f.name.endsWith('.json')), drafted = files.map(f => f.name.slice(0, -5));
+    el('#queue').innerHTML = (await json('content/queue.json') || []).filter(q => q.status === 'queued' && !drafted.includes(q.slug)).slice(0, 12).map(q => `<li><b>${h(q.name || q.slug)}</b><button data-q="${h(q.slug)}" data-name="${h(q.name || q.slug)}">Research</button></li>`).join('') || '<li>Nothing waiting.</li>';
+    el('#drafts').innerHTML = (await Promise.all(drafted.map(async slug => {
+      const d = await json(`content/drafts/${slug}.json`), report = await json(`content/draft-stories/${slug}.report.json`);
+      const done = Object.values(d.sections || {}).filter(x => x.claims?.length).length;
+      return `<li data-slug="${h(slug)}"><b>${h(d.name)}</b> <span>${done ? `${done} of 25 sections written` : 'not written yet'}</span><button data-run="write">${done ? 'Write again' : 'Write it'}</button>${report ? '<button data-run="read">Read and check</button>' : ''}${report && !report.errors ? '<button data-run="publish">Approve and publish</button>' : ''}<button data-run="reject">Reject</button><div class="preview">${report?.errors ? `<pre>Fix needed:\n${h(report.errors)}</pre>` : ''}</div></li>`;
+    }))).join('') || '<li>No drafts.</li>';
+  }
+  async function draftAction(li, action) {
+    const slug = li.dataset.slug;
+    if (action === 'read') {
+      const d = await json(`content/drafts/${slug}.json`), story = await json(`content/draft-stories/${slug}.json`);
+      li.querySelector('.preview').innerHTML = `<p>${h(d.summary)}</p>${Object.entries(d.sections).map(([k, v]) => `<p><b>${h(k)}</b>: ${v.claims.map(c => h(`[${c[0]}] ${c[1]}`)).join(' ') || `<i>${h(v.gap)}</i>`}</p>`).join('')}${story ? `<h4>${h(story.title)}</h4>${story.paragraphs.map(p => `<p>${h(p[0])}</p>`).join('')}` : ''}`;
+    } else if (action === 'reject') {
+      if (li.dataset.sure !== '1') { li.dataset.sure = '1'; say('Tap Reject again to delete this draft.'); return; }
+      for (const p of [`content/drafts/${slug}.json`, `content/draft-stories/${slug}.json`, `content/draft-stories/${slug}.report.json`]) {
+        const f = await gh(`/contents/${p}`);
+        if (f) await gh(`/contents/${p}`, { method: 'DELETE', body: JSON.stringify({ message: `Reject draft ${slug}`, sha: f.sha }) });
+      }
+      li.remove(); say('Draft rejected.');
+    } else {
+      await run('publish.yml', { slug, action });
+      say(action === 'write' ? 'Writing started. Press Refresh in a few minutes.' : 'Publishing started. Press Refresh in a few minutes.');
+    }
+  }
 
   async function connect() {
     try {
@@ -37,6 +66,8 @@
 <ol id="rows">${list.sort((a, b) => rank(a) - rank(b)).map(x => `<li data-id="${x.id}" data-name="${h(x.name)}"><img src="${h(x.img)}" alt=""><b>${h(x.name)}</b><button data-a="up">↑</button><button data-a="down">↓</button><label>☠ <select>${options([0, 1, 2, 3, 4, 5], settings.ratings?.[x.id] || 0)}</select></label><button data-a="img">Change picture</button><textarea rows="2" placeholder="Your podcast links, one per line: Title | https://…">${h((settings.podcasts?.[x.id] || []).map(p => `${p.title} | ${p.url}`).join('\n'))}</textarea></li>`).join('')}</ol><button id="save">Save changes</button><div id="pick"></div>
 <h3>Add a story</h3><input id="name" placeholder="Name"><input id="hook" placeholder="One chilling line"><textarea id="tale" rows="8" placeholder="The story, with a blank line between paragraphs"></textarea><button id="add">Publish story</button>
 <p><a href="https://github.com/${repo}/actions/workflows/research.yml">Start a full dossier</a> | <a href="https://github.com/${repo}/settings/secrets/actions/new">Add an API key</a></p>`;
+      el('#panel').insertAdjacentHTML('afterbegin', '<h3>Research</h3><input id="rname" placeholder="Entity or haunted place name"><button id="research">Research it</button><h4>Queued</h4><ul id="queue"></ul><h4>Drafts waiting for your approval</h4><button id="refresh">Refresh</button><ul id="drafts"></ul>');
+      await loadDrafts();
       say('Connected.');
     } catch (e) { say(e.message); }
   }
@@ -57,6 +88,14 @@
     const li = b.closest('li');
     try {
       if (b.id === 'go') await connect();
+      else if (b.id === 'refresh') await loadDrafts();
+      else if (b.dataset.run) await draftAction(li, b.dataset.run);
+      else if (b.id === 'research' || b.dataset.q) {
+        const name = b.dataset.name || el('#rname').value.trim();
+        if (!name) throw new Error('Type a name first.');
+        await run('research.yml', b.dataset.q ? { name, slug: b.dataset.q } : { name });
+        say(`Researching ${name}. Press Refresh in a few minutes.`);
+      }
       else if (b.dataset.a === 'up') li.previousElementSibling?.before(li);
       else if (b.dataset.a === 'down') li.nextElementSibling?.after(li);
       else if (b.dataset.a === 'img') await search(li.dataset.id, li.dataset.name);

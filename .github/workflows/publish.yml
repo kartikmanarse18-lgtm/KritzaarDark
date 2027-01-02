@@ -1,0 +1,34 @@
+name: Write or publish a draft
+on:
+  workflow_dispatch:
+    inputs:
+      slug: { description: 'Draft slug', required: true }
+      action: { description: 'write or publish', required: true, default: write }
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: kritzaar-publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env:
+          SLUG: ${{ inputs.slug }}
+          ACTION: ${{ inputs.action }}
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: |
+          npm ci --no-audit --no-fund
+          git config user.name "kritzaar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          node scripts/publish.mjs
+          git add -A content
+          git diff --cached --quiet || (git commit -m "$ACTION draft: $SLUG" && git pull --rebase && git push)
+          if [ "$ACTION" = publish ] && [ -f "content/entities/$SLUG.json" ]; then gh workflow run voice.yml; fi
