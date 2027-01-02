@@ -1,0 +1,298 @@
+{
+ "generated_at": "2026-12-14T19:55:53.945Z",
+ "engine": "scripts/research.mjs (no AI)",
+ "queries": {
+  "name": "Hanako-san",
+  "aliases": [],
+  "folklore_query": "(\"Hanako-san\" OR \"Toire no Hanako-san\" OR \"Toire no Hanako\" OR \"トイレの花子さん\") AND (folklore OR mythology OR legend OR spirit OR demon OR ghost)"
+ },
+ "wikipedia": {
+  "title": "Hanako-san",
+  "url": "https://en.wikipedia.org/wiki/Hanako-san",
+  "extract": "Hanako-san, or Toire no Hanako-san , is a Japanese urban legend about the ghost of a young girl named Hanako who haunts lavatories. Like many urban legends, the details of the origins of the legend vary depending on the account; different versions of the story include that Hanako-san is the ghost of a World War II–era girl who was killed while playing hide-and-seek during an air raid, that she was murdered by a parent or stranger, or that she committed suicide in a school toilet due to bullying.",
+  "description": "Japanese urban legend",
+  "langlinks": [
+   {
+    "lang": "ar",
+    "name": "أسطورة هانكو سان"
+   },
+   {
+    "lang": "az",
+    "name": "Hanako-san"
+   },
+   {
+    "lang": "cs",
+    "name": "Hanako-san"
+   },
+   {
+    "lang": "de",
+    "name": "Toire no Hanako-san"
+   },
+   {
+    "lang": "es",
+    "name": "Hanako-san"
+   },
+   {
+    "lang": "fi",
+    "name": "Toire no Hanako-san"
+   },
+   {
+    "lang": "fr",
+    "name": "Hanako-san"
+   },
+   {
+    "lang": "id",
+    "name": "Hanako-san"
+   },
+   {
+    "lang": "it",
+    "name": "Toire no Hanako-san (folclore)"
+   },
+   {
+    "lang": "ja",
+    "name": "トイレの花子さん"
+   },
+   {
+    "lang": "ko",
+    "name": "화장실의 하나코상"
+   },
+   {
+    "lang": "pl",
+    "name": "Hanako-san"
+   },
+   {
+    "lang": "pt",
+    "name": "Toire no Hanako"
+   },
+   {
+    "lang": "ru",
+    "name": "Ханако-сан"
+   },
+   {
+    "lang": "th",
+    "name": "คุณฮานาโกะประจำห้องน้ำ"
+   },
+   {
+    "lang": "uk",
+    "name": "Ханако-сан"
+   },
+   {
+    "lang": "zh",
+    "name": "廁所裡的花子"
+   }
+  ],
+  "license": "Text from Wikipedia, CC BY-SA 4.0. Discovery aid only: do not paste into a dossier; locate and cite the underlying sources."
+ },
+ "wikidata": [
+  {
+   "id": "Q1548075",
+   "label": "Hanako-san",
+   "description": "Japanese urban legend",
+   "aliases": [
+    {
+     "lang": "de",
+     "name": "Hanako-san"
+    },
+    {
+     "lang": "en",
+     "name": "Toire no Hanako-san"
+    },
+    {
+     "lang": "pl",
+     "name": "Toire no Hanako-san"
+    },
+    {
+     "lang": "ar",
+     "name": "Hanako-san"
+    },
+    {
+     "lang": "cs",
+     "name": "Toire no Hanako-san"
+    }
+   ],
+   "labels": [
+    {
+     "lang": "de",
+     "name": "Toire no Hanako-san"
+    },
+    {
+     "lang": "en",
+     "name": "Hanako-san"
+    },
+    {
+     "lang": "id",
+     "name": "Hanako-san"
+    },
+    {
+     "lang": "ja",
+     "name": "トイレの花子さん"
+    },
+    {
+     "lang": "ru",
+     "name": "Ханако-сан"
+    },
+    {
+     "lang": "th",
+     "name": "คุณฮะนะโกะประจำห้องน้ำ"
+    },
+    {
+     "lang": "zh",
+     "name": "廁所裡的花子"
+    },
+    {
+     "lang": "fi",
+     "name": "Hanako"
+    },
+    {
+     "lang": "it",
+     "name": "Toire no Hanako-san"
+    },
+    {
+     "lang": "fr",
+     "name": "Hanako-San"
+    },
+    {
+     "lang": "es",
+     "name": "Hanako san"
+    },
+    {
+     "lang": "nl",
+     "name": "Hanako-san"
+    },
+    {
+     "lang": "pl",
+     "name": "Hanako-san"
+    },
+    {
+     "lang": "pt",
+     "name": "Toire no Hanako"
+    },
+    {
+     "lang": "ar",
+     "name": "هانكو سان"
+    },
+    {
+     "lang": "ko",
+     "name": "화장실의 하나코상"
+    },
+    {
+     "lang": "uk",
+     "name": "Ханако-сан"
+    },
+    {
+     "lang": "az",
+     "name": "Hanako-san"
+    },
+    {
+     "lang": "cs",
+     "name": "Hanako-san"
+    }
+   ]
+  }
+ ],
+ "relevance": {
+  "variants": [
+   "hanako san",
+   "toire no hanako san",
+   "toire no hanako",
+   "トイレの花子さん"
+  ],
+  "wikipedia": "accepted"
+ },
+ "candidates_weak": {
+  "internet_archive": [],
+  "library_of_congress": [
+   {
+    "title": "California - White Pages - San Francisco - September 1973",
+    "date": "1973",
+    "url": "https://www.loc.gov/item/usteledirec03455/",
+    "repository": "Library of Congress",
+    "type": "book",
+    "suggested_level": "3 (curated national collection); items may be Level 1 primary",
+    "rights": "Check item page"
+   },
+   {
+    "title": "California - White Pages - San Francisco - September 1968",
+    "date": "1968",
+    "url": "https://www.loc.gov/item/usteledirec03444/",
+    "repository": "Library of Congress",
+    "type": "book",
+    "suggested_level": "3 (curated national collection); items may be Level 1 primary",
+    "rights": "Check item page"
+   },
+   {
+    "title": "California - White Pages - San Francisco - September 1972",
+    "date": "1972",
+    "url": "https://www.loc.gov/item/usteledirec03448/",
+    "repository": "Library of Congress",
+    "type": "book",
+    "suggested_level": "3 (curated national collection); items may be Level 1 primary",
+    "rights": "Check item page"
+   }
+  ],
+  "open_library": [],
+  "wikisource": [
+   {
+    "title": "Japanese Peasant Songs/Children’s Game Songs",
+    "url": "https://en.wikisource.org/wiki/Japanese_Peasant_Songs%2FChildren%E2%80%99s_Game_Songs",
+    "repository": "Wikisource (en)",
+    "suggested_level": "1 or 4 — check the underlying work",
+    "rights": "Underlying work is generally public domain; check."
+   },
+   {
+    "title": "Work Ways in Japan/Suggested Plans",
+    "url": "https://en.wikisource.org/wiki/Work_Ways_in_Japan%2FSuggested_Plans",
+    "repository": "Wikisource (en)",
+    "suggested_level": "1 or 4 — check the underlying work",
+    "rights": "Underlying work is generally public domain; check."
+   },
+   {
+    "title": "Japanese Peasant Songs/Index to First Lines of Songs",
+    "url": "https://en.wikisource.org/wiki/Japanese_Peasant_Songs%2FIndex_to_First_Lines_of_Songs",
+    "repository": "Wikisource (en)",
+    "suggested_level": "1 or 4 — check the underlying work",
+    "rights": "Underlying work is generally public domain; check."
+   }
+  ],
+  "crossref": []
+ },
+ "candidates": {
+  "internet_archive": [],
+  "library_of_congress": [],
+  "project_gutenberg": [],
+  "open_library": [],
+  "wikisource": [],
+  "crossref": []
+ },
+ "passage_snippets": [],
+ "manual_search_links": [
+  {
+   "label": "HathiTrust full-text",
+   "url": "https://babel.hathitrust.org/cgi/ls?q1=Hanako-san&a=srchls&anyall1=phrase&lmt=ft"
+  },
+  {
+   "label": "JSTOR",
+   "url": "https://www.jstor.org/action/doBasicSearch?Query=Hanako-san"
+  },
+  {
+   "label": "Open Folklore",
+   "url": "https://openfolklore.org/"
+  },
+  {
+   "label": "Internet Sacred Text Archive",
+   "url": "https://www.sacred-texts.com/"
+  },
+  {
+   "label": "Digital Scriptorium",
+   "url": "https://www.digital-scriptorium.org/"
+  },
+  {
+   "label": "Library of Congress search",
+   "url": "https://www.loc.gov/search/?q=Hanako-san"
+  },
+  {
+   "label": "Internet Archive full text",
+   "url": "https://archive.org/search?query=%22Hanako-san%22&sin=TXT"
+  }
+ ]
+}
