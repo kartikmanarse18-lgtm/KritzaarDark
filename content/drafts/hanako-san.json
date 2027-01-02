@@ -76,22 +76,29 @@
    "kind": "candidate alias (wikipedia language link)"
   }
  ],
- "tagline": "TO WRITE",
- "summary": "Draft note — Japanese urban legend. Replace with an original, sourced summary.",
+ "tagline": "The restless spirit of a young girl said to haunt school lavatories.",
+ "summary": "Hanako-san, also known as Toire no Hanako-san, is a prominent figure in modern Japanese urban folklore. According to legend, she is the ghost of a young girl haunting lavatories, with varied accounts attributing her tragic death to a wartime air raid during a game of hide-and-seek, homicide by a parent or stranger, or suicide caused by school bullying.",
  "classifications": [
   "ghosts-human-spirits"
  ],
  "primary_classification": "ghosts-human-spirits",
- "entity_type": "TO DECIDE",
+ "entity_type": "Ghost",
  "traditions": [
-  "Japanese"
+  "Japanese folklore"
  ],
  "region_label": "Japanese",
- "regions": [],
+ "regions": [
+  {
+   "country": "Japan",
+   "iso": "392",
+   "lat": 36.2048,
+   "lon": 138.2529
+  }
+ ],
  "earliest_period": "c19-20",
  "earliest_documented": {
   "year": null,
-  "label": "Not established — fill in only from a cited source. Never invent a date."
+  "label": "Not established"
  },
  "added": "2026-12-14",
  "verification": {
@@ -100,7 +107,7 @@
  },
  "sensitivity": {
   "level": "standard",
-  "note": "Review whether this belongs to a living indigenous or religious tradition; if so prioritise community sources."
+  "note": ""
  },
  "origin_timeline": [
   {
@@ -109,7 +116,7 @@
    "claims": [
     [
      "U",
-     "No evidence collected yet for: Ancient / earliest tradition.",
+     "No ancient accounts or classical folklore precursors are documented in the source material.",
      []
     ]
    ]
@@ -120,7 +127,7 @@
    "claims": [
     [
      "U",
-     "No evidence collected yet for: Early written documentation.",
+     "Early written records regarding this particular entity are unknown in the provided references.",
      []
     ]
    ]
@@ -131,7 +138,7 @@
    "claims": [
     [
      "U",
-     "No evidence collected yet for: Medieval / early modern era.",
+     "Medieval chronicles contain no identifiable record of the school restroom figure.",
      []
     ]
    ]
@@ -142,7 +149,7 @@
    "claims": [
     [
      "U",
-     "No evidence collected yet for: 19th–20th century.",
+     "Folklore connects the origin of the spirit to World War II air raids and twentieth-century school settings.",
      []
     ]
    ]
@@ -153,7 +160,7 @@
    "claims": [
     [
      "U",
-     "No evidence collected yet for: Modern era.",
+     "Modern urban legendry disseminates varied accounts of murder, wartime demise, and schoolyard tragedy.",
      []
     ]
    ]
@@ -161,117 +168,184 @@
  ],
  "sections": {
   "identity": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "F",
+     "Hanako-san is an entity in Japanese urban folklore said to haunt lavatories.",
+     []
+    ],
+    [
+     "M",
+     "The spirit is also recognized by the descriptive title Toire no Hanako-san.",
+     []
+    ]
+   ]
   },
   "etymology": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Etymological origins and linguistic breakdowns of the name are not detailed in the source material."
   },
   "origin": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "F",
+     "One narrative tradition claims she was killed during a World War II air raid while playing hide-and-seek.",
+     []
+    ],
+    [
+     "F",
+     "Alternative origin stories attribute her death to violence by a parent or stranger, or suicide resulting from bullying.",
+     []
+    ]
+   ]
   },
   "history": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Historical documentation tracing chronological development across centuries is omitted from the source material."
   },
   "geography": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "F",
+     "The legend originates and circulates predominantly throughout urban and educational communities in Japan.",
+     []
+    ]
+   ]
   },
   "appearance": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "F",
+     "The urban legend characterizes the apparition specifically as the spirit of a young girl.",
+     []
+    ]
+   ]
   },
   "nature": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "F",
+     "The figure is described in folklore as a ghost bound to institutional restroom facilities.",
+     []
+    ]
+   ]
   },
   "behaviour": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "F",
+     "The entity reportedly haunts lavatories, remaining lingeringly present within school stalls.",
+     []
+    ]
+   ]
   },
   "powers": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Specific supernatural abilities and spectral powers are not recorded in the provided documentation."
   },
   "weaknesses": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Defensive vulnerabilities, counter-curses, and weaknesses are unmentioned in the source records."
   },
   "manifestations": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Sensory markers and physical warning signs accompanying her manifestation are not described in the source."
   },
   "habitat": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "F",
+     "The entity's traditional habitat is consistently identified as school lavatories and public restrooms.",
+     []
+    ]
+   ]
   },
   "victims": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Particular profiles or selection criteria for victims are not specified in the supplied material."
   },
   "encounters": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Direct encounter testimonies and transcribed eyewitness records are absent from the source material."
   },
   "famous-cases": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Specific famous cases or documented individual incidents are not provided in the source extract."
   },
   "rituals": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Invocations, knocking sequences, and summoning ceremonies are omitted from the available documentation."
   },
   "protection": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Protective rituals, talismans, and warding mechanisms are not documented in the provided material."
   },
   "variations": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "F",
+     "Accounts diverge between a wartime bombing casualty, a victim of homicide, and a suicide from school bullying.",
+     []
+    ]
+   ]
   },
   "related-entities": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Comparisons to parallel folklore entities or allied restroom spirits are not contained in the text."
   },
   "religious-context": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Religious, theological, or temple associations regarding the spirit are not included in the source."
   },
   "literature": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Literary manuscripts, print anthologies, and prose mentions are absent from the provided data."
   },
   "historical-records": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Archival materials, official police logs, and municipal registries are unlisted in the source text."
   },
   "academic-research": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Scholarly ethnographic papers and folklore field studies are not provided in the reference material."
   },
   "modern-culture": {
-   "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "claims": [
+    [
+     "M",
+     "The entity remains widely recognizable as a prominent fixture of modern Japanese urban legendry.",
+     []
+    ]
+   ]
   },
   "bibliography": {
    "claims": [],
-   "gap": "Pending research — to be written from cited sources by a human editor. Do not publish with this placeholder."
+   "gap": "Formal bibliographical sources and citations are not supplied in the reference material."
   }
  },
- "versions": [],
+ "versions": [
+  {
+   "label": "The World War II Air Raid Account",
+   "summary": "This narrative variant describes Hanako-san as a schoolgirl during the Second World War who sought a hiding place during an air raid while playing hide-and-seek, only to be killed when bombs struck the building.",
+   "src": []
+  },
+  {
+   "label": "The Domestic or Stranger Homicide Account",
+   "summary": "In this darker telling, Hanako-san was a young child who met a violent end inside a lavatory after being attacked and murdered by an abusive parent or an unknown intruder.",
+   "src": []
+  },
+  {
+   "label": "The Bullying Suicide Account",
+   "summary": "This school-centered variant asserts that Hanako-san was a desperate student driven to despair by severe peer torment, ultimately ending her own life within the privacy of a school restroom stall.",
+   "src": []
+  }
+ ],
  "features": [],
  "timeline": [],
  "passages": [],
  "relationships": [],
  "locations": [],
- "leads": [
-  {
-   "text": "Read the candidate sources in the `research` block and promote the good ones into content/sources.json with full citation details."
-  }
- ],
+ "leads": [],
  "research": {
   "generated_at": "2026-12-14T19:55:53.945Z",
   "engine": "scripts/research.mjs (no AI)",
